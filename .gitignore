@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated synthetic bill images (regenerate with data/generate_bills.py)
+data/bills/
+
+# Local databases (the SQLite ledger)
+*.db
+
+# OS / editor
+.DS_Store
+.vscode/

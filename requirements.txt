@@ -1,0 +1,14 @@
+# LLM
+google-genai
+python-dotenv
+# Data models
+pydantic
+# Synthetic bills
+faker
+pillow
+# UI and API
+streamlit
+fastapi
+uvicorn
+# Tests
+pytest
