@@ -60,11 +60,11 @@
       "unit": "pack",
       "qty": "23",
       "rate": "27.69",
-      "gst_rate": 18,
+      "gst_rate": 5,
       "taxable": "636.87",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "114.64"
+      "igst": "31.84"
     },
     {
       "item_name": "Mixture Namkeen 200g",
@@ -93,9 +93,9 @@
     "taxable": "10148.95",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "590.24",
-    "round_off": "-0.19",
-    "total": "10739.00"
+    "igst": "507.44",
+    "round_off": "-0.39",
+    "total": "10656.00"
   },
   "planted_error": {
     "type": "blurry",

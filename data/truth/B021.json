@@ -27,11 +27,11 @@
       "unit": "pack",
       "qty": "33",
       "rate": "33.55",
-      "gst_rate": 18,
+      "gst_rate": 5,
       "taxable": "1107.15",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "199.29"
+      "igst": "55.36"
     },
     {
       "item_name": "Cream Biscuits 100g",
@@ -93,9 +93,9 @@
     "taxable": "9415.03",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "614.69",
-    "round_off": "+0.28",
-    "total": "10030.00"
+    "igst": "470.76",
+    "round_off": "+0.21",
+    "total": "9886.00"
   },
   "planted_error": null
 }

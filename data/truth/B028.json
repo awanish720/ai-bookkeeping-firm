@@ -27,10 +27,10 @@
       "unit": "pack",
       "qty": "46",
       "rate": "33.02",
-      "gst_rate": 18,
+      "gst_rate": 5,
       "taxable": "1518.92",
-      "cgst": "136.70",
-      "sgst": "136.70",
+      "cgst": "37.97",
+      "sgst": "37.97",
       "igst": "0.00"
     },
     {
@@ -47,11 +47,11 @@
   ],
   "totals": {
     "taxable": "1705.91",
-    "cgst": "141.37",
-    "sgst": "141.37",
+    "cgst": "42.64",
+    "sgst": "42.64",
     "igst": "0.00",
-    "round_off": "+0.35",
-    "total": "1989.00"
+    "round_off": "-0.19",
+    "total": "1791.00"
   },
   "planted_error": null
 }

@@ -160,21 +160,24 @@ class Item:
     slab: int            # GST rate in percent
 
 
-# Slab notes: "confirmed" = matched against published GST 2.0 news/Council FAQ.
-# "verify" = from my own knowledge, not yet checked against the official rate chart.
+# Slab notes: every slab below was checked on 2026-11-27 against the "Consolidated GST Rate
+# Chart of Goods, w.e.f. 22.09.2025, as amended up to 31.03.2026" (a state compilation of
+# CBIC Notification 9/2025 and 10/2025-Central Tax (Rate)). Dishwash liquid and floor
+# cleaner are not named there; they fall under HSN 3402 (cleaning preparations) at 18%.
+# One correction came out of the check: chocolate (HSN 1806) is 5%, not 18%.
 CATALOGUE = [
     # --- staples (packaged, labelled) ---
-    Item("Ponni Rice", "kg", "staples", 48, 56, 5),          # verify
-    Item("Toor Dal", "kg", "staples", 120, 140, 5),          # verify
-    Item("Moong Dal", "kg", "staples", 100, 120, 5),         # verify
-    Item("Wheat Atta", "kg", "staples", 36, 44, 5),          # verify
+    Item("Ponni Rice", "kg", "staples", 48, 56, 5),          # confirmed (rate chart)
+    Item("Toor Dal", "kg", "staples", 120, 140, 5),          # confirmed (rate chart)
+    Item("Moong Dal", "kg", "staples", 100, 120, 5),         # confirmed (rate chart)
+    Item("Wheat Atta", "kg", "staples", 36, 44, 5),          # confirmed (rate chart)
     Item("Sugar", "kg", "staples", 40, 46, 5),               # confirmed
-    Item("Iodised Salt 1kg", "pack", "staples", 18, 24, 0),  # verify
+    Item("Iodised Salt 1kg", "pack", "staples", 18, 24, 0),  # confirmed (rate chart)
     # --- oils and spices ---
     Item("Sunflower Oil 1L", "pouch", "oils_spices", 120, 145, 5),    # confirmed
     Item("Groundnut Oil 1L", "pouch", "oils_spices", 170, 200, 5),    # confirmed
-    Item("Turmeric Powder 100g", "pack", "oils_spices", 25, 35, 5),   # verify
-    Item("Red Chilli Powder 100g", "pack", "oils_spices", 30, 45, 5), # verify
+    Item("Turmeric Powder 100g", "pack", "oils_spices", 25, 35, 5),   # confirmed (rate chart)
+    Item("Red Chilli Powder 100g", "pack", "oils_spices", 30, 45, 5), # confirmed (rate chart)
     # --- dairy ---
     Item("UHT Milk 1L", "pack", "dairy", 62, 70, 0),         # confirmed
     Item("Paneer 200g", "pack", "dairy", 70, 85, 0),         # confirmed (pre-packed)
@@ -184,18 +187,18 @@ CATALOGUE = [
     Item("Glucose Biscuits 150g", "pack", "snacks", 8, 10, 5),   # confirmed
     Item("Cream Biscuits 100g", "pack", "snacks", 8, 12, 5),     # confirmed
     Item("Mixture Namkeen 200g", "pack", "snacks", 40, 55, 5),   # confirmed
-    Item("Chocolate Bar 40g", "pack", "snacks", 25, 35, 18),     # verify
+    Item("Chocolate Bar 40g", "pack", "snacks", 25, 35, 5),      # corrected from 18 (HSN 1806 is 5%)
     # --- tea and coffee ---
-    Item("Tea Powder 250g", "pack", "hot_drinks", 90, 120, 5),         # verify
-    Item("Filter Coffee Powder 200g", "pack", "hot_drinks", 110, 150, 5),  # verify
+    Item("Tea Powder 250g", "pack", "hot_drinks", 90, 120, 5),         # confirmed (rate chart)
+    Item("Filter Coffee Powder 200g", "pack", "hot_drinks", 110, 150, 5),  # confirmed (rate chart)
     # --- personal care ---
     Item("Toilet Soap 100g", "pack", "personal_care", 28, 38, 5),   # confirmed
     Item("Toothpaste 150g", "pack", "personal_care", 70, 95, 5),    # confirmed
     Item("Shampoo 180ml", "bottle", "personal_care", 85, 120, 5),   # confirmed
     # --- home care ---
-    Item("Detergent Powder 1kg", "pack", "home_care", 90, 120, 18),  # verify
-    Item("Dishwash Liquid 500ml", "bottle", "home_care", 85, 110, 18),  # verify
-    Item("Floor Cleaner 1L", "bottle", "home_care", 100, 130, 18),   # verify
+    Item("Detergent Powder 1kg", "pack", "home_care", 90, 120, 18),  # confirmed (rate chart)
+    Item("Dishwash Liquid 500ml", "bottle", "home_care", 85, 110, 18),  # confirmed (rate chart)
+    Item("Floor Cleaner 1L", "bottle", "home_care", 100, 130, 18),   # confirmed (rate chart)
     # --- cold drinks (40% slab) ---
     Item("Cola Soft Drink 750ml", "bottle", "cold_drinks", 30, 40, 40),      # confirmed
     Item("Orange Aerated Drink 600ml", "bottle", "cold_drinks", 25, 35, 40), # confirmed

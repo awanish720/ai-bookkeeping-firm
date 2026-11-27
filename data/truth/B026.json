@@ -38,10 +38,10 @@
       "unit": "pack",
       "qty": "4",
       "rate": "30.29",
-      "gst_rate": 18,
+      "gst_rate": 5,
       "taxable": "121.16",
-      "cgst": "10.90",
-      "sgst": "10.90",
+      "cgst": "3.03",
+      "sgst": "3.03",
       "igst": "0.00"
     },
     {
@@ -71,10 +71,10 @@
       "unit": "kg",
       "qty": "4",
       "rate": "153.89",
-      "gst_rate": 5,
+      "gst_rate": 12,
       "taxable": "615.56",
-      "cgst": "15.39",
-      "sgst": "15.39",
+      "cgst": "36.93",
+      "sgst": "36.93",
       "igst": "0.00"
     },
     {
@@ -82,27 +82,27 @@
       "unit": "bottle",
       "qty": "2",
       "rate": "37.28",
-      "gst_rate": 28,
+      "gst_rate": 40,
       "taxable": "74.56",
-      "cgst": "10.44",
-      "sgst": "10.44",
+      "cgst": "14.91",
+      "sgst": "14.91",
       "igst": "0.00"
     }
   ],
   "totals": {
     "taxable": "1342.91",
-    "cgst": "50.02",
-    "sgst": "50.02",
+    "cgst": "68.16",
+    "sgst": "68.16",
     "igst": "0.00",
-    "round_off": "+0.05",
-    "total": "1443.00"
+    "round_off": "-0.23",
+    "total": "1479.00"
   },
   "planted_error": {
     "type": "old_rate",
-    "line_index": 5,
-    "item": "Cola Soft Drink 750ml",
-    "printed_slab": 28,
-    "correct_slab": 40,
-    "correct_total": "1452.00"
+    "line_index": 4,
+    "item": "Toor Dal",
+    "printed_slab": 12,
+    "correct_slab": 5,
+    "correct_total": "1436.00"
   }
 }
