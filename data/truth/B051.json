@@ -1,0 +1,79 @@
+{
+  "bill_id": "B051",
+  "image": "B051.png",
+  "kind": "purchase",
+  "invoice_no": "KWT/0804",
+  "date": "2026-11-22",
+  "seller": {
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "state_code": "33",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2Z9",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "43",
+      "rate": "112.77",
+      "gst_rate": 5,
+      "taxable": "4849.11",
+      "cgst": "121.23",
+      "sgst": "121.23",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "46",
+      "rate": "50.58",
+      "gst_rate": 5,
+      "taxable": "2326.68",
+      "cgst": "58.17",
+      "sgst": "58.17",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "25",
+      "rate": "10.17",
+      "gst_rate": 5,
+      "taxable": "254.25",
+      "cgst": "6.36",
+      "sgst": "6.36",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "34",
+      "rate": "83.27",
+      "gst_rate": 0,
+      "taxable": "2831.18",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "10261.22",
+    "cgst": "185.76",
+    "sgst": "185.76",
+    "igst": "0.00",
+    "round_off": "+0.26",
+    "total": "10633.00"
+  },
+  "planted_error": null
+}

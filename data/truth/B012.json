@@ -1,0 +1,68 @@
+{
+  "bill_id": "B012",
+  "image": "B012.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0864",
+  "date": "2026-11-05",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Butter 100g",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "65.15",
+      "gst_rate": 5,
+      "taxable": "390.90",
+      "cgst": "9.77",
+      "sgst": "9.77",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "3",
+      "rate": "57.27",
+      "gst_rate": 5,
+      "taxable": "171.81",
+      "cgst": "4.30",
+      "sgst": "4.30",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "37.60",
+      "gst_rate": 18,
+      "taxable": "150.40",
+      "cgst": "13.54",
+      "sgst": "13.54",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "713.11",
+    "cgst": "27.61",
+    "sgst": "27.61",
+    "igst": "0.00",
+    "round_off": "-0.33",
+    "total": "768.00"
+  },
+  "planted_error": null
+}

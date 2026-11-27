@@ -1,0 +1,105 @@
+{
+  "bill_id": "B053",
+  "image": "B053.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0877",
+  "date": "2026-11-23",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "2",
+      "rate": "41.54",
+      "gst_rate": 40,
+      "taxable": "83.08",
+      "cgst": "16.62",
+      "sgst": "16.62",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Butter 100g",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "70.63",
+      "gst_rate": 5,
+      "taxable": "423.78",
+      "cgst": "10.59",
+      "sgst": "10.59",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "114.42",
+      "gst_rate": 18,
+      "taxable": "114.42",
+      "cgst": "10.30",
+      "sgst": "10.30",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "1",
+      "rate": "42.26",
+      "gst_rate": 40,
+      "taxable": "42.26",
+      "cgst": "8.45",
+      "sgst": "8.45",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "3",
+      "rate": "11.29",
+      "gst_rate": 5,
+      "taxable": "33.87",
+      "cgst": "0.85",
+      "sgst": "0.85",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "85.28",
+      "gst_rate": 0,
+      "taxable": "85.28",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "782.69",
+    "cgst": "46.81",
+    "sgst": "46.81",
+    "igst": "0.00",
+    "round_off": "-0.31",
+    "total": "376.00"
+  },
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "376.00",
+    "correct_total": "876.00"
+  }
+}

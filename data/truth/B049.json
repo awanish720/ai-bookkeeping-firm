@@ -1,0 +1,61 @@
+{
+  "bill_id": "B049",
+  "image": "B049.png",
+  "kind": "purchase",
+  "invoice_no": "KWT/0803",
+  "date": "2026-11-22",
+  "seller": {
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "state_code": "33",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2ZL",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "34",
+      "rate": "29.58",
+      "gst_rate": 5,
+      "taxable": "1005.72",
+      "cgst": "25.14",
+      "sgst": "25.14",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "12",
+      "rate": "8.80",
+      "gst_rate": 5,
+      "taxable": "105.60",
+      "cgst": "2.64",
+      "sgst": "2.64",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1111.32",
+    "cgst": "27.78",
+    "sgst": "27.78",
+    "igst": "0.00",
+    "round_off": "+0.12",
+    "total": "1167.00"
+  },
+  "planted_error": {
+    "type": "invalid_gstin",
+    "printed_gstin": "33YYSHH0911J2ZL",
+    "correct_gstin": "33YYSHH0911J2Z9"
+  }
+}

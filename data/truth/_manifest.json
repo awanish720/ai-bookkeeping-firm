@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "month": "2026-11",
+  "bills": 60,
+  "client": "Sri Anjali Provision Stores",
+  "client_gstin": "33KQQPH9986Z9ZK",
+  "planted_error_counts": {
+    "duplicate": 2,
+    "invalid_gstin": 3,
+    "old_rate": 3,
+    "wrong_total": 3,
+    "blurry": 2,
+    "rotated": 2
+  }
+}

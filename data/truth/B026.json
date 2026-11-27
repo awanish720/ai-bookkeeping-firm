@@ -1,0 +1,108 @@
+{
+  "bill_id": "B026",
+  "image": "B026.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0871",
+  "date": "2026-11-12",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "136.61",
+      "gst_rate": 5,
+      "taxable": "273.22",
+      "cgst": "6.83",
+      "sgst": "6.83",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "30.29",
+      "gst_rate": 18,
+      "taxable": "121.16",
+      "cgst": "10.90",
+      "sgst": "10.90",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "1",
+      "rate": "209.85",
+      "gst_rate": 5,
+      "taxable": "209.85",
+      "cgst": "5.25",
+      "sgst": "5.25",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "12.14",
+      "gst_rate": 5,
+      "taxable": "48.56",
+      "cgst": "1.21",
+      "sgst": "1.21",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "4",
+      "rate": "153.89",
+      "gst_rate": 5,
+      "taxable": "615.56",
+      "cgst": "15.39",
+      "sgst": "15.39",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "2",
+      "rate": "37.28",
+      "gst_rate": 28,
+      "taxable": "74.56",
+      "cgst": "10.44",
+      "sgst": "10.44",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1342.91",
+    "cgst": "50.02",
+    "sgst": "50.02",
+    "igst": "0.00",
+    "round_off": "+0.05",
+    "total": "1443.00"
+  },
+  "planted_error": {
+    "type": "old_rate",
+    "line_index": 5,
+    "item": "Cola Soft Drink 750ml",
+    "printed_slab": 28,
+    "correct_slab": 40,
+    "correct_total": "1452.00"
+  }
+}

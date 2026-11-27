@@ -1,0 +1,57 @@
+{
+  "bill_id": "B056",
+  "image": "B056.png",
+  "kind": "purchase",
+  "invoice_no": "PRP/0769",
+  "date": "2026-11-27",
+  "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "28",
+      "rate": "21.48",
+      "gst_rate": 0,
+      "taxable": "601.44",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Sugar",
+      "unit": "kg",
+      "qty": "50",
+      "rate": "45.32",
+      "gst_rate": 5,
+      "taxable": "2266.00",
+      "cgst": "56.65",
+      "sgst": "56.65",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "2867.44",
+    "cgst": "56.65",
+    "sgst": "56.65",
+    "igst": "0.00",
+    "round_off": "+0.26",
+    "total": "2981.00"
+  },
+  "planted_error": null
+}

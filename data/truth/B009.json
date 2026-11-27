@@ -1,0 +1,79 @@
+{
+  "bill_id": "B009",
+  "image": "B009.png",
+  "kind": "purchase",
+  "invoice_no": "VOS/0360",
+  "date": "2026-11-05",
+  "seller": {
+    "name": "Vel Oil & Spice Agency",
+    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
+    "state_code": "33",
+    "phone": "044-5550-9414",
+    "gstin": "33UCXFC8844O3ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "36",
+      "rate": "183.66",
+      "gst_rate": 5,
+      "taxable": "6611.76",
+      "cgst": "165.29",
+      "sgst": "165.29",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "47",
+      "rate": "27.67",
+      "gst_rate": 5,
+      "taxable": "1300.49",
+      "cgst": "32.51",
+      "sgst": "32.51",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "31",
+      "rate": "121.70",
+      "gst_rate": 5,
+      "taxable": "3772.70",
+      "cgst": "94.32",
+      "sgst": "94.32",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "33.32",
+      "gst_rate": 5,
+      "taxable": "799.68",
+      "cgst": "19.99",
+      "sgst": "19.99",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "12484.63",
+    "cgst": "312.11",
+    "sgst": "312.11",
+    "igst": "0.00",
+    "round_off": "+0.15",
+    "total": "13109.00"
+  },
+  "planted_error": null
+}

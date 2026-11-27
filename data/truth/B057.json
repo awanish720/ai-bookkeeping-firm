@@ -1,0 +1,101 @@
+{
+  "bill_id": "B057",
+  "image": "B057.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0878",
+  "date": "2026-11-27",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "1.5",
+      "rate": "144.96",
+      "gst_rate": 5,
+      "taxable": "217.44",
+      "cgst": "5.44",
+      "sgst": "5.44",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "5",
+      "rate": "155.33",
+      "gst_rate": 18,
+      "taxable": "776.65",
+      "cgst": "69.90",
+      "sgst": "69.90",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toothpaste 150g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "102.03",
+      "gst_rate": 5,
+      "taxable": "204.06",
+      "cgst": "5.10",
+      "sgst": "5.10",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "2",
+      "rate": "35.61",
+      "gst_rate": 40,
+      "taxable": "71.22",
+      "cgst": "14.24",
+      "sgst": "14.24",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "36.43",
+      "gst_rate": 5,
+      "taxable": "72.86",
+      "cgst": "1.82",
+      "sgst": "1.82",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "53.91",
+      "gst_rate": 5,
+      "taxable": "215.64",
+      "cgst": "5.39",
+      "sgst": "5.39",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1557.87",
+    "cgst": "101.89",
+    "sgst": "101.89",
+    "igst": "0.00",
+    "round_off": "+0.35",
+    "total": "1762.00"
+  },
+  "planted_error": null
+}

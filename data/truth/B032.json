@@ -1,0 +1,90 @@
+{
+  "bill_id": "B032",
+  "image": "B032.png",
+  "kind": "purchase",
+  "invoice_no": "KWT/0801",
+  "date": "2026-11-16",
+  "seller": {
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "state_code": "33",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2Z9",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "41",
+      "rate": "10.92",
+      "gst_rate": 5,
+      "taxable": "447.72",
+      "cgst": "11.19",
+      "sgst": "11.19",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "8.39",
+      "gst_rate": 5,
+      "taxable": "184.58",
+      "cgst": "4.61",
+      "sgst": "4.61",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "45",
+      "rate": "27.11",
+      "gst_rate": 18,
+      "taxable": "1219.95",
+      "cgst": "109.80",
+      "sgst": "109.80",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "39",
+      "rate": "110.53",
+      "gst_rate": 5,
+      "taxable": "4310.67",
+      "cgst": "107.77",
+      "sgst": "107.77",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "UHT Milk 1L",
+      "unit": "pack",
+      "qty": "33",
+      "rate": "66.69",
+      "gst_rate": 0,
+      "taxable": "2200.77",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "8363.69",
+    "cgst": "233.37",
+    "sgst": "233.37",
+    "igst": "0.00",
+    "round_off": "-0.43",
+    "total": "8830.00"
+  },
+  "planted_error": null
+}

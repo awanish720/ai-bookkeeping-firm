@@ -1,0 +1,82 @@
+{
+  "bill_id": "B004",
+  "image": "B004.png",
+  "kind": "purchase",
+  "invoice_no": "TSH/0122",
+  "date": "2026-11-02",
+  "seller": {
+    "name": "Thendral Soaps & Home Care",
+    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "state_code": "33",
+    "phone": "044-5550-2907",
+    "gstin": "33NQZHM8469P9ZC",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "26",
+      "rate": "34.95",
+      "gst_rate": 5,
+      "taxable": "908.70",
+      "cgst": "22.72",
+      "sgst": "22.72",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "44",
+      "rate": "106.17",
+      "gst_rate": 18,
+      "taxable": "4671.48",
+      "cgst": "420.43",
+      "sgst": "420.43",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toothpaste 150g",
+      "unit": "pack",
+      "qty": "37",
+      "rate": "84.74",
+      "gst_rate": 5,
+      "taxable": "3135.38",
+      "cgst": "78.38",
+      "sgst": "78.38",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "26",
+      "rate": "113.00",
+      "gst_rate": 18,
+      "taxable": "2938.00",
+      "cgst": "264.42",
+      "sgst": "264.42",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "11653.56",
+    "cgst": "785.95",
+    "sgst": "785.95",
+    "igst": "0.00",
+    "round_off": "-0.46",
+    "total": "13225.00"
+  },
+  "planted_error": {
+    "type": "rotated",
+    "angle": -10
+  }
+}

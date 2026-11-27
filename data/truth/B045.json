@@ -1,0 +1,104 @@
+{
+  "bill_id": "B045",
+  "image": "B045.png",
+  "kind": "purchase",
+  "invoice_no": "MCS/0345",
+  "date": "2026-11-09",
+  "seller": {
+    "name": "Malnad Coffee & Snacks Co",
+    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
+    "state_code": "29",
+    "phone": "044-5550-9486",
+    "gstin": "29ZASCY2081W7ZZ",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": true,
+  "lines": [
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "33",
+      "rate": "33.55",
+      "gst_rate": 18,
+      "taxable": "1107.15",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "199.29"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "19",
+      "rate": "9.63",
+      "gst_rate": 5,
+      "taxable": "182.97",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "9.15"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "29",
+      "rate": "108.20",
+      "gst_rate": 5,
+      "taxable": "3137.80",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "156.89"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "28",
+      "rate": "115.95",
+      "gst_rate": 5,
+      "taxable": "3246.60",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "162.33"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "46",
+      "rate": "9.60",
+      "gst_rate": 5,
+      "taxable": "441.60",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "22.08"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "29",
+      "rate": "44.79",
+      "gst_rate": 5,
+      "taxable": "1298.91",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "64.95"
+    }
+  ],
+  "totals": {
+    "taxable": "9415.03",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "614.69",
+    "round_off": "+0.28",
+    "total": "10030.00"
+  },
+  "planted_error": {
+    "type": "duplicate",
+    "duplicate_of": "B021"
+  }
+}

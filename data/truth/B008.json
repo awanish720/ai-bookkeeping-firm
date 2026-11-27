@@ -1,0 +1,101 @@
+{
+  "bill_id": "B008",
+  "image": "B008.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0862",
+  "date": "2026-11-04",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "5",
+      "rate": "60.05",
+      "gst_rate": 5,
+      "taxable": "300.25",
+      "cgst": "7.51",
+      "sgst": "7.51",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "82.28",
+      "gst_rate": 0,
+      "taxable": "411.40",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "143.05",
+      "gst_rate": 5,
+      "taxable": "572.20",
+      "cgst": "14.31",
+      "sgst": "14.31",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "59.18",
+      "gst_rate": 5,
+      "taxable": "59.18",
+      "cgst": "1.48",
+      "sgst": "1.48",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "23.78",
+      "gst_rate": 0,
+      "taxable": "23.78",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "1",
+      "rate": "110.11",
+      "gst_rate": 18,
+      "taxable": "110.11",
+      "cgst": "9.91",
+      "sgst": "9.91",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1476.92",
+    "cgst": "33.21",
+    "sgst": "33.21",
+    "igst": "0.00",
+    "round_off": "-0.34",
+    "total": "1543.00"
+  },
+  "planted_error": null
+}

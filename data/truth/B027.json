@@ -1,0 +1,82 @@
+{
+  "bill_id": "B027",
+  "image": "B027.png",
+  "kind": "purchase",
+  "invoice_no": "BTS/0219",
+  "date": "2026-11-13",
+  "seller": {
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": true,
+  "lines": [
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "115.79",
+      "gst_rate": 5,
+      "taxable": "2778.96",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "138.95"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "12",
+      "rate": "33.67",
+      "gst_rate": 5,
+      "taxable": "404.04",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "20.20"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "42",
+      "rate": "148.47",
+      "gst_rate": 5,
+      "taxable": "6235.74",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "311.79"
+    },
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "39",
+      "rate": "134.56",
+      "gst_rate": 5,
+      "taxable": "5247.84",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "262.39"
+    }
+  ],
+  "totals": {
+    "taxable": "14666.58",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "733.33",
+    "round_off": "+0.09",
+    "total": "15400.00"
+  },
+  "planted_error": {
+    "type": "blurry",
+    "blur_radius": 2.5
+  }
+}

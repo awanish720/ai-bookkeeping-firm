@@ -1,0 +1,57 @@
+{
+  "bill_id": "B028",
+  "image": "B028.png",
+  "kind": "purchase",
+  "invoice_no": "KWT/0800",
+  "date": "2026-11-14",
+  "seller": {
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "state_code": "33",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2Z9",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "46",
+      "rate": "33.02",
+      "gst_rate": 18,
+      "taxable": "1518.92",
+      "cgst": "136.70",
+      "sgst": "136.70",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "8.13",
+      "gst_rate": 5,
+      "taxable": "186.99",
+      "cgst": "4.67",
+      "sgst": "4.67",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1705.91",
+    "cgst": "141.37",
+    "sgst": "141.37",
+    "igst": "0.00",
+    "round_off": "+0.35",
+    "total": "1989.00"
+  },
+  "planted_error": null
+}

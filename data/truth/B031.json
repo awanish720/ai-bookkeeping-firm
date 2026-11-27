@@ -1,0 +1,79 @@
+{
+  "bill_id": "B031",
+  "image": "B031.png",
+  "kind": "purchase",
+  "invoice_no": "BTS/0220",
+  "date": "2026-11-15",
+  "seller": {
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": true,
+  "lines": [
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "12",
+      "rate": "123.77",
+      "gst_rate": 5,
+      "taxable": "1485.24",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "74.26"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "12",
+      "rate": "188.48",
+      "gst_rate": 5,
+      "taxable": "2261.76",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "113.09"
+    },
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "46",
+      "rate": "31.70",
+      "gst_rate": 5,
+      "taxable": "1458.20",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "72.91"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "120.15",
+      "gst_rate": 5,
+      "taxable": "2883.60",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "144.18"
+    }
+  ],
+  "totals": {
+    "taxable": "8088.80",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "404.44",
+    "round_off": "-0.24",
+    "total": "8493.00"
+  },
+  "planted_error": null
+}

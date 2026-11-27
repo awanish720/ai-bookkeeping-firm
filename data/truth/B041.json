@@ -1,0 +1,83 @@
+{
+  "bill_id": "B041",
+  "image": "B041.png",
+  "kind": "purchase",
+  "invoice_no": "TSH/0126",
+  "date": "2026-11-18",
+  "seller": {
+    "name": "Thendral Soaps & Home Care",
+    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "state_code": "33",
+    "phone": "044-5550-2907",
+    "gstin": "33NQZHM8469P9ZV",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "15",
+      "rate": "89.61",
+      "gst_rate": 18,
+      "taxable": "1344.15",
+      "cgst": "120.97",
+      "sgst": "120.97",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "34.33",
+      "gst_rate": 5,
+      "taxable": "755.26",
+      "cgst": "18.88",
+      "sgst": "18.88",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "19",
+      "rate": "89.84",
+      "gst_rate": 5,
+      "taxable": "1706.96",
+      "cgst": "42.67",
+      "sgst": "42.67",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "14",
+      "rate": "105.14",
+      "gst_rate": 18,
+      "taxable": "1471.96",
+      "cgst": "132.48",
+      "sgst": "132.48",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "5278.33",
+    "cgst": "315.00",
+    "sgst": "315.00",
+    "igst": "0.00",
+    "round_off": "-0.33",
+    "total": "5908.00"
+  },
+  "planted_error": {
+    "type": "invalid_gstin",
+    "printed_gstin": "33NQZHM8469P9ZV",
+    "correct_gstin": "33NQZHM8469P9ZC"
+  }
+}

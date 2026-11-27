@@ -1,0 +1,68 @@
+{
+  "bill_id": "B039",
+  "image": "B039.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0875",
+  "date": "2026-11-17",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "4",
+      "rate": "346.87",
+      "gst_rate": 5,
+      "taxable": "1387.48",
+      "cgst": "34.69",
+      "sgst": "34.69",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "133.62",
+      "gst_rate": 18,
+      "taxable": "267.24",
+      "cgst": "24.05",
+      "sgst": "24.05",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "2.5",
+      "rate": "166.91",
+      "gst_rate": 5,
+      "taxable": "417.28",
+      "cgst": "10.43",
+      "sgst": "10.43",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "2072.00",
+    "cgst": "69.17",
+    "sgst": "69.17",
+    "igst": "0.00",
+    "round_off": "-0.34",
+    "total": "2210.00"
+  },
+  "planted_error": null
+}

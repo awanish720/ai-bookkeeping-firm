@@ -1,0 +1,68 @@
+{
+  "bill_id": "B035",
+  "image": "B035.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0873",
+  "date": "2026-11-16",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Hotel Mullai Residency",
+    "address": "30, Main Road, Demo Colony, Chennai 600096",
+    "state_code": "33",
+    "phone": "044-5550-8645",
+    "gstin": "33QYPHR0457Z2Z5",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "1",
+      "rate": "98.73",
+      "gst_rate": 5,
+      "taxable": "98.73",
+      "cgst": "2.47",
+      "sgst": "2.47",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "3",
+      "rate": "61.36",
+      "gst_rate": 5,
+      "taxable": "184.08",
+      "cgst": "4.60",
+      "sgst": "4.60",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "3",
+      "rate": "149.03",
+      "gst_rate": 5,
+      "taxable": "447.09",
+      "cgst": "11.18",
+      "sgst": "11.18",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "729.90",
+    "cgst": "18.25",
+    "sgst": "18.25",
+    "igst": "0.00",
+    "round_off": "-0.40",
+    "total": "766.00"
+  },
+  "planted_error": null
+}

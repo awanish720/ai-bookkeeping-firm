@@ -1,0 +1,79 @@
+{
+  "bill_id": "B013",
+  "image": "B013.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0865",
+  "date": "2026-11-05",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "11.04",
+      "gst_rate": 5,
+      "taxable": "55.20",
+      "cgst": "1.38",
+      "sgst": "1.38",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Sugar",
+      "unit": "kg",
+      "qty": "4",
+      "rate": "48.68",
+      "gst_rate": 5,
+      "taxable": "194.72",
+      "cgst": "4.87",
+      "sgst": "4.87",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "4.5",
+      "rate": "46.42",
+      "gst_rate": 5,
+      "taxable": "208.89",
+      "cgst": "5.22",
+      "sgst": "5.22",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "6",
+      "rate": "127.99",
+      "gst_rate": 18,
+      "taxable": "767.94",
+      "cgst": "69.11",
+      "sgst": "69.11",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1226.75",
+    "cgst": "80.58",
+    "sgst": "80.58",
+    "igst": "0.00",
+    "round_off": "+0.09",
+    "total": "1388.00"
+  },
+  "planted_error": null
+}

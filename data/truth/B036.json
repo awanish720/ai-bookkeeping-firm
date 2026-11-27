@@ -1,0 +1,79 @@
+{
+  "bill_id": "B036",
+  "image": "B036.png",
+  "kind": "purchase",
+  "invoice_no": "ABD/0713",
+  "date": "2026-11-17",
+  "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "45",
+      "rate": "38.15",
+      "gst_rate": 40,
+      "taxable": "1716.75",
+      "cgst": "343.35",
+      "sgst": "343.35",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "29",
+      "rate": "33.35",
+      "gst_rate": 18,
+      "taxable": "967.15",
+      "cgst": "87.04",
+      "sgst": "87.04",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "18",
+      "rate": "33.68",
+      "gst_rate": 40,
+      "taxable": "606.24",
+      "cgst": "121.25",
+      "sgst": "121.25",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "25",
+      "rate": "8.59",
+      "gst_rate": 5,
+      "taxable": "214.75",
+      "cgst": "5.37",
+      "sgst": "5.37",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "3504.89",
+    "cgst": "557.01",
+    "sgst": "557.01",
+    "igst": "0.00",
+    "round_off": "+0.09",
+    "total": "4619.00"
+  },
+  "planted_error": null
+}

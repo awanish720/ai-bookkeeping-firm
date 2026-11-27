@@ -1,0 +1,90 @@
+{
+  "bill_id": "B059",
+  "image": "B059.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0880",
+  "date": "2026-11-28",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "3",
+      "rate": "113.38",
+      "gst_rate": 5,
+      "taxable": "340.14",
+      "cgst": "8.50",
+      "sgst": "8.50",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "4",
+      "rate": "207.23",
+      "gst_rate": 5,
+      "taxable": "828.92",
+      "cgst": "20.72",
+      "sgst": "20.72",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "4",
+      "rate": "333.85",
+      "gst_rate": 5,
+      "taxable": "1335.40",
+      "cgst": "33.39",
+      "sgst": "33.39",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "60.69",
+      "gst_rate": 5,
+      "taxable": "303.45",
+      "cgst": "7.59",
+      "sgst": "7.59",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "4",
+      "rate": "33.46",
+      "gst_rate": 40,
+      "taxable": "133.84",
+      "cgst": "26.77",
+      "sgst": "26.77",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "2941.75",
+    "cgst": "96.97",
+    "sgst": "96.97",
+    "igst": "0.00",
+    "round_off": "+0.31",
+    "total": "3136.00"
+  },
+  "planted_error": null
+}

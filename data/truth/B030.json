@@ -1,0 +1,57 @@
+{
+  "bill_id": "B030",
+  "image": "B030.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0872",
+  "date": "2026-11-14",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Butter 100g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "62.87",
+      "gst_rate": 5,
+      "taxable": "125.74",
+      "cgst": "3.14",
+      "sgst": "3.14",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toothpaste 150g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "104.69",
+      "gst_rate": 5,
+      "taxable": "209.38",
+      "cgst": "5.23",
+      "sgst": "5.23",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "335.12",
+    "cgst": "8.37",
+    "sgst": "8.37",
+    "igst": "0.00",
+    "round_off": "+0.14",
+    "total": "352.00"
+  },
+  "planted_error": null
+}

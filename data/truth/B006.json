@@ -1,0 +1,83 @@
+{
+  "bill_id": "B006",
+  "image": "B006.png",
+  "kind": "purchase",
+  "invoice_no": "PRP/0766",
+  "date": "2026-11-03",
+  "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "17",
+      "rate": "23.06",
+      "gst_rate": 0,
+      "taxable": "392.02",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "29",
+      "rate": "38.71",
+      "gst_rate": 5,
+      "taxable": "1122.59",
+      "cgst": "28.06",
+      "sgst": "28.06",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "24",
+      "rate": "103.44",
+      "gst_rate": 5,
+      "taxable": "2482.56",
+      "cgst": "62.06",
+      "sgst": "62.06",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "30",
+      "rate": "52.42",
+      "gst_rate": 5,
+      "taxable": "1572.60",
+      "cgst": "39.32",
+      "sgst": "39.32",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "5569.77",
+    "cgst": "129.44",
+    "sgst": "129.44",
+    "igst": "0.00",
+    "round_off": "+0.35",
+    "total": "6329.00"
+  },
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "6329.00",
+    "correct_total": "5829.00"
+  }
+}

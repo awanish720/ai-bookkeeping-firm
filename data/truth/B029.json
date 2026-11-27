@@ -1,0 +1,101 @@
+{
+  "bill_id": "B029",
+  "image": "B029.png",
+  "kind": "purchase",
+  "invoice_no": "ABD/0711",
+  "date": "2026-11-14",
+  "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "36",
+      "rate": "28.86",
+      "gst_rate": 40,
+      "taxable": "1038.96",
+      "cgst": "207.79",
+      "sgst": "207.79",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "27",
+      "rate": "48.62",
+      "gst_rate": 5,
+      "taxable": "1312.74",
+      "cgst": "32.82",
+      "sgst": "32.82",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "26",
+      "rate": "9.98",
+      "gst_rate": 5,
+      "taxable": "259.48",
+      "cgst": "6.49",
+      "sgst": "6.49",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "20",
+      "rate": "8.93",
+      "gst_rate": 5,
+      "taxable": "178.60",
+      "cgst": "4.47",
+      "sgst": "4.47",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "46",
+      "rate": "25.29",
+      "gst_rate": 18,
+      "taxable": "1163.34",
+      "cgst": "104.70",
+      "sgst": "104.70",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "46",
+      "rate": "37.00",
+      "gst_rate": 40,
+      "taxable": "1702.00",
+      "cgst": "340.40",
+      "sgst": "340.40",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "5655.12",
+    "cgst": "696.67",
+    "sgst": "696.67",
+    "igst": "0.00",
+    "round_off": "-0.46",
+    "total": "7048.00"
+  },
+  "planted_error": null
+}

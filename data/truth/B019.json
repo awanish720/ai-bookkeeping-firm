@@ -1,0 +1,75 @@
+{
+  "bill_id": "B019",
+  "image": "B019.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0868",
+  "date": "2026-11-07",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "34.33",
+      "gst_rate": 12,
+      "taxable": "34.33",
+      "cgst": "2.06",
+      "sgst": "2.06",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "4",
+      "rate": "140.33",
+      "gst_rate": 5,
+      "taxable": "561.32",
+      "cgst": "14.03",
+      "sgst": "14.03",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "1",
+      "rate": "39.16",
+      "gst_rate": 5,
+      "taxable": "39.16",
+      "cgst": "0.98",
+      "sgst": "0.98",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "634.81",
+    "cgst": "17.07",
+    "sgst": "17.07",
+    "igst": "0.00",
+    "round_off": "+0.05",
+    "total": "669.00"
+  },
+  "planted_error": {
+    "type": "old_rate",
+    "line_index": 0,
+    "item": "Toilet Soap 100g",
+    "printed_slab": 12,
+    "correct_slab": 5,
+    "correct_total": "667.00"
+  }
+}

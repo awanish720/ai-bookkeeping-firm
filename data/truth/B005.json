@@ -1,0 +1,101 @@
+{
+  "bill_id": "B005",
+  "image": "B005.png",
+  "kind": "purchase",
+  "invoice_no": "TSH/0123",
+  "date": "2026-11-03",
+  "seller": {
+    "name": "Thendral Soaps & Home Care",
+    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "state_code": "33",
+    "phone": "044-5550-2907",
+    "gstin": "33NQZHM8469P9ZC",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "38",
+      "rate": "117.38",
+      "gst_rate": 18,
+      "taxable": "4460.44",
+      "cgst": "401.44",
+      "sgst": "401.44",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toothpaste 150g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "75.54",
+      "gst_rate": 5,
+      "taxable": "1661.88",
+      "cgst": "41.55",
+      "sgst": "41.55",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "31",
+      "rate": "105.79",
+      "gst_rate": 18,
+      "taxable": "3279.49",
+      "cgst": "295.15",
+      "sgst": "295.15",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "38",
+      "rate": "115.99",
+      "gst_rate": 18,
+      "taxable": "4407.62",
+      "cgst": "396.69",
+      "sgst": "396.69",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "21",
+      "rate": "33.32",
+      "gst_rate": 5,
+      "taxable": "699.72",
+      "cgst": "17.49",
+      "sgst": "17.49",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "24",
+      "rate": "100.40",
+      "gst_rate": 5,
+      "taxable": "2409.60",
+      "cgst": "60.24",
+      "sgst": "60.24",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "16918.75",
+    "cgst": "1212.56",
+    "sgst": "1212.56",
+    "igst": "0.00",
+    "round_off": "+0.13",
+    "total": "19344.00"
+  },
+  "planted_error": null
+}

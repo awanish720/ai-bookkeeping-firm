@@ -1,0 +1,79 @@
+{
+  "bill_id": "B058",
+  "image": "B058.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0879",
+  "date": "2026-11-28",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "91.82",
+      "gst_rate": 0,
+      "taxable": "183.64",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "22.13",
+      "gst_rate": 0,
+      "taxable": "132.78",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "0.5",
+      "rate": "128.10",
+      "gst_rate": 5,
+      "taxable": "64.05",
+      "cgst": "1.60",
+      "sgst": "1.60",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "33.50",
+      "gst_rate": 18,
+      "taxable": "67.00",
+      "cgst": "6.03",
+      "sgst": "6.03",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "447.47",
+    "cgst": "7.63",
+    "sgst": "7.63",
+    "igst": "0.00",
+    "round_off": "+0.27",
+    "total": "463.00"
+  },
+  "planted_error": null
+}

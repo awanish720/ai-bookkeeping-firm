@@ -1,0 +1,101 @@
+{
+  "bill_id": "B017",
+  "image": "B017.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0866",
+  "date": "2026-11-06",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "4",
+      "rate": "97.65",
+      "gst_rate": 18,
+      "taxable": "390.60",
+      "cgst": "35.15",
+      "sgst": "35.15",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "UHT Milk 1L",
+      "unit": "pack",
+      "qty": "3",
+      "rate": "71.54",
+      "gst_rate": 0,
+      "taxable": "214.62",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "5",
+      "rate": "377.12",
+      "gst_rate": 5,
+      "taxable": "1885.60",
+      "cgst": "47.14",
+      "sgst": "47.14",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "38.65",
+      "gst_rate": 5,
+      "taxable": "154.60",
+      "cgst": "3.87",
+      "sgst": "3.87",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "43.41",
+      "gst_rate": 5,
+      "taxable": "260.46",
+      "cgst": "6.51",
+      "sgst": "6.51",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "2",
+      "rate": "124.60",
+      "gst_rate": 18,
+      "taxable": "249.20",
+      "cgst": "22.43",
+      "sgst": "22.43",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "3155.08",
+    "cgst": "115.10",
+    "sgst": "115.10",
+    "igst": "0.00",
+    "round_off": "-0.28",
+    "total": "3385.00"
+  },
+  "planted_error": null
+}

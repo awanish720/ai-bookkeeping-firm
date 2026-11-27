@@ -1,0 +1,79 @@
+{
+  "bill_id": "B016",
+  "image": "B016.png",
+  "kind": "purchase",
+  "invoice_no": "ABD/0708",
+  "date": "2026-11-06",
+  "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "49.48",
+      "gst_rate": 5,
+      "taxable": "1187.52",
+      "cgst": "29.69",
+      "sgst": "29.69",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "26",
+      "rate": "33.86",
+      "gst_rate": 18,
+      "taxable": "880.36",
+      "cgst": "79.23",
+      "sgst": "79.23",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "34",
+      "rate": "37.77",
+      "gst_rate": 40,
+      "taxable": "1284.18",
+      "cgst": "256.84",
+      "sgst": "256.84",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "34",
+      "rate": "10.09",
+      "gst_rate": 5,
+      "taxable": "343.06",
+      "cgst": "8.58",
+      "sgst": "8.58",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "3695.12",
+    "cgst": "374.34",
+    "sgst": "374.34",
+    "igst": "0.00",
+    "round_off": "+0.20",
+    "total": "4444.00"
+  },
+  "planted_error": null
+}

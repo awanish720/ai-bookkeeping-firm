@@ -1,0 +1,68 @@
+{
+  "bill_id": "B034",
+  "image": "B034.png",
+  "kind": "purchase",
+  "invoice_no": "ABD/0712",
+  "date": "2026-11-16",
+  "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "18",
+      "rate": "11.72",
+      "gst_rate": 5,
+      "taxable": "210.96",
+      "cgst": "5.27",
+      "sgst": "5.27",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "16",
+      "rate": "8.97",
+      "gst_rate": 5,
+      "taxable": "143.52",
+      "cgst": "3.59",
+      "sgst": "3.59",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "28",
+      "rate": "52.63",
+      "gst_rate": 5,
+      "taxable": "1473.64",
+      "cgst": "36.84",
+      "sgst": "36.84",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1828.12",
+    "cgst": "45.70",
+    "sgst": "45.70",
+    "igst": "0.00",
+    "round_off": "+0.48",
+    "total": "1920.00"
+  },
+  "planted_error": null
+}

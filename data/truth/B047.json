@@ -1,0 +1,79 @@
+{
+  "bill_id": "B047",
+  "image": "B047.png",
+  "kind": "purchase",
+  "invoice_no": "MCS/0347",
+  "date": "2026-11-21",
+  "seller": {
+    "name": "Malnad Coffee & Snacks Co",
+    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
+    "state_code": "29",
+    "phone": "044-5550-9486",
+    "gstin": "29ZASCY2081W7ZZ",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": true,
+  "lines": [
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "41",
+      "rate": "10.80",
+      "gst_rate": 5,
+      "taxable": "442.80",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "22.14"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "42",
+      "rate": "53.79",
+      "gst_rate": 5,
+      "taxable": "2259.18",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "112.96"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "31",
+      "rate": "97.69",
+      "gst_rate": 5,
+      "taxable": "3028.39",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "151.42"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "135.72",
+      "gst_rate": 5,
+      "taxable": "2985.84",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "149.29"
+    }
+  ],
+  "totals": {
+    "taxable": "8716.21",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "435.81",
+    "round_off": "-0.02",
+    "total": "9152.00"
+  },
+  "planted_error": null
+}

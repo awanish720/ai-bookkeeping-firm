@@ -1,0 +1,61 @@
+{
+  "bill_id": "B046",
+  "image": "B046.png",
+  "kind": "purchase",
+  "invoice_no": "PRP/0768",
+  "date": "2026-11-21",
+  "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZI",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "50",
+      "rate": "102.17",
+      "gst_rate": 5,
+      "taxable": "5108.50",
+      "cgst": "127.71",
+      "sgst": "127.71",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "42",
+      "rate": "126.42",
+      "gst_rate": 5,
+      "taxable": "5309.64",
+      "cgst": "132.74",
+      "sgst": "132.74",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "10418.14",
+    "cgst": "260.45",
+    "sgst": "260.45",
+    "igst": "0.00",
+    "round_off": "-0.04",
+    "total": "10939.00"
+  },
+  "planted_error": {
+    "type": "invalid_gstin",
+    "printed_gstin": "33AVPFG6455Z7ZI",
+    "correct_gstin": "33AVPFG6455Z7ZR"
+  }
+}

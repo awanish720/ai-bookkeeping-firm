@@ -1,0 +1,57 @@
+{
+  "bill_id": "B022",
+  "image": "B022.png",
+  "kind": "purchase",
+  "invoice_no": "VOS/0361",
+  "date": "2026-11-10",
+  "seller": {
+    "name": "Vel Oil & Spice Agency",
+    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
+    "state_code": "33",
+    "phone": "044-5550-9414",
+    "gstin": "33UCXFC8844O3ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "48",
+      "rate": "138.76",
+      "gst_rate": 5,
+      "taxable": "6660.48",
+      "cgst": "166.51",
+      "sgst": "166.51",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "37",
+      "rate": "186.36",
+      "gst_rate": 5,
+      "taxable": "6895.32",
+      "cgst": "172.38",
+      "sgst": "172.38",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "13555.80",
+    "cgst": "338.89",
+    "sgst": "338.89",
+    "igst": "0.00",
+    "round_off": "+0.42",
+    "total": "14234.00"
+  },
+  "planted_error": null
+}

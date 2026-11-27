@@ -1,0 +1,57 @@
+{
+  "bill_id": "B002",
+  "image": "B002.png",
+  "kind": "purchase",
+  "invoice_no": "KWT/0799",
+  "date": "2026-11-02",
+  "seller": {
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "state_code": "33",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2Z9",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "34",
+      "rate": "53.23",
+      "gst_rate": 5,
+      "taxable": "1809.82",
+      "cgst": "45.25",
+      "sgst": "45.25",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "34",
+      "rate": "70.52",
+      "gst_rate": 0,
+      "taxable": "2397.68",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "4207.50",
+    "cgst": "45.25",
+    "sgst": "45.25",
+    "igst": "0.00",
+    "round_off": "+0.00",
+    "total": "4298.00"
+  },
+  "planted_error": null
+}

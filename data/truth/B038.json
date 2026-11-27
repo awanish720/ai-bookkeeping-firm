@@ -1,0 +1,57 @@
+{
+  "bill_id": "B038",
+  "image": "B038.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0874",
+  "date": "2026-11-17",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "3",
+      "rate": "46.04",
+      "gst_rate": 5,
+      "taxable": "138.12",
+      "cgst": "3.45",
+      "sgst": "3.45",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "4",
+      "rate": "243.36",
+      "gst_rate": 5,
+      "taxable": "973.44",
+      "cgst": "24.34",
+      "sgst": "24.34",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1111.56",
+    "cgst": "27.79",
+    "sgst": "27.79",
+    "igst": "0.00",
+    "round_off": "-0.14",
+    "total": "1167.00"
+  },
+  "planted_error": null
+}

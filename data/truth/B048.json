@@ -1,0 +1,57 @@
+{
+  "bill_id": "B048",
+  "image": "B048.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0876",
+  "date": "2026-11-21",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Hotel Mullai Residency",
+    "address": "30, Main Road, Demo Colony, Chennai 600096",
+    "state_code": "33",
+    "phone": "044-5550-8645",
+    "gstin": "33QYPHR0457Z2Z5",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "4",
+      "rate": "134.96",
+      "gst_rate": 5,
+      "taxable": "539.84",
+      "cgst": "13.50",
+      "sgst": "13.50",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "10.99",
+      "gst_rate": 5,
+      "taxable": "54.95",
+      "cgst": "1.37",
+      "sgst": "1.37",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "594.79",
+    "cgst": "14.87",
+    "sgst": "14.87",
+    "igst": "0.00",
+    "round_off": "+0.47",
+    "total": "625.00"
+  },
+  "planted_error": null
+}

@@ -1,0 +1,83 @@
+{
+  "bill_id": "B018",
+  "image": "B018.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0867",
+  "date": "2026-11-07",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "4.5",
+      "rate": "126.92",
+      "gst_rate": 5,
+      "taxable": "571.14",
+      "cgst": "14.28",
+      "sgst": "14.28",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "35.33",
+      "gst_rate": 5,
+      "taxable": "176.65",
+      "cgst": "4.42",
+      "sgst": "4.42",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "3",
+      "rate": "25.28",
+      "gst_rate": 0,
+      "taxable": "75.84",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "2",
+      "rate": "166.65",
+      "gst_rate": 5,
+      "taxable": "333.30",
+      "cgst": "8.33",
+      "sgst": "8.33",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1156.93",
+    "cgst": "27.03",
+    "sgst": "27.03",
+    "igst": "0.00",
+    "round_off": "+0.01",
+    "total": "1191.00"
+  },
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "1191.00",
+    "correct_total": "1211.00"
+  }
+}

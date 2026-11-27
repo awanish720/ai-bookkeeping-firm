@@ -1,0 +1,57 @@
+{
+  "bill_id": "B014",
+  "image": "B014.png",
+  "kind": "purchase",
+  "invoice_no": "PRP/0767",
+  "date": "2026-11-06",
+  "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "26",
+      "rate": "105.24",
+      "gst_rate": 5,
+      "taxable": "2736.24",
+      "cgst": "68.41",
+      "sgst": "68.41",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "16",
+      "rate": "18.14",
+      "gst_rate": 0,
+      "taxable": "290.24",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "3026.48",
+    "cgst": "68.41",
+    "sgst": "68.41",
+    "igst": "0.00",
+    "round_off": "-0.30",
+    "total": "3163.00"
+  },
+  "planted_error": null
+}

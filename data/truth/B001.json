@@ -1,0 +1,90 @@
+{
+  "bill_id": "B001",
+  "image": "B001.png",
+  "kind": "sale",
+  "invoice_no": "SAP/0861",
+  "date": "2026-11-01",
+  "seller": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "0.5",
+      "rate": "129.16",
+      "gst_rate": 5,
+      "taxable": "64.58",
+      "cgst": "1.61",
+      "sgst": "1.61",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "5",
+      "rate": "26.36",
+      "gst_rate": 0,
+      "taxable": "131.80",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "41.84",
+      "gst_rate": 18,
+      "taxable": "251.04",
+      "cgst": "22.59",
+      "sgst": "22.59",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "6",
+      "rate": "31.60",
+      "gst_rate": 40,
+      "taxable": "189.60",
+      "cgst": "37.92",
+      "sgst": "37.92",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "4",
+      "rate": "32.96",
+      "gst_rate": 5,
+      "taxable": "131.84",
+      "cgst": "3.30",
+      "sgst": "3.30",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "768.86",
+    "cgst": "65.42",
+    "sgst": "65.42",
+    "igst": "0.00",
+    "round_off": "+0.30",
+    "total": "900.00"
+  },
+  "planted_error": null
+}

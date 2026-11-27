@@ -1,0 +1,57 @@
+{
+  "bill_id": "B060",
+  "image": "B060.png",
+  "kind": "purchase",
+  "invoice_no": "PRP/0770",
+  "date": "2026-11-30",
+  "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "41",
+      "rate": "102.47",
+      "gst_rate": 5,
+      "taxable": "4201.27",
+      "cgst": "105.03",
+      "sgst": "105.03",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "45",
+      "rate": "41.31",
+      "gst_rate": 5,
+      "taxable": "1858.95",
+      "cgst": "46.47",
+      "sgst": "46.47",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "6060.22",
+    "cgst": "151.50",
+    "sgst": "151.50",
+    "igst": "0.00",
+    "round_off": "-0.22",
+    "total": "6363.00"
+  },
+  "planted_error": null
+}

@@ -1,0 +1,57 @@
+{
+  "bill_id": "B003",
+  "image": "B003.png",
+  "kind": "purchase",
+  "invoice_no": "ABD/0706",
+  "date": "2026-11-02",
+  "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": false,
+  "lines": [
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "24",
+      "rate": "36.62",
+      "gst_rate": 40,
+      "taxable": "878.88",
+      "cgst": "175.78",
+      "sgst": "175.78",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "25.46",
+      "gst_rate": 18,
+      "taxable": "585.58",
+      "cgst": "52.70",
+      "sgst": "52.70",
+      "igst": "0.00"
+    }
+  ],
+  "totals": {
+    "taxable": "1464.46",
+    "cgst": "228.48",
+    "sgst": "228.48",
+    "igst": "0.00",
+    "round_off": "-0.42",
+    "total": "1921.00"
+  },
+  "planted_error": null
+}

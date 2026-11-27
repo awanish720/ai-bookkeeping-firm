@@ -1,0 +1,90 @@
+{
+  "bill_id": "B052",
+  "image": "B052.png",
+  "kind": "purchase",
+  "invoice_no": "BTS/0221",
+  "date": "2026-11-22",
+  "seller": {
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
+    "role": "supplier"
+  },
+  "buyer": {
+    "name": "Sri Anjali Provision Stores",
+    "address": "14, Temple Street, Example Nagar, Chennai 600099",
+    "state_code": "33",
+    "phone": "044-5550-2951",
+    "gstin": "33KQQPH9986Z9ZK",
+    "role": "client"
+  },
+  "interstate": true,
+  "lines": [
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "29",
+      "rate": "28.34",
+      "gst_rate": 5,
+      "taxable": "821.86",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "41.09"
+    },
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "13",
+      "rate": "128.56",
+      "gst_rate": 5,
+      "taxable": "1671.28",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "83.56"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "41",
+      "rate": "111.09",
+      "gst_rate": 5,
+      "taxable": "4554.69",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "227.73"
+    },
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "29",
+      "rate": "42.75",
+      "gst_rate": 5,
+      "taxable": "1239.75",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "61.99"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "35",
+      "rate": "113.23",
+      "gst_rate": 5,
+      "taxable": "3963.05",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "198.15"
+    }
+  ],
+  "totals": {
+    "taxable": "12250.63",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "612.52",
+    "round_off": "-0.15",
+    "total": "12863.00"
+  },
+  "planted_error": null
+}
