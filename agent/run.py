@@ -82,6 +82,39 @@ def second_look(path: Path, outcome, client: dict, month: str, trace: Trace, sto
     return (retry if improved else outcome), True, improved
 
 
+def is_low_confidence(bill) -> bool:
+    return bill.confidence < MIN_CONFIDENCE or bool(bill.unclear_fields)
+
+
+def second_opinion(path: Path, outcome, trace: Trace, stop: threading.Event):
+    """For a low-confidence bill, ask the MAIN model once (only if it is healthy) and keep the
+    reading with the higher confidence; a tie keeps the original. Returns (outcome, tried, kept_new,
+    unavailable). If the main model is unhealthy nothing is faked: the original stands and the
+    bill goes to review as before."""
+    if isinstance(outcome, Exception) or stop.is_set() or not is_low_confidence(outcome.bill):
+        return outcome, False, False, False
+    before = outcome.bill.confidence
+    started = time.time()
+    try:
+        opinion = extract_bill_cached(path, main_only=True)
+    except llm.MainModelUnavailable:
+        trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
+                  "main model not healthy right now: no second opinion, keeping the first reading", started)
+        return outcome, False, False, True
+    except llm.QuotaExhausted:
+        stop.set()
+        return outcome, True, False, False
+    except (ExtractError, llm.LLMError) as e:
+        trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
+                  f"second opinion failed ({e}); keeping the first reading", started)
+        return outcome, True, False, False
+    kept_new = opinion.bill.confidence > before
+    trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
+              f"main model confidence {opinion.bill.confidence:.2f} -> " + ("kept the new reading" if kept_new else "kept the first reading"),
+              started, opinion.model + (" (cache)" if opinion.from_cache else ""))
+    return (opinion if kept_new else outcome), True, kept_new, False
+
+
 class NotProcessed(Exception):
     """The run stopped (daily quota) before this bill was read. Not a failure: resume later."""
 
@@ -147,7 +180,8 @@ def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, t
     return {"status": "posted"}
 
 
-def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None) -> dict:
+def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
+        use_second_look: bool = True, use_second_opinion: bool = True) -> dict:
     client = json.loads((ROOT / "data" / "client.json").read_text())
     images = sorted(p for p in bills_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
     if limit:
@@ -175,10 +209,21 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
             outcomes[i] = extract_one(images[i], trace, stop)
 
     # A second look at bills the model seems to have misread (blur, small print, a dropped digit).
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        looked = list(pool.map(lambda a: second_look(a[0], a[1], client, month, trace, stop), zip(images, outcomes)))
-    outcomes = [o for o, _, _ in looked]
-    tried, improved = sum(t for _, t, _ in looked), sum(i for _, _, i in looked)
+    tried = improved = 0
+    if use_second_look:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            looked = list(pool.map(lambda a: second_look(a[0], a[1], client, month, trace, stop), zip(images, outcomes)))
+        outcomes = [o for o, _, _ in looked]
+        tried, improved = sum(t for _, t, _ in looked), sum(i for _, _, i in looked)
+
+    # A second opinion from the main model, for bills the reader itself is unsure about.
+    op_tried = op_kept = op_unavailable = 0
+    if use_second_opinion:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            opinions = list(pool.map(lambda a: second_opinion(a[0], a[1], trace, stop), zip(images, outcomes)))
+        outcomes = [o for o, _, _, _ in opinions]
+        op_tried, op_kept = sum(t for _, t, _, _ in opinions), sum(k for _, _, k, _ in opinions)
+        op_unavailable = sum(u for _, _, _, u in opinions)
 
     # Stage 2: decide in bill order, so a duplicate is always seen AFTER its original.
     results = [process_one(p, o, client, month, ledger, trace) for p, o in zip(images, outcomes)]
@@ -199,6 +244,9 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
         print(f"failed x{n}: {reason}")
     if tried:
         print(f"second look (sharpened re-read): tried {tried} bills, improved {improved}")
+    if op_tried or op_unavailable:
+        print(f"second opinion (main model): tried {op_tried}, kept the new reading {op_kept}, "
+              f"main model unavailable for {op_unavailable}")
     if models:
         print("models used: " + ", ".join(f"{m} x{n}" for m, n in models.items()))
     print(f"time: {time.time() - run_started:.0f}s   read from cache: {cached}   trace: {trace.path.relative_to(ROOT)}")
@@ -208,7 +256,8 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
     print("Nothing was filed. Flagged bills wait in the review queue for a human.")
     return {"counts": counts, "reasons": dict(reasons), "results": results, "images": images,
             "outcomes": outcomes, "not_processed": not_processed,
-            "second_look": {"tried": tried, "improved": improved}}
+            "second_look": {"tried": tried, "improved": improved},
+            "second_opinion": {"tried": op_tried, "kept": op_kept, "main_unavailable": op_unavailable}}
 
 
 def main() -> None:
@@ -217,10 +266,13 @@ def main() -> None:
     parser.add_argument("--bills-dir", type=Path, default=ROOT / "data" / "bills")
     parser.add_argument("--workers", type=int, default=2, help="bills read in parallel")
     parser.add_argument("--limit", type=int, default=0, help="only the first N bills (for quick tests)")
+    parser.add_argument("--no-second-look", action="store_true", help="skip the sharpened re-read of misread bills")
+    parser.add_argument("--no-second-opinion", action="store_true", help="skip the main-model re-read of low-confidence bills")
     args = parser.parse_args()
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month):
         raise SystemExit("--month must look like 2026-11")
-    summary = run(args.month, args.bills_dir, args.workers, args.limit)
+    summary = run(args.month, args.bills_dir, args.workers, args.limit,
+                  use_second_look=not args.no_second_look, use_second_opinion=not args.no_second_opinion)
     if summary["not_processed"]:
         sys.exit(2)          # partial run: lets scripts tell "stopped early" from "finished"
 

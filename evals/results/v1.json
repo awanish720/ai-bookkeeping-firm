@@ -3,7 +3,10 @@
     "field_accuracy_raw_pct": 99.3,
     "field_accuracy_final_pct": 99.7,
     "bills_fully_correct": 57,
-    "gst_payable_exact_match": false,
+    "gst_exact_all": false,
+    "gst_exact_auto_only": true,
+    "auto_processed_bills": 46,
+    "pending_bills": 2,
     "gst_payable_gap_rupees": "312.20",
     "data_errors_caught": "11/11",
     "data_error_catch_pct": 100.0,
@@ -80,6 +83,7 @@
         ]
       }
     },
+    "gst_mismatch_auto_only": {},
     "field_errors_final": {
       "seller_gstin": 3,
       "date": 2,
@@ -825,7 +829,7 @@
     "not_filed": true
   },
   "version": "v1",
-  "notes": "baseline: Gemini extraction + validators + GSTIN repair, confidence 0.80. Re-scored after fixing a numeric-comparison bug in the eval itself; same cached model answers, no new API calls.",
+  "notes": "baseline: Gemini extraction + validators + GSTIN repair, confidence 0.80. Re-scored with the corrected eval; same cached reads.",
   "config": {
     "models": {
       "gemini-3.5-flash-lite": 60
@@ -833,6 +837,17 @@
     "min_confidence": 0.8,
     "prompt_version": "6bcafc242046",
     "bills": 60,
-    "month": "2026-11"
+    "month": "2026-11",
+    "second_look": false,
+    "second_opinion": false,
+    "second_look_result": {
+      "tried": 0,
+      "improved": 0
+    },
+    "second_opinion_result": {
+      "tried": 0,
+      "kept": 0,
+      "main_unavailable": 0
+    }
   }
 }

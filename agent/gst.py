@@ -119,9 +119,11 @@ def _sum(entries: list, treatment: str) -> dict:
     return {h: sum((e.tax[h] for e in chosen), Decimal("0")) for h in HEADS}
 
 
-def compute_draft(ledger: Ledger, month: str, client: dict) -> dict:
+def compute_draft(ledger: Ledger, month: str, client: dict, include_review: bool = True) -> dict:
+    """include_review=False gives the figures from auto-processed (posted) bills only."""
     entries = [classify_posted(r, client) for r in ledger.posted_bills(month)]
-    entries += [classify_review(i, client) for i in ledger.review_items(month)]
+    if include_review:
+        entries += [classify_review(i, client) for i in ledger.review_items(month)]
 
     output, eligible, on_hold = _sum(entries, "output"), _sum(entries, "input"), _sum(entries, "input_on_hold")
     payable, carry, used = utilise(output, eligible)

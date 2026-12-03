@@ -105,14 +105,14 @@ def enhance_image_bytes(data: bytes) -> bytes:
         return out.getvalue()
 
 
-def extract_bill(path, enhanced: bool = False) -> ExtractionResult:
+def extract_bill(path, enhanced: bool = False, main_only: bool = False) -> ExtractionResult:
     path = Path(path)
     data, mime = _load_image_bytes(path)
     if enhanced:
         data, mime = enhance_image_bytes(data), "image/png"
     result = llm.generate(
         [types.Part.from_bytes(data=data, mime_type=mime), "Extract this bill."],
-        schema=ExtractedBill, system=SYSTEM_PROMPT)
+        schema=ExtractedBill, system=SYSTEM_PROMPT, main_only=main_only)
     bill = result.parsed
     if not isinstance(bill, ExtractedBill):       # SDK could not parse: try the raw text
         try:
@@ -124,12 +124,14 @@ def extract_bill(path, enhanced: bool = False) -> ExtractionResult:
     return ExtractionResult(bill, result.model, result.duration_s)
 
 
-def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = False) -> ExtractionResult:
+def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = False,
+                        main_only: bool = False) -> ExtractionResult:
     """Like extract_bill, but saves each answer to disk and reuses it on reruns.
     A cached answer is used only if the image bytes AND the prompt version still match.
     Failures are never cached. Cached answers hold the model's raw reading (before any repair)."""
     path = Path(path)
-    cache_file = Path(cache_dir) / (f"{path.stem}.enhanced.json" if enhanced else f"{path.stem}.json")
+    variant = ("." + "enhanced" if enhanced else "") + ("." + "opinion" if main_only else "")
+    cache_file = Path(cache_dir) / f"{path.stem}{variant}.json"
     image_hash = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else ""
     if cache_file.exists() and image_hash:
         try:
@@ -139,7 +141,7 @@ def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = Fals
                                         saved["duration_s"], from_cache=True)
         except (ValueError, KeyError):
             pass                                  # unreadable cache entry: just read the bill again
-    result = extract_bill(path, enhanced=True) if enhanced else extract_bill(path)
+    result = extract_bill(path, enhanced=enhanced, main_only=main_only)
     Path(cache_dir).mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({
         "image": path.name, "image_sha256": image_hash, "prompt_version": PROMPT_VERSION,

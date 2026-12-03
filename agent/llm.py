@@ -28,6 +28,10 @@ class LLMError(Exception):
     """Something went wrong with the AI service. The message is safe to show a user."""
 
 
+class MainModelUnavailable(LLMError):
+    """The main model is not healthy right now, so a request that insists on it was not sent."""
+
+
 class QuotaExhausted(LLMError):
     """The DAILY free-tier quota is used up. Retrying today is pointless: stop and resume later."""
 
@@ -102,11 +106,24 @@ def _call(model: str, contents, schema, system, temperature) -> LLMResult:
     return LLMResult(resp.text or "", getattr(resp, "parsed", None), model, time.time() - start)
 
 
-def generate(contents, schema=None, system: Optional[str] = None, temperature: float = 0.0) -> LLMResult:
-    """Ask the model. Pass a Pydantic class as `schema` to get validated JSON back."""
+def generate(contents, schema=None, system: Optional[str] = None, temperature: float = 0.0,
+             main_only: bool = False) -> LLMResult:
+    """Ask the model. Pass a Pydantic class as `schema` to get validated JSON back.
+    main_only=True is for a 'second opinion': use the MAIN model or nothing. If the main model
+    is in its failure cooldown, or fails now, raise MainModelUnavailable instead of falling back."""
     global _main_down_until
     main, fallback = model_names()
     try:
+        if main_only:
+            if time.time() < _main_down_until:
+                raise MainModelUnavailable("The main model is not healthy right now.")
+            try:
+                return _call(main, contents, schema, system, temperature)
+            except errors.APIError as e:
+                if e.code in RETRYABLE:           # any overload-type failure counts as 'not healthy'
+                    _main_down_until = time.time() + COOLDOWN_S
+                    raise MainModelUnavailable("The main model is not healthy right now.")
+                raise
         # Circuit breaker: if the main model failed a moment ago, don't spend ~7 s of
         # retries on it for every bill; go straight to the fallback until the cooldown ends.
         if fallback and time.time() < _main_down_until:

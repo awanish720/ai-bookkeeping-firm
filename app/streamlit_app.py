@@ -190,17 +190,23 @@ with tab_evals:
     else:
         results = [json.loads(f.read_text()) for f in files]
         cols = [("version", "version"), ("field_accuracy_raw_pct", "fields raw %"),
-                ("field_accuracy_final_pct", "fields final %"), ("gst_payable_exact_match", "GST exact"),
+                ("field_accuracy_final_pct", "fields final %"), ("gst_exact_all", "GST exact (all)"),
+                ("gst_exact_auto_only", "GST exact (auto only)"), ("pending_bills", "pending"),
                 ("data_errors_caught", "data errors caught"), ("data_error_right_reason_pct", "right reason %"),
                 ("image_defect_pass", "image defects ok"), ("false_flags", "false flags"),
                 ("review_rate_pct", "review rate %"), ("failed_bills", "failed"), ("avg_latency_s", "latency s")]
         st.dataframe(pd.DataFrame([{title: ({"version": r["version"], **r["metrics"]}).get(key) for key, title in cols}
                                    for r in results]).astype(str), hide_index=True)
         for r in results:
+            cfg = r["config"]
             st.write(f"**{r['version']}**: {r.get('notes') or 'no notes'}  \n"
-                     f"models {r['config']['models']}, confidence threshold {r['config']['min_confidence']}")
+                     f"models {cfg['models']}, confidence threshold {cfg['min_confidence']}, "
+                     f"second look {'on' if cfg.get('second_look', True) else 'off'}, "
+                     f"second opinion {'on' if cfg.get('second_opinion') else 'off'}")
         latest = results[-1]
         st.subheader(f"Top failure causes in {latest['version']}")
+        st.caption("Pending bills are left out of the figures on purpose: the agent will not guess what it cannot "
+                   "read. 'GST exact (auto only)' checks the bills it handled without a human.")
         for c in latest["failure_causes"][:5] or [{"count": 0, "cause": "none"}]:
             st.write(f"- x{c['count']}  {c['cause']}")
         with st.expander("Per-bill results"):

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from agent import gst                                           # noqa: E402
 from agent import run as agent_run                              # noqa: E402
+from data.generate_bills import utilise_credit                  # noqa: E402
 from tools.extract import PROMPT_VERSION, CACHE_DIR, ExtractedBill  # noqa: E402
 from tools.ledger import Ledger                                 # noqa: E402
 
@@ -80,6 +81,30 @@ def load_raw(stem: str):
 
 # ------------------------------------------------------------------- scoring ----
 
+def gst_exact_auto_only(db_path: Path, month: str, truths: dict, client: dict, posted_ids: set) -> tuple:
+    """Is the GST right for the bills the agent handled WITHOUT a human (the posted ones)?
+    The agent's figures from the posted ledger are compared with the truth for exactly those
+    bills, so pending and flagged bills (left for a human on purpose) do not count against it."""
+    ledger = Ledger(db_path)
+    actual = gst.compute_draft(ledger, month, client, include_review=False)
+    ledger.close()
+    heads = gst.HEADS
+    sums = {k: {h: Decimal("0") for h in heads} for k in ("output", "input", "input_on_hold")}
+    for bid in posted_ids:
+        e = truths[bid]["expected"]
+        if e["treatment"] in sums:
+            for h in heads:
+                sums[e["treatment"]][h] += Decimal(e["correct_tax"][h])
+    payable, carry = utilise_credit(sums["output"], sums["input"])       # the truth side's own implementation
+    fmt = lambda d: {h: f"{v:.2f}" for h, v in d.items()}
+    expected = {"output_tax": fmt(sums["output"]), "itc_eligible": fmt(sums["input"]),
+                "itc_on_hold": fmt(sums["input_on_hold"]), "net_payable": fmt(payable),
+                "credit_carried_forward": fmt(carry)}
+    mismatch = {k: {h: [actual[k][h], expected[k][h]] for h in heads if actual[k][h] != expected[k][h]}
+                for k in expected if actual[k] != expected[k]}
+    return not mismatch, mismatch
+
+
 def score(month: str, summary: dict, db_path: Path, truths: dict, manifest: dict, client: dict) -> dict:
     db = sqlite3.connect(db_path)
     review = {img[:-4]: json.loads(codes) for img, codes in
@@ -128,6 +153,7 @@ def score(month: str, summary: dict, db_path: Path, truths: dict, manifest: dict
                 for k in keys if draft[k] != expected[k]}
     payable_gap = sum(abs(Decimal(draft["net_payable"][h]) - Decimal(expected["net_payable"][h])) for h in gst.HEADS)
 
+    exact_auto, auto_mismatch = gst_exact_auto_only(db_path, month, truths, client, posted)
     durations = [o.duration_s for o in outcomes.values() if not isinstance(o, Exception)]
     n = len(truths)
     pct = lambda a, b: round(100 * a / b, 1) if b else None
@@ -135,7 +161,10 @@ def score(month: str, summary: dict, db_path: Path, truths: dict, manifest: dict
         "field_accuracy_raw_pct": pct(raw_ok, raw_total),
         "field_accuracy_final_pct": pct(fin_ok, fin_total),
         "bills_fully_correct": sum(1 for b in per_bill if not b["fields_wrong"]),
-        "gst_payable_exact_match": not mismatch,
+        "gst_exact_all": not mismatch,
+        "gst_exact_auto_only": exact_auto,
+        "auto_processed_bills": len(posted),
+        "pending_bills": draft["bill_counts"]["pending_not_in_figures"],
         "gst_payable_gap_rupees": f"{payable_gap:.2f}",
         "data_errors_caught": f"{len(caught)}/{len(data_bills)}",
         "data_error_catch_pct": pct(len(caught), len(data_bills)),
@@ -155,7 +184,7 @@ def score(month: str, summary: dict, db_path: Path, truths: dict, manifest: dict
     return {"metrics": metrics, "failure_causes": causes,
             "details": {"false_flags": [{"bill": b["bill_id"], "codes": b["codes"], "wrong_fields": b["fields_wrong"]}
                                         for b in false_flags],
-                        "missed": missed, "gst_mismatch": mismatch,
+                        "missed": missed, "gst_mismatch": mismatch, "gst_mismatch_auto_only": auto_mismatch,
                         "field_errors_final": dict(field_errors.most_common()),
                         "silent_misreads_posted": dict(silent.most_common()),
                         "per_bill": per_bill},
@@ -213,7 +242,8 @@ def draft_gap_causes(per_bill: list, truths: dict, actual: dict) -> list:
 # ------------------------------------------------------------------ output ----
 
 TABLE_COLUMNS = [("version", "version"), ("field_accuracy_raw_pct", "fields raw %"),
-                 ("field_accuracy_final_pct", "fields final %"), ("gst_payable_exact_match", "GST exact"),
+                 ("field_accuracy_final_pct", "fields final %"), ("gst_exact_all", "GST exact (all)"),
+                 ("gst_exact_auto_only", "GST exact (auto only)"), ("pending_bills", "pending"),
                  ("data_errors_caught", "data errors caught"), ("image_defect_pass", "image defects ok"),
                  ("false_flags", "false flags"), ("review_rate_pct", "review rate %"), ("avg_latency_s", "latency s")]
 
@@ -238,6 +268,8 @@ def main() -> None:
     parser.add_argument("--notes", default="", help="what changed since the last version")
     parser.add_argument("--month", default="2026-11")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--no-second-look", action="store_true", help="switch off the sharpened re-read")
+    parser.add_argument("--no-second-opinion", action="store_true", help="switch off the main-model re-read")
     args = parser.parse_args()
 
     truths = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "data" / "truth").glob("B*.json"))}
@@ -245,7 +277,8 @@ def main() -> None:
     client = json.loads((ROOT / "data" / "client.json").read_text())
 
     db_path = Path(tempfile.mkdtemp()) / "eval.db"          # a throwaway ledger: evals never touch yours
-    summary = agent_run.run(args.month, ROOT / "data" / "bills", args.workers, db_path=db_path)
+    summary = agent_run.run(args.month, ROOT / "data" / "bills", args.workers, db_path=db_path,
+                            use_second_look=not args.no_second_look, use_second_opinion=not args.no_second_opinion)
     if summary["not_processed"]:
         raise SystemExit("Run incomplete (daily quota). Run this command again later; cached bills are reused.")
 
@@ -253,7 +286,10 @@ def main() -> None:
     models = Counter(o.model for o in summary["outcomes"] if not isinstance(o, Exception))
     result.update({"version": args.version, "notes": args.notes,
                    "config": {"models": dict(models), "min_confidence": agent_run.MIN_CONFIDENCE,
-                              "prompt_version": PROMPT_VERSION, "bills": len(truths), "month": args.month}})
+                              "prompt_version": PROMPT_VERSION, "bills": len(truths), "month": args.month,
+                              "second_look": not args.no_second_look, "second_opinion": not args.no_second_opinion,
+                              "second_look_result": summary["second_look"],
+                              "second_opinion_result": summary["second_opinion"]}})
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{args.version}.json"
     out.write_text(json.dumps(result, indent=2, default=str) + "\n")
@@ -267,7 +303,9 @@ def main() -> None:
         stake = f"  (tax at stake Rs. {c['tax_at_stake_rs']})" if "tax_at_stake_rs" in c else ""
         print(f"  x{c['count']}  {c['cause']}{stake}")
     if result["details"]["gst_mismatch"]:
-        print(f"GST payable differs from expected in: {json.dumps(result['details']['gst_mismatch'])}")
+        print(f"GST (all bills) differs from expected in: {json.dumps(result['details']['gst_mismatch'])}")
+    if result["details"]["gst_mismatch_auto_only"]:
+        print(f"GST (auto-processed only) differs in: {json.dumps(result['details']['gst_mismatch_auto_only'])}")
     print(f"\nSaved {out.relative_to(ROOT)}")
     print_table()
 

@@ -14,7 +14,7 @@ def setup(tmp_path, monkeypatch):
     Image.new("RGB", (20, 20), "white").save(img)
     calls = []
 
-    def fake_extract(path, enhanced=False):
+    def fake_extract(path, enhanced=False, main_only=False):
         calls.append(path.name)
         return extract.ExtractionResult(truth_to_bill(json.loads(TRUTH[0].read_text())), "test-model", 1.5)
 
@@ -48,7 +48,7 @@ def test_a_changed_prompt_invalidates_the_cache(setup, monkeypatch):
 
 def test_failures_are_not_cached(setup, monkeypatch):
     img, cache, calls = setup
-    def failing(path, enhanced=False):
+    def failing(path, enhanced=False, main_only=False):
         raise extract.ExtractError("not a bill")
     monkeypatch.setattr(extract, "extract_bill", failing)
     with pytest.raises(extract.ExtractError):

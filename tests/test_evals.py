@@ -30,3 +30,40 @@ def test_an_unreadable_bill_scores_zero_and_missing_or_extra_lines_are_errors():
     bill = truth_to_bill(truth)
     bill.lines.append(bill.lines[0])
     assert compare_fields(bill, truth)[2].count("line.extra") == 5
+
+
+# ---- GST exact match, measured on auto-processed bills only
+
+import pytest
+from evals.run_evals import gst_exact_auto_only
+from tests.test_gst import replay_truth_into
+from tests.test_validate import CLIENT, MONTH
+from tools.ledger import Ledger
+
+
+@pytest.fixture
+def replayed(tmp_path):
+    db = tmp_path / "e.db"
+    led = Ledger(db)
+    replay_truth_into(led)
+    posted = {img[:-4] for (img,) in led.db.execute("SELECT source_image FROM posted_bills")}
+    led.close()
+    truths = {p.stem: json.loads(p.read_text()) for p in TRUTH}
+    return db, truths, posted
+
+
+def test_perfect_reading_matches_exactly_on_the_posted_bills(replayed):
+    db, truths, posted = replayed
+    ok, mismatch = gst_exact_auto_only(db, MONTH, truths, CLIENT, posted)
+    assert ok and mismatch == {} and 0 < len(posted) < 60      # flagged bills are rightly outside this measure
+
+
+def test_a_silently_wrong_posted_bill_breaks_the_auto_only_match(replayed):
+    db, truths, posted = replayed
+    led = Ledger(db)
+    led.db.execute("UPDATE posted_lines SET amount = '99999.00' WHERE rowid = "
+                   "(SELECT rowid FROM posted_lines LIMIT 1)")
+    led.db.commit()
+    led.close()
+    ok, mismatch = gst_exact_auto_only(db, MONTH, truths, CLIENT, posted)
+    assert not ok and mismatch

@@ -3,7 +3,10 @@
     "field_accuracy_raw_pct": 99.3,
     "field_accuracy_final_pct": 99.8,
     "bills_fully_correct": 58,
-    "gst_payable_exact_match": false,
+    "gst_exact_all": false,
+    "gst_exact_auto_only": true,
+    "auto_processed_bills": 47,
+    "pending_bills": 2,
     "gst_payable_gap_rupees": "509.30",
     "data_errors_caught": "11/11",
     "data_error_catch_pct": 100.0,
@@ -15,7 +18,7 @@
     "false_flags": "0/45",
     "review_rate_pct": 21.7,
     "failed_bills": 0,
-    "avg_latency_s": 5.91
+    "avg_latency_s": 5.92
   },
   "failure_causes": [
     {
@@ -49,6 +52,7 @@
         ]
       }
     },
+    "gst_mismatch_auto_only": {},
     "field_errors_final": {
       "seller_gstin": 2,
       "date": 1,
@@ -795,6 +799,17 @@
     "min_confidence": 0.8,
     "prompt_version": "6bcafc242046",
     "bills": 60,
-    "month": "2026-11"
+    "month": "2026-11",
+    "second_look": true,
+    "second_opinion": false,
+    "second_look_result": {
+      "tried": 6,
+      "improved": 2
+    },
+    "second_opinion_result": {
+      "tried": 0,
+      "kept": 0,
+      "main_unavailable": 0
+    }
   }
 }
