@@ -141,3 +141,37 @@ class Ledger:
                                "WHERE run_month = ? AND status = 'pending' ORDER BY source_image", (month,))
         return [{"id": i, "image": img, "kind": kind, "codes": json.loads(codes),
                  "reasons": json.loads(reasons), "payload": payload} for i, img, kind, codes, reasons, payload in rows]
+
+    # ---- human decisions on the review queue (used by the UI) ----
+
+    def approve_review(self, review_id: int) -> int:
+        """The accountant accepts a flagged bill AS PRINTED: it is posted to the ledger and the
+        queue entry is marked approved. Raises ValueError (with a message safe to show) if it can't."""
+        row = self.db.execute("SELECT run_month, source_image, kind, payload, status FROM review_queue WHERE id = ?",
+                              (review_id,)).fetchone()
+        if row is None or row[4] != "pending":
+            raise ValueError("This item is not waiting for review any more.")
+        month, image, kind, payload, _ = row
+        if kind not in ("purchase", "sale"):
+            raise ValueError("Cannot approve: it is unclear whether this is a purchase or a sale. Reject it, "
+                             "or fix the source bill and run the agent again.")
+        try:
+            bill_id = self.post_bill(ExtractedBill.model_validate_json(payload), kind, month, image)
+        except sqlite3.IntegrityError:
+            raise ValueError("This invoice is already in the ledger, so approving would double count it. Reject it.")
+        self.db.execute("UPDATE review_queue SET status = 'approved' WHERE id = ?", (review_id,))
+        self.db.commit()
+        return bill_id
+
+    def reject_review(self, review_id: int) -> None:
+        """The accountant rejects a flagged bill: it never enters the figures."""
+        cur = self.db.execute("UPDATE review_queue SET status = 'rejected' WHERE id = ? AND status = 'pending'",
+                              (review_id,))
+        self.db.commit()
+        if cur.rowcount == 0:
+            raise ValueError("This item is not waiting for review any more.")
+
+    def decided_reviews(self, month: str) -> list:
+        rows = self.db.execute("SELECT id, source_image, status, reason_codes FROM review_queue "
+                               "WHERE run_month = ? AND status != 'pending' ORDER BY id", (month,))
+        return [{"id": i, "image": img, "status": st, "codes": json.loads(codes)} for i, img, st, codes in rows]

@@ -59,3 +59,33 @@ def test_reset_month_makes_a_rerun_clean(ledger):
     ledger.record_failure(MONTH, "B009.png", "x")
     ledger.reset_month(MONTH)
     assert ledger.counts(MONTH) == {"posted": 0, "flagged": 0, "failed": 0}
+
+
+def test_approve_posts_the_bill_and_marks_the_queue_entry(ledger):
+    bill = sample_bill()
+    rid = ledger.queue_for_review(bill, "purchase", MONTH, "B002.png", [Issue("total_mismatch", "off")])
+    assert ledger.counts(MONTH)["posted"] == 0
+    ledger.approve_review(rid)
+    assert ledger.counts(MONTH)["posted"] == 1
+    assert ledger.review_items(MONTH) == []                       # no longer pending
+    assert ledger.decided_reviews(MONTH)[0]["status"] == "approved"
+    with pytest.raises(ValueError, match="not waiting"):
+        ledger.approve_review(rid)                                # cannot approve twice
+
+
+def test_approving_a_duplicate_is_refused_not_double_counted(ledger):
+    bill = sample_bill()
+    ledger.post_bill(bill, "purchase", MONTH, "B001.png")
+    rid = ledger.queue_for_review(bill, "purchase", MONTH, "B042.png", [Issue("duplicate", "seen")])
+    with pytest.raises(ValueError, match="double count"):
+        ledger.approve_review(rid)
+    assert ledger.counts(MONTH)["posted"] == 1
+
+
+def test_bill_of_unknown_direction_cannot_be_approved_but_can_be_rejected(ledger):
+    rid = ledger.queue_for_review(sample_bill(), None, MONTH, "B003.png", [Issue("not_client_bill", "x")])
+    with pytest.raises(ValueError, match="purchase or a sale"):
+        ledger.approve_review(rid)
+    ledger.reject_review(rid)
+    assert ledger.decided_reviews(MONTH)[0]["status"] == "rejected"
+    assert ledger.review_items(MONTH) == []
