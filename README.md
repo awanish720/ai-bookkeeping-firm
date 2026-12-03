@@ -2,9 +2,122 @@
 
 ## Problem
 
+Small GST-registered traders (roughly Rs. 40 lakh to Rs. 5 crore turnover: grocery wholesalers, hardware and
+medical stores, on the regular scheme) and the CAs who look after many of them do their books from paper bills
+and phone photos. Every month or quarter someone types those bills in by hand, and the typing and the paper itself
+introduce errors that flow straight into the GST return: totals that do not add up, GSTINs that fail their
+checksum, the old 12% and 28% rates still printed after the 22 September 2025 rate change, and the same bill
+entered twice.
+
+This project is an AI bookkeeping firm for that job. The owner uploads a month of bill images. The agent reads each
+bill, checks it, posts the good ones to a ledger, sends doubtful ones to a human review queue with the reason, and
+drafts a GSTR-3B-style return. **The agent prepares; it never files.** The draft is always labelled "Draft for
+accountant approval", and an accountant reviews only the flagged items. See `SPEC.md` for the one-page spec.
+
+Everything in this repository runs on **synthetic data**: generated shops, GSTINs, addresses and bills.
+
 ## Architecture
 
+```
+bill images
+   |
+   v
+extract         Gemini vision reads one bill into a validated Pydantic object (cached on disk)
+   |
+   v
+repair          fix a letter read as a digit in a GSTIN, only if the checksum then passes
+   |
+   v
+second look     reading-type problems: re-read from a sharpened 2x copy, keep it only if better
+second opinion  low confidence: re-read once with the main model when it is healthy
+   |
+   v
+validate        plain Python: GSTIN checksum, totals and tax maths, current slabs, date, duplicates
+   |
+   +-- no issues --------------------------> ledger (SQLite)
+   +-- any issue or low confidence --------> review queue, with reasons --(human approves)--> ledger
+   |
+   v
+GST engine      plain Python, exact Decimal maths -> GSTR-3B-style draft + credit on hold
+   |
+   v
+accountant approves        (nothing is ever filed)
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Orchestration | `agent/run.py` | Runs the steps above for a month, in parallel for reading and in bill order for deciding, and writes a JSON-lines trace to `traces/` |
+| Model client | `agent/llm.py` | Gemini via `google-genai`: per-request retry on 429/500/503/504, one switch to the fallback model, a 60-second cool-down after a model fails, friendly errors, a clean stop when the daily quota runs out |
+| GST engine | `agent/gst.py` | Output tax, input credit set against tax in the legal order (IGST credit first), credit on hold, pending bills, "payable if the held credit is approved" |
+| Owner summary | `agent/summary.py` | Gemini words a short summary from numbers Python computed; any money figure not in the draft is rejected |
+| Reading | `tools/extract.py` | The prompt, the Pydantic schema, image guardrails (empty or non-image files, non-bills), the on-disk cache |
+| Checks | `tools/validate.py`, `tools/gst_rates.py` | Deterministic validators and the local slab table (`data/gst_rates.json`) |
+| Repairs | `tools/normalize.py` | Safe GSTIN repairs; the client's own GSTIN is matched, suppliers never are |
+| Ledger | `tools/ledger.py` | SQLite: posted bills, review queue, failures; money stored as exact decimal text; a unique index blocks double-posting |
+| Rate check | `tools/verify_rates.py` | Checks the slab table against an official government rate page through Olostep |
+| UI | `app/streamlit_app.py` | Draft, review queue (approve or reject, draft recalculates), live agent trace, owner summary, evals |
+| Synthetic data | `data/generate_bills.py` | Fixed-seed bills as images, ground-truth JSON, planted errors |
+| Evals | `evals/run_evals.py` | Scores the agent against the ground truth, saves versioned results |
+
+**Design rules**
+- **The LLM reads; code calculates.** The model extracts fields and words the summary. Totals, tax, credit and net
+  payable are deterministic Python.
+- **Never auto-post a doubtful bill.** Low confidence or any failed check sends the bill to the review queue.
+  When the agent cannot tell what a bill is, it leaves it out of the figures and lists it as pending.
+- **Trace everything.** Each step logs tool, input, output, duration and model as a JSON line, and the UI replays it.
+- **Never crash on a bad input.** Empty files, non-bills, a busy model or no internet become a message for that bill
+  (or a failed count), and the rest of the run continues.
+- **Guardrails.** The return is always a draft, and no action sends, files or pays anything.
+
 ## Setup
+
+Needs Python 3.11 and a Gemini API key. Commands run from the repository root.
+
+```bash
+conda create -n homingo python=3.11      # or any Python 3.11 environment
+conda activate homingo
+pip install -r requirements.txt
+
+cp .env.example .env                     # then edit .env
+```
+
+In `.env` set `GEMINI_API_KEY`, `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` (use model names your key can access;
+no model name is hard-coded). `MIN_CONFIDENCE` (default 0.80) is optional. `OLOSTEP_API_KEY` is needed only for the
+rate check. `.env` is git-ignored; never commit it.
+
+```bash
+python data/generate_bills.py                # 60 synthetic bills (PNG) + ground truth; same seed, same bills
+python -m agent.run --month 2026-11          # read, validate, post or send to review; prints posted / flagged / failed
+python -m agent.gst --month 2026-11          # print the GSTR-3B-style draft (also saved to drafts/)
+streamlit run app/streamlit_app.py           # the review UI
+python evals/run_evals.py --version v4       # score the agent against the ground truth
+pytest -q                                    # unit tests (no network, no API key needed)
+python -m tools.verify_rates                 # re-check the slab table against an official page via Olostep
+```
+
+Notes
+- **Cost and time.** A first full run makes about 60 Gemini calls (about 5 minutes on a free-tier key). Every
+  reading is cached in `data/cache/`, so reruns are instant. If the daily quota runs out, the run stops cleanly
+  and a later run resumes from the cache.
+- **The cache and your machine.** A cached reading is reused only if the bill image is byte-identical. The images
+  are drawn with the Courier New font that ships with macOS; on another system they can differ slightly, and the
+  agent will then read them again through the API.
+- **Re-running a month** clears the review decisions for that month in `ledger.db` (a git-ignored SQLite file;
+  set `LEDGER_DB` to use another path). The evals always use a throwaway ledger.
+- **Switches.** `python -m agent.run` takes `--no-second-look` and `--no-second-opinion`, and `--workers N` to
+  change how many bills are read in parallel (default 2, which suits a free-tier key).
+
+Repository layout
+
+```
+agent/    run.py (orchestration), gst.py (GST engine), llm.py (model client), summary.py (owner summary)
+tools/    extract.py, validate.py, normalize.py, gst_rates.py, ledger.py, verify_rates.py
+data/     generate_bills.py, truth/ (ground truth, committed), cache/ (model readings, committed),
+          bills/ (generated images, git-ignored), gst_rates.json, client.json
+evals/    run_evals.py, results/ (one file per version)
+app/      streamlit_app.py
+tests/    pytest tests
+```
 
 ## Evals
 
@@ -71,6 +184,8 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - [Pydantic](https://pypi.org/project/pydantic/): structured data and LLM output schemas.
 - [python-dotenv](https://pypi.org/project/python-dotenv/): loads settings and keys from `.env`.
 - [Streamlit](https://pypi.org/project/streamlit/): the review UI.
+- [pandas](https://pypi.org/project/pandas/): tables in the review UI.
+- [HTTPX](https://pypi.org/project/httpx/): HTTP calls to the Olostep API (also used by the Gemini SDK).
 - [FastAPI](https://pypi.org/project/fastapi/) and [Uvicorn](https://pypi.org/project/uvicorn/): the API.
 - [pytest](https://pypi.org/project/pytest/): unit tests.
 - Python standard library: `decimal`, `random`, `json`, `dataclasses`, `sqlite3` and others.

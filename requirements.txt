@@ -6,8 +6,11 @@ pydantic
 # Synthetic bills
 faker
 pillow
+# HTTP (Olostep rate check)
+httpx
 # UI and API
 streamlit
+pandas
 fastapi
 uvicorn
 # Tests
