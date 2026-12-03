@@ -1,0 +1,97 @@
+"""Read one bill image with Gemini vision and return validated structured data.
+
+The model only READS: it copies what is printed, even if the print is wrong. All checks
+and all arithmetic happen later in plain Python (tools/validate.py)."""
+import io
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image, UnidentifiedImageError
+from pydantic import BaseModel, Field, ValidationError
+from google.genai import types
+
+from agent import llm
+
+
+class ExtractError(Exception):
+    """The file could not be turned into a bill. The message is safe to show a user."""
+
+
+class NotABillError(ExtractError):
+    pass
+
+
+class ExtractedLine(BaseModel):
+    item_name: str
+    qty: float
+    unit: str = ""
+    rate: float = Field(description="price per unit before GST, as printed")
+    gst_rate: int = Field(description="integer GST percent printed in the GST column")
+    amount: float = Field(description="line amount before GST, as printed")
+
+
+class ExtractedBill(BaseModel):
+    is_bill: bool = Field(description="false if the image is not a tax invoice / bill")
+    invoice_no: str
+    date: str = Field(description="invoice date as YYYY-MM-DD")
+    seller_name: str
+    seller_gstin: str
+    buyer_name: str
+    buyer_gstin: str = Field(description="empty string if the bill shows no buyer GSTIN")
+    lines: list[ExtractedLine]
+    taxable_total: float
+    cgst_total: float
+    sgst_total: float
+    igst_total: float
+    round_off: float = Field(description="signed, e.g. -0.46 or +0.16")
+    total: float = Field(description="grand total exactly as printed")
+    confidence: float = Field(description="0 to 1: how sure you are EVERY field above is read correctly")
+    unclear_fields: list[str] = Field(description="names of fields that are hard to read")
+
+
+SYSTEM_PROMPT = """You read printed Indian GST tax invoices (bills) from images.
+Copy every value EXACTLY as printed. Never correct, recompute or guess: if the printed
+total or tax rate looks wrong, return it as printed. The image may be blurry or rotated;
+read it if you can. If a field is unreadable use an empty string or 0, add the field name
+to unclear_fields and lower confidence. Dates print as DD-MM-YYYY; return YYYY-MM-DD.
+If the image is not a bill, set is_bill to false and leave the other fields empty."""
+
+
+@dataclass
+class ExtractionResult:
+    bill: ExtractedBill
+    model: str
+    duration_s: float
+
+
+def _load_image_bytes(path: Path) -> tuple:
+    """Guardrail: only send real, non-empty images to the model."""
+    if not path.exists():
+        raise ExtractError(f"File not found: {path.name}")
+    data = path.read_bytes()
+    if not data:
+        raise ExtractError(f"{path.name} is an empty file.")
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            img.verify()
+            mime = Image.MIME.get(img.format, "image/png")
+    except (UnidentifiedImageError, OSError):
+        raise ExtractError(f"{path.name} is not a readable image.")
+    return data, mime
+
+
+def extract_bill(path) -> ExtractionResult:
+    path = Path(path)
+    data, mime = _load_image_bytes(path)
+    result = llm.generate(
+        [types.Part.from_bytes(data=data, mime_type=mime), "Extract this bill."],
+        schema=ExtractedBill, system=SYSTEM_PROMPT)
+    bill = result.parsed
+    if not isinstance(bill, ExtractedBill):       # SDK could not parse: try the raw text
+        try:
+            bill = ExtractedBill.model_validate_json(result.text)
+        except ValidationError:
+            raise ExtractError(f"Could not understand the AI's answer for {path.name}.")
+    if not bill.is_bill:
+        raise NotABillError(f"{path.name} does not look like a bill.")
+    return ExtractionResult(bill, result.model, result.duration_s)
