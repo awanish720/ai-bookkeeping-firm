@@ -1,0 +1,43 @@
+{
+  "image": "B036.png",
+  "image_sha256": "7f57b51e18e0c141c98a4fe6e43d4b30a520fb44c35e8edcdeab84be042d9cc8",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.22,
+  "extracted_at": "2026-12-04T00:40:21",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0229",
+    "date": "2026-11-17",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 46.04,
+        "gst_rate": 5,
+        "amount": 1104.96
+      },
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 31.0,
+        "unit": "pouch",
+        "rate": 243.36,
+        "gst_rate": 5,
+        "amount": 7544.16
+      }
+    ],
+    "taxable_total": 8649.12,
+    "cgst_total": 216.22,
+    "sgst_total": 216.22,
+    "igst_total": 0.0,
+    "round_off": 0.44,
+    "total": 9082.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

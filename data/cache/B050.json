@@ -1,0 +1,67 @@
+{
+  "image": "B050.png",
+  "image_sha256": "bd334945a14a0c38bd12860cfe1dd06ccfc9a7c38fcdddc1e96642e03fba9023",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.92,
+  "extracted_at": "2026-12-04T00:41:16",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "BTS/0643",
+    "date": "2026-11-22",
+    "seller_name": "Backwater Tea & Spices",
+    "seller_gstin": "32EPHPU7784R7ZG",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 14.0,
+        "unit": "pack",
+        "rate": 28.34,
+        "gst_rate": 5,
+        "amount": 396.76
+      },
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 6.0,
+        "unit": "pouch",
+        "rate": 128.56,
+        "gst_rate": 5,
+        "amount": 771.36
+      },
+      {
+        "item_name": "Tea Powder 250g",
+        "qty": 20.0,
+        "unit": "pack",
+        "rate": 111.09,
+        "gst_rate": 5,
+        "amount": 2221.8
+      },
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 14.0,
+        "unit": "pack",
+        "rate": 42.75,
+        "gst_rate": 5,
+        "amount": 598.5
+      },
+      {
+        "item_name": "Filter Coffee Powder 200g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 113.23,
+        "gst_rate": 5,
+        "amount": 1924.91
+      }
+    ],
+    "taxable_total": 5913.33,
+    "cgst_total": 0.0,
+    "sgst_total": 0.0,
+    "igst_total": 295.68,
+    "round_off": -0.01,
+    "total": 6209.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

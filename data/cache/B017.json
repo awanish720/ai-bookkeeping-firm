@@ -1,0 +1,59 @@
+{
+  "image": "B017.png",
+  "image_sha256": "59e30f1b7338296d0be23daae53bb858bea0cd53a0cb0272d1ea39d3da71d663",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.57,
+  "extracted_at": "2026-12-04T00:42:17",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "ABD/0730",
+    "date": "2026-11-09",
+    "seller_name": "Annam Biscuits Distributors",
+    "seller_gstin": "33AWLF06169R8ZX",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 23.0,
+        "unit": "pack",
+        "rate": 10.45,
+        "gst_rate": 5,
+        "amount": 240.35
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 19.0,
+        "unit": "bottle",
+        "rate": 27.7,
+        "gst_rate": 40,
+        "amount": 526.3
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 8.35,
+        "gst_rate": 5,
+        "amount": 133.6
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 25.91,
+        "gst_rate": 5,
+        "amount": 621.84
+      }
+    ],
+    "taxable_total": 1522.09,
+    "cgst_total": 130.16,
+    "sgst_total": 130.16,
+    "igst_total": 0.0,
+    "round_off": -0.41,
+    "total": 1782.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

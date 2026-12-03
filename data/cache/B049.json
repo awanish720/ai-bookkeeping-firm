@@ -1,0 +1,59 @@
+{
+  "image": "B049.png",
+  "image_sha256": "83433996330cd9b4162a7785e6a8e9d980edba83b50691dc2fdfa2ababa1f6cb",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.12,
+  "extracted_at": "2026-12-04T00:41:17",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "KWT/0520",
+    "date": "2026-11-22",
+    "seller_name": "Kaveri Wholesale Traders",
+    "seller_gstin": "33YYSHH0911J2Z9",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 21.0,
+        "unit": "bottle",
+        "rate": 112.77,
+        "gst_rate": 5,
+        "amount": 2368.17
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 23.0,
+        "unit": "pack",
+        "rate": 50.58,
+        "gst_rate": 5,
+        "amount": 1163.34
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 12.0,
+        "unit": "pack",
+        "rate": 10.17,
+        "gst_rate": 5,
+        "amount": 122.04
+      },
+      {
+        "item_name": "Paneer 200g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 83.27,
+        "gst_rate": 0,
+        "amount": 1415.59
+      }
+    ],
+    "taxable_total": 5069.14,
+    "cgst_total": 91.33,
+    "sgst_total": 91.33,
+    "igst_total": 0.0,
+    "round_off": 0.2,
+    "total": 5252.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

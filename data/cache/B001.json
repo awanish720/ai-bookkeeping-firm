@@ -1,0 +1,43 @@
+{
+  "image": "B001.png",
+  "image_sha256": "60de8fe5cfc5026a4e4d1176c6d3913680152e51a5c7d31a56651e3d8147c959",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 8.39,
+  "extracted_at": "2026-12-04T00:38:33",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0216",
+    "date": "2026-11-01",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Filter Coffee Powder 200g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 139.03,
+        "gst_rate": 5,
+        "amount": 4309.93
+      },
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 31.0,
+        "unit": "pouch",
+        "rate": 160.51,
+        "gst_rate": 5,
+        "amount": 4975.81
+      }
+    ],
+    "taxable_total": 9285.74,
+    "cgst_total": 232.15,
+    "sgst_total": 232.15,
+    "igst_total": 0.0,
+    "round_off": -0.04,
+    "total": 9750.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

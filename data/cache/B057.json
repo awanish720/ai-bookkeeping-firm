@@ -1,0 +1,75 @@
+{
+  "image": "B057.png",
+  "image_sha256": "0f452a28671d0b4fc3fb46a882a710075e9bc34e44c93d536eb4e662579f95dc",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.83,
+  "extracted_at": "2026-12-04T00:41:38",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0233",
+    "date": "2026-11-27",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Toor Dal",
+        "qty": 12.0,
+        "unit": "kg",
+        "rate": 144.96,
+        "gst_rate": 5,
+        "amount": 1739.52
+      },
+      {
+        "item_name": "Floor Cleaner 1L",
+        "qty": 39.0,
+        "unit": "bottle",
+        "rate": 155.33,
+        "gst_rate": 18,
+        "amount": 6057.87
+      },
+      {
+        "item_name": "Toothpaste 150g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 102.03,
+        "gst_rate": 5,
+        "amount": 1632.48
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 16.0,
+        "unit": "bottle",
+        "rate": 35.61,
+        "gst_rate": 40,
+        "amount": 569.76
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 36.43,
+        "gst_rate": 5,
+        "amount": 582.88
+      },
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 53.91,
+        "gst_rate": 5,
+        "amount": 1671.21
+      }
+    ],
+    "taxable_total": 12253.72,
+    "cgst_total": 799.81,
+    "sgst_total": 799.81,
+    "igst_total": 0.0,
+    "round_off": -0.34,
+    "total": 13853.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

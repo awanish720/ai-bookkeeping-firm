@@ -1,0 +1,51 @@
+{
+  "image": "B009.png",
+  "image_sha256": "6b838a42a2d47ff218016de3484c8bd3c762d4a639fb732f29eb0ca4e6481880",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 10.47,
+  "extracted_at": "2026-12-04T00:38:55",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0220",
+    "date": "2024-11-05",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33QQPR9996429IK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Butter 100g",
+        "qty": 47.0,
+        "unit": "pack",
+        "rate": 65.15,
+        "gst_rate": 5,
+        "amount": 3062.05
+      },
+      {
+        "item_name": "Ponni Rice",
+        "qty": 23.5,
+        "unit": "kg",
+        "rate": 57.27,
+        "gst_rate": 5,
+        "amount": 1345.85
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 37.6,
+        "gst_rate": 5,
+        "amount": 1165.6
+      }
+    ],
+    "taxable_total": 5573.5,
+    "cgst_total": 139.34,
+    "sgst_total": 139.34,
+    "igst_total": 0.0,
+    "round_off": -0.18,
+    "total": 5852.0,
+    "confidence": 0.95,
+    "unclear_fields": []
+  }
+}

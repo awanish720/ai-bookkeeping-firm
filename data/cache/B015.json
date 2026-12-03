@@ -1,0 +1,59 @@
+{
+  "image": "B015.png",
+  "image_sha256": "80d07bc12a05623b6a4b0024577ee2a05d4d4ab29c797309c12b370e213ac560",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.19,
+  "extracted_at": "2026-12-04T00:39:10",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0223",
+    "date": "2026-11-07",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Moong Dal",
+        "qty": 35.5,
+        "unit": "kg",
+        "rate": 126.92,
+        "gst_rate": 5,
+        "amount": 4505.66
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 35.33,
+        "gst_rate": 5,
+        "amount": 1377.87
+      },
+      {
+        "item_name": "Iodised Salt 1kg",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 25.28,
+        "gst_rate": 0,
+        "amount": 606.72
+      },
+      {
+        "item_name": "Toor Dal",
+        "qty": 15.5,
+        "unit": "kg",
+        "rate": 166.65,
+        "gst_rate": 5,
+        "amount": 2583.08
+      }
+    ],
+    "taxable_total": 9073.33,
+    "cgst_total": 211.67,
+    "sgst_total": 211.67,
+    "igst_total": 0.0,
+    "round_off": 0.33,
+    "total": 9497.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

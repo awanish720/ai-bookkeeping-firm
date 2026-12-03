@@ -1,0 +1,59 @@
+{
+  "image": "B023.png",
+  "image_sha256": "c57d066e1a3f2506ceeb55c9327ecdaa0855bf8d7af2cf56d94bcc5e9be71f56",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.19,
+  "extracted_at": "2026-12-04T00:39:46",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "ABD/0731",
+    "date": "2026-11-11",
+    "seller_name": "Annam Biscuits Distributors",
+    "seller_gstin": "33AWLF06169R8ZX",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 12.0,
+        "unit": "pack",
+        "rate": 52.16,
+        "gst_rate": 5,
+        "amount": 625.92
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 20.0,
+        "unit": "pack",
+        "rate": 29.36,
+        "gst_rate": 5,
+        "amount": 587.2
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 9.0,
+        "unit": "pack",
+        "rate": 9.75,
+        "gst_rate": 5,
+        "amount": 87.75
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 10.56,
+        "gst_rate": 5,
+        "amount": 179.52
+      }
+    ],
+    "taxable_total": 1480.39,
+    "cgst_total": 37.01,
+    "sgst_total": 37.01,
+    "igst_total": 0.0,
+    "round_off": -0.41,
+    "total": 1554.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

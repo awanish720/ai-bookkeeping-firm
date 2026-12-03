@@ -1,0 +1,67 @@
+{
+  "image": "B002.png",
+  "image_sha256": "594eb2a42e1b5f23bfc83cbb221d19f73134a4e216a5f2ff2f21d201ba39731d",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 9.26,
+  "extracted_at": "2026-12-04T00:38:33",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0217",
+    "date": "2026-11-01",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Amudham Tiffin Centre",
+    "buyer_gstin": "33EUTHZ8753I8ZQ",
+    "lines": [
+      {
+        "item_name": "Moong Dal",
+        "qty": 4.0,
+        "unit": "kg",
+        "rate": 129.16,
+        "gst_rate": 5,
+        "amount": 516.64
+      },
+      {
+        "item_name": "Iodised Salt 1kg",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 26.36,
+        "gst_rate": 0,
+        "amount": 1028.04
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 47.0,
+        "unit": "pack",
+        "rate": 41.84,
+        "gst_rate": 5,
+        "amount": 1966.48
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 47.0,
+        "unit": "bottle",
+        "rate": 31.6,
+        "gst_rate": 40,
+        "amount": 1485.2
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 32.96,
+        "gst_rate": 5,
+        "amount": 1021.76
+      }
+    ],
+    "taxable_total": 6018.12,
+    "cgst_total": 384.66,
+    "sgst_total": 384.66,
+    "igst_total": 0.0,
+    "round_off": -0.44,
+    "total": 6787.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

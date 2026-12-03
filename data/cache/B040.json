@@ -1,0 +1,51 @@
+{
+  "image": "B040.png",
+  "image_sha256": "3a4bb564cd90b8939d4199dd2d52f365aec18dc3e3f84d1970bf25a850452868",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 8.83,
+  "extracted_at": "2026-12-04T00:40:39",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "VOS/0108",
+    "date": "2026-11-18",
+    "seller_name": "Vel Oil & Spice Agency",
+    "seller_gstin": "33UCXFC8844O3ZR",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 14.0,
+        "unit": "pouch",
+        "rate": 175.34,
+        "gst_rate": 5,
+        "amount": 2454.76
+      },
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 16.0,
+        "unit": "pouch",
+        "rate": 143.71,
+        "gst_rate": 5,
+        "amount": 2299.36
+      },
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 19.0,
+        "unit": "pack",
+        "rate": 39.74,
+        "gst_rate": 5,
+        "amount": 755.06
+      }
+    ],
+    "taxable_total": 5509.18,
+    "cgst_total": 137.73,
+    "sgst_total": 137.73,
+    "igst_total": 0.0,
+    "round_off": 0.36,
+    "total": 5785.0,
+    "confidence": 0.98,
+    "unclear_fields": []
+  }
+}

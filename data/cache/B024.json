@@ -1,0 +1,75 @@
+{
+  "image": "B024.png",
+  "image_sha256": "f77b4671aae6c6cac6fa154379cfc207a45e70ad18d9a551fad911d38beea210",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.09,
+  "extracted_at": "2026-12-04T00:39:53",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0226",
+    "date": "2026-11-12",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Tea Powder 250g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 136.61,
+        "gst_rate": 5,
+        "amount": 2185.76
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 30.29,
+        "gst_rate": 5,
+        "amount": 938.99
+      },
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 8.0,
+        "unit": "pouch",
+        "rate": 209.85,
+        "gst_rate": 5,
+        "amount": 1678.8
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 12.14,
+        "gst_rate": 5,
+        "amount": 376.34
+      },
+      {
+        "item_name": "Toor Dal",
+        "qty": 31.5,
+        "unit": "kg",
+        "rate": 153.89,
+        "gst_rate": 5,
+        "amount": 4847.54
+      },
+      {
+        "item_name": "Cola Soft Drink 750ml",
+        "qty": 16.0,
+        "unit": "bottle",
+        "rate": 37.28,
+        "gst_rate": 40,
+        "amount": 596.48
+      }
+    ],
+    "taxable_total": 10623.91,
+    "cgst_total": 369.98,
+    "sgst_total": 369.98,
+    "igst_total": 0.0,
+    "round_off": 0.13,
+    "total": 11364.0,
+    "confidence": 0.95,
+    "unclear_fields": []
+  }
+}

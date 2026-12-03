@@ -1,0 +1,75 @@
+{
+  "image": "B052.png",
+  "image_sha256": "af4028f6b9e4e2c6927ee1a6f8b43b543d678a3035baba2ace1f7c999744558d",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.12,
+  "extracted_at": "2026-12-04T00:41:24",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0232",
+    "date": "2026-11-23",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 16.0,
+        "unit": "bottle",
+        "rate": 41.54,
+        "gst_rate": 40,
+        "amount": 664.64
+      },
+      {
+        "item_name": "Butter 100g",
+        "qty": 47.0,
+        "unit": "pack",
+        "rate": 70.63,
+        "gst_rate": 5,
+        "amount": 3319.61
+      },
+      {
+        "item_name": "Detergent Powder 1kg",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 114.42,
+        "gst_rate": 18,
+        "amount": 915.36
+      },
+      {
+        "item_name": "Cola Soft Drink 750ml",
+        "qty": 8.0,
+        "unit": "bottle",
+        "rate": 42.26,
+        "gst_rate": 40,
+        "amount": 338.08
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 11.29,
+        "gst_rate": 5,
+        "amount": 270.96
+      },
+      {
+        "item_name": "Paneer 200g",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 85.28,
+        "gst_rate": 0,
+        "amount": 682.24
+      }
+    ],
+    "taxable_total": 6190.89,
+    "cgst_total": 372.69,
+    "sgst_total": 372.69,
+    "igst_total": 0.0,
+    "round_off": -0.27,
+    "total": 6936.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

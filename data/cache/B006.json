@@ -1,0 +1,75 @@
+{
+  "image": "B006.png",
+  "image_sha256": "88d32aff2cda895f5486e6215a901745e80e1ffc16cd053adc4d9a5ef410b8e9",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.82,
+  "extracted_at": "2026-12-04T00:38:42",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0218",
+    "date": "2026-11-04",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Ponni Rice",
+        "qty": 39.0,
+        "unit": "kg",
+        "rate": 60.05,
+        "gst_rate": 5,
+        "amount": 2341.95
+      },
+      {
+        "item_name": "Paneer 200g",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 82.28,
+        "gst_rate": 0,
+        "amount": 3208.92
+      },
+      {
+        "item_name": "Filter Coffee Powder 200g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 143.05,
+        "gst_rate": 5,
+        "amount": 4434.55
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 59.18,
+        "gst_rate": 5,
+        "amount": 473.44
+      },
+      {
+        "item_name": "Iodised Salt 1kg",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 23.78,
+        "gst_rate": 0,
+        "amount": 190.24
+      },
+      {
+        "item_name": "Dishwash Liquid 500ml",
+        "qty": 8.0,
+        "unit": "bottle",
+        "rate": 110.11,
+        "gst_rate": 18,
+        "amount": 880.88
+      }
+    ],
+    "taxable_total": 11529.98,
+    "cgst_total": 260.53,
+    "sgst_total": 260.53,
+    "igst_total": 0.0,
+    "round_off": -0.04,
+    "total": 12051.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

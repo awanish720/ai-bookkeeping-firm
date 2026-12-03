@@ -1,0 +1,75 @@
+{
+  "image": "B059.png",
+  "image_sha256": "cf5ba8a0ac315b532cbb6af88a7bfafe50657c8638a7b012b9023f2b03a9401f",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 11.82,
+  "extracted_at": "2026-12-04T00:41:50",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0235",
+    "date": "2026-11-29",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Ponni Rice",
+        "qty": 15.5,
+        "unit": "kg",
+        "rate": 58.77,
+        "gst_rate": 5,
+        "amount": 910.94
+      },
+      {
+        "item_name": "Toilet Soap 100g",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 39.2,
+        "gst_rate": 5,
+        "amount": 940.8
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 32.77,
+        "gst_rate": 5,
+        "amount": 262.16
+      },
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 47.0,
+        "unit": "pouch",
+        "rate": 213.29,
+        "gst_rate": 5,
+        "amount": 10024.63
+      },
+      {
+        "item_name": "Wheat Atta",
+        "qty": 15.5,
+        "unit": "kg",
+        "rate": 53.5,
+        "gst_rate": 12,
+        "amount": 829.25
+      },
+      {
+        "item_name": "Ghee 500ml",
+        "qty": 16.0,
+        "unit": "jar",
+        "rate": 412.18,
+        "gst_rate": 5,
+        "amount": 6594.88
+      }
+    ],
+    "taxable_total": 19562.66,
+    "cgst_total": 518.09,
+    "sgst_total": 518.09,
+    "igst_total": 0.0,
+    "round_off": 0.16,
+    "total": 20599.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "image": "B028.png",
+  "image_sha256": "53451356622006a6d61a1aaff9649089f3cf9e338968a92b11c64c2c921f65f2",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 18.65,
+  "extracted_at": "2026-12-04T00:40:14",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0227",
+    "date": "2026-11-14",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Amudham Tiffin Centre",
+    "buyer_gstin": "33EUTHZ8753I8ZQ",
+    "lines": [
+      {
+        "item_name": "Butter 100g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 62.87,
+        "gst_rate": 5,
+        "amount": 1005.92
+      },
+      {
+        "item_name": "Toothpaste 150g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 104.69,
+        "gst_rate": 5,
+        "amount": 1675.04
+      }
+    ],
+    "taxable_total": 2680.96,
+    "cgst_total": 67.03,
+    "sgst_total": 67.03,
+    "igst_total": 0.0,
+    "round_off": -0.02,
+    "total": 2815.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

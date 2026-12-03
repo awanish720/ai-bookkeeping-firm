@@ -1,0 +1,51 @@
+{
+  "image": "B037.png",
+  "image_sha256": "d5efdfa8df10b3009ad0f43af8a21a4ede1f5f01ea6cbdc9f14e20cf14129112",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.8,
+  "extracted_at": "2026-12-04T00:40:27",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0230",
+    "date": "2026-11-17",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Ghee 500ml",
+        "qty": 31.0,
+        "unit": "jar",
+        "rate": 346.87,
+        "gst_rate": 5,
+        "amount": 10752.97
+      },
+      {
+        "item_name": "Detergent Powder 1kg",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 133.62,
+        "gst_rate": 18,
+        "amount": 2137.92
+      },
+      {
+        "item_name": "Toor Dal",
+        "qty": 19.5,
+        "unit": "kg",
+        "rate": 166.91,
+        "gst_rate": 5,
+        "amount": 3254.75
+      }
+    ],
+    "taxable_total": 16145.64,
+    "cgst_total": 542.6,
+    "sgst_total": 542.6,
+    "igst_total": 0.0,
+    "round_off": 0.16,
+    "total": 17131.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

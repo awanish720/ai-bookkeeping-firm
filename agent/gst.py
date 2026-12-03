@@ -146,6 +146,7 @@ def compute_draft(ledger: Ledger, month: str, client: dict) -> dict:
         "bill_counts": {"sales": count("output"), "purchases": count("input"),
                         "credit_on_hold": count("input_on_hold"), "duplicates_excluded": count("excluded"),
                         "pending_not_in_figures": count("unresolved")},
+        "bill_treatments": {e.image: e.treatment for e in entries},
         "flagged_bills_in_figures": [e.image for e in entries
                                      if e.treatment in ("output", "input") and e.note != "posted"],
         "on_hold_bills": [e.image for e in entries if e.treatment == "input_on_hold"],

@@ -1,0 +1,59 @@
+{
+  "image": "B041.png",
+  "image_sha256": "95d37673859e07a87514c42d1de3e4894b010cbad4eddc53e8b5628db3744fef",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.36,
+  "extracted_at": "2026-12-04T00:40:40",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "KWT/0519",
+    "date": "2026-11-19",
+    "seller_name": "Kaveri Wholesale Traders",
+    "seller_gstin": "33YYSHH0911J2Z9",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Toilet Soap 100g",
+        "qty": 14.0,
+        "unit": "pack",
+        "rate": 34.86,
+        "gst_rate": 5,
+        "amount": 488.04
+      },
+      {
+        "item_name": "Toothpaste 150g",
+        "qty": 23.0,
+        "unit": "pack",
+        "rate": 75.43,
+        "gst_rate": 5,
+        "amount": 1734.89
+      },
+      {
+        "item_name": "Butter 100g",
+        "qty": 9.0,
+        "unit": "pack",
+        "rate": 54.7,
+        "gst_rate": 5,
+        "amount": 492.3
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 9.0,
+        "unit": "pack",
+        "rate": 9.11,
+        "gst_rate": 5,
+        "amount": 81.99
+      }
+    ],
+    "taxable_total": 2797.22,
+    "cgst_total": 69.93,
+    "sgst_total": 69.93,
+    "igst_total": 0.0,
+    "round_off": -0.08,
+    "total": 2937.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

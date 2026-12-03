@@ -1,0 +1,43 @@
+{
+  "image": "B025.png",
+  "image_sha256": "3dcf82f0d3a61a182686a7840979d802d7aaf8085b6a307a4685b7108661e71e",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.07,
+  "extracted_at": "2026-12-04T00:39:53",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "VOS/0107",
+    "date": "2026-11-13",
+    "seller_name": "Vel Oil & Spice Agency",
+    "seller_gstin": "33UCXFC8844O3ZR",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 7.0,
+        "unit": "pouch",
+        "rate": 128.0,
+        "gst_rate": 5,
+        "amount": 896.0
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 11.0,
+        "unit": "pack",
+        "rate": 25.46,
+        "gst_rate": 5,
+        "amount": 280.06
+      }
+    ],
+    "taxable_total": 1176.06,
+    "cgst_total": 29.4,
+    "sgst_total": 29.4,
+    "igst_total": 0.0,
+    "round_off": 0.14,
+    "total": 1235.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

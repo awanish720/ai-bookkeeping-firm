@@ -1,0 +1,51 @@
+{
+  "image": "B005.png",
+  "image_sha256": "9142a0551da9ca3dc7a0f59747425de96fecc2cbb059059302dbdb492841dca6",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.65,
+  "extracted_at": "2026-12-04T00:38:40",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "VOS/0105",
+    "date": "2026-11-04",
+    "seller_name": "Vel Oil & Spice Agency",
+    "seller_gstin": "33UCXFC8844O3ZR",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 13.0,
+        "unit": "pack",
+        "rate": 30.47,
+        "gst_rate": 5,
+        "amount": 396.11
+      },
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 15.0,
+        "unit": "pouch",
+        "rate": 125.03,
+        "gst_rate": 5,
+        "amount": 1875.45
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 9.0,
+        "unit": "pack",
+        "rate": 32.02,
+        "gst_rate": 5,
+        "amount": 288.18
+      }
+    ],
+    "taxable_total": 2559.74,
+    "cgst_total": 63.99,
+    "sgst_total": 63.99,
+    "igst_total": 0.0,
+    "round_off": 0.28,
+    "total": 2688.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

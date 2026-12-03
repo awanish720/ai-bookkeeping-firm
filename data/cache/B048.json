@@ -1,0 +1,75 @@
+{
+  "image": "B048.png",
+  "image_sha256": "688e181dcfa2eb83be11b65f8071512516a2cd0cb516e3340aa338d11cd4b8c7",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.26,
+  "extracted_at": "2026-12-04T00:41:12",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "MCS/0423",
+    "date": "2026-11-22",
+    "seller_name": "Malnad Coffee & Snacks Co",
+    "seller_gstin": "29ZASCY2081W7ZZ",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 6.0,
+        "unit": "pack",
+        "rate": 9.6,
+        "gst_rate": 5,
+        "amount": 57.6
+      },
+      {
+        "item_name": "Tea Powder 250g",
+        "qty": 13.0,
+        "unit": "pack",
+        "rate": 109.27,
+        "gst_rate": 5,
+        "amount": 1420.51
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 7.0,
+        "unit": "pack",
+        "rate": 44.54,
+        "gst_rate": 5,
+        "amount": 311.78
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 22.0,
+        "unit": "pack",
+        "rate": 8.77,
+        "gst_rate": 5,
+        "amount": 192.94
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 18.0,
+        "unit": "pack",
+        "rate": 32.24,
+        "gst_rate": 5,
+        "amount": 580.32
+      },
+      {
+        "item_name": "Filter Coffee Powder 200g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 148.95,
+        "gst_rate": 5,
+        "amount": 2532.15
+      }
+    ],
+    "taxable_total": 5095.3,
+    "cgst_total": 0.0,
+    "sgst_total": 0.0,
+    "igst_total": 254.78,
+    "round_off": -0.08,
+    "total": 5350.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

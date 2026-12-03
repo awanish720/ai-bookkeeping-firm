@@ -1,0 +1,75 @@
+{
+  "image": "B027.png",
+  "image_sha256": "3c7df93ee83f75d00ae0e2f77b8da663da83916069aeebd12049930e73f24466",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.81,
+  "extracted_at": "2026-12-04T00:39:56",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "ABD/0732",
+    "date": "2026-11-14",
+    "seller_name": "Annam Biscuits Distributors",
+    "seller_gstin": "33AWLF06169R8ZX",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 18.0,
+        "unit": "bottle",
+        "rate": 28.86,
+        "gst_rate": 40,
+        "amount": 519.48
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 13.0,
+        "unit": "pack",
+        "rate": 48.62,
+        "gst_rate": 5,
+        "amount": 632.06
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 13.0,
+        "unit": "pack",
+        "rate": 9.98,
+        "gst_rate": 5,
+        "amount": 129.74
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 10.0,
+        "unit": "pack",
+        "rate": 8.93,
+        "gst_rate": 5,
+        "amount": 89.3
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 23.0,
+        "unit": "pack",
+        "rate": 25.29,
+        "gst_rate": 5,
+        "amount": 581.67
+      },
+      {
+        "item_name": "Cola Soft Drink 750ml",
+        "qty": 23.0,
+        "unit": "bottle",
+        "rate": 37.0,
+        "gst_rate": 40,
+        "amount": 851.0
+      }
+    ],
+    "taxable_total": 2803.25,
+    "cgst_total": 309.91,
+    "sgst_total": 309.91,
+    "igst_total": 0.0,
+    "round_off": -0.07,
+    "total": 3423.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "image": "B022.png",
+  "image_sha256": "bda4ba2ee8a9be2ea3f6682b880d5950a6fbe5ab2195c807c29a237f19a2077b",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.14,
+  "extracted_at": "2026-12-04T00:39:46",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0225",
+    "date": "2026-11-10",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Cola Soft Drink 750ml",
+        "qty": 8.0,
+        "unit": "bottle",
+        "rate": 34.21,
+        "gst_rate": 40,
+        "amount": 273.68
+      },
+      {
+        "item_name": "Floor Cleaner 1L",
+        "qty": 8.0,
+        "unit": "bottle",
+        "rate": 150.79,
+        "gst_rate": 18,
+        "amount": 1206.32
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 51.5,
+        "gst_rate": 5,
+        "amount": 2008.5
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 47.0,
+        "unit": "bottle",
+        "rate": 41.15,
+        "gst_rate": 40,
+        "amount": 1934.05
+      },
+      {
+        "item_name": "Wheat Atta",
+        "qty": 39.0,
+        "unit": "kg",
+        "rate": 44.99,
+        "gst_rate": 5,
+        "amount": 1754.61
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 41.02,
+        "gst_rate": 5,
+        "amount": 656.32
+      }
+    ],
+    "taxable_total": 7833.48,
+    "cgst_total": 660.61,
+    "sgst_total": 660.61,
+    "igst_total": 0.0,
+    "round_off": 0.3,
+    "total": 9155.0,
+    "confidence": 0.98,
+    "unclear_fields": []
+  }
+}

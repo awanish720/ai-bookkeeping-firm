@@ -1,0 +1,43 @@
+{
+  "image": "B046.png",
+  "image_sha256": "f2f6b1216d359020bd46eb5d3770047c40e4a3997b35b5abf54dc7e48b648eaa",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.94,
+  "extracted_at": "2026-12-04T00:41:11",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0231",
+    "date": "2024-11-21",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33QQPR9998429ZX",
+    "buyer_name": "Hotel Mullai Residency",
+    "buyer_gstin": "33QYPNR0457J2Z5",
+    "lines": [
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 31.0,
+        "unit": "bottle",
+        "rate": 134.96,
+        "gst_rate": 5,
+        "amount": 4183.76
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 10.99,
+        "gst_rate": 5,
+        "amount": 428.61
+      }
+    ],
+    "taxable_total": 4612.37,
+    "cgst_total": 115.31,
+    "sgst_total": 115.31,
+    "igst_total": 0.0,
+    "round_off": 0.01,
+    "total": 4843.0,
+    "confidence": 0.95,
+    "unclear_fields": []
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "image": "B058.png",
+  "image_sha256": "2ce83a0ba9f31a72a07269d6323f3b892b6306a8d5d3939ce96c11cf2c646d50",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.45,
+  "extracted_at": "2026-12-04T00:41:42",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0234",
+    "date": "2026-11-28",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 24.0,
+        "unit": "bottle",
+        "rate": 113.38,
+        "gst_rate": 5,
+        "amount": 2721.12
+      },
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 31.0,
+        "unit": "pouch",
+        "rate": 207.23,
+        "gst_rate": 5,
+        "amount": 6424.13
+      },
+      {
+        "item_name": "Ghee 500ml",
+        "qty": 31.0,
+        "unit": "jar",
+        "rate": 333.85,
+        "gst_rate": 5,
+        "amount": 10349.35
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 39.0,
+        "unit": "pack",
+        "rate": 60.69,
+        "gst_rate": 5,
+        "amount": 2366.91
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 31.0,
+        "unit": "bottle",
+        "rate": 33.46,
+        "gst_rate": 40,
+        "amount": 1037.26
+      }
+    ],
+    "taxable_total": 22898.77,
+    "cgst_total": 753.98,
+    "sgst_total": 753.98,
+    "igst_total": 0.0,
+    "round_off": 0.27,
+    "total": 24407.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "image": "B034.png",
+  "image_sha256": "ba58b82bbf950b26b749508bc27dd05d50bab3623f37d3ff1f0880feff7d657b",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.45,
+  "extracted_at": "2026-12-04T00:40:21",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "PRP/0233",
+    "date": "2026-11-17",
+    "seller_name": "Poonga Rice & Pulses",
+    "seller_gstin": "33AVPFG6455Z7ZM",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Moong Dal",
+        "qty": 8.0,
+        "unit": "kg",
+        "rate": 101.75,
+        "gst_rate": 5,
+        "amount": 814.0
+      },
+      {
+        "item_name": "Sugar",
+        "qty": 9.0,
+        "unit": "kg",
+        "rate": 43.98,
+        "gst_rate": 5,
+        "amount": 395.82
+      },
+      {
+        "item_name": "Ponni Rice",
+        "qty": 15.0,
+        "unit": "kg",
+        "rate": 53.6,
+        "gst_rate": 5,
+        "amount": 804.0
+      },
+      {
+        "item_name": "Toor Dal",
+        "qty": 13.0,
+        "unit": "kg",
+        "rate": 126.35,
+        "gst_rate": 5,
+        "amount": 1642.55
+      },
+      {
+        "item_name": "Iodised Salt 1kg",
+        "qty": 7.0,
+        "unit": "pack",
+        "rate": 19.94,
+        "gst_rate": 0,
+        "amount": 139.58
+      },
+      {
+        "item_name": "Wheat Atta",
+        "qty": 10.0,
+        "unit": "kg",
+        "rate": 38.99,
+        "gst_rate": 5,
+        "amount": 389.9
+      }
+    ],
+    "taxable_total": 4185.85,
+    "cgst_total": 101.16,
+    "sgst_total": 101.16,
+    "igst_total": 0.0,
+    "round_off": -0.17,
+    "total": 4388.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

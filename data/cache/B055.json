@@ -1,0 +1,51 @@
+{
+  "image": "B055.png",
+  "image_sha256": "2f385435533f84b542768fc47dac35884171f40ec986c4c13ec622026f537f6f",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.88,
+  "extracted_at": "2026-12-04T00:41:31",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "MCS/0424",
+    "date": "2026-11-25",
+    "seller_name": "Malnad Coffee & Snacks Co",
+    "seller_gstin": "29ZASCY2081W7ZZ",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 23.0,
+        "unit": "pack",
+        "rate": 8.68,
+        "gst_rate": 5,
+        "amount": 199.64
+      },
+      {
+        "item_name": "Tea Powder 250g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 96.33,
+        "gst_rate": 5,
+        "amount": 1637.61
+      },
+      {
+        "item_name": "Filter Coffee Powder 200g",
+        "qty": 6.0,
+        "unit": "pack",
+        "rate": 122.83,
+        "gst_rate": 5,
+        "amount": 736.98
+      }
+    ],
+    "taxable_total": 2574.23,
+    "cgst_total": 0.0,
+    "sgst_total": 0.0,
+    "igst_total": 128.71,
+    "round_off": 0.06,
+    "total": 2703.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

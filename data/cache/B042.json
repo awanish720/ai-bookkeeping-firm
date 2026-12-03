@@ -1,0 +1,59 @@
+{
+  "image": "B042.png",
+  "image_sha256": "46cbd88fd1b4e8bdfd056e64c9212474c604db16be2e156edd23acb43015c433",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 7.53,
+  "extracted_at": "2026-12-04T00:40:47",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "PRP/0234",
+    "date": "2026-11-20",
+    "seller_name": "Poonga Rice & Pulses",
+    "seller_gstin": "33AVPFG6455Z7ZR",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Ponni Rice",
+        "qty": 10.0,
+        "unit": "kg",
+        "rate": 49.57,
+        "gst_rate": 5,
+        "amount": 495.7
+      },
+      {
+        "item_name": "Wheat Atta",
+        "qty": 23.0,
+        "unit": "kg",
+        "rate": 41.32,
+        "gst_rate": 5,
+        "amount": 950.36
+      },
+      {
+        "item_name": "Sugar",
+        "qty": 11.0,
+        "unit": "kg",
+        "rate": 44.44,
+        "gst_rate": 5,
+        "amount": 488.84
+      },
+      {
+        "item_name": "Moong Dal",
+        "qty": 24.0,
+        "unit": "kg",
+        "rate": 106.88,
+        "gst_rate": 5,
+        "amount": 2565.12
+      }
+    ],
+    "taxable_total": 4500.02,
+    "cgst_total": 112.5,
+    "sgst_total": 112.5,
+    "igst_total": 0.0,
+    "round_off": -0.02,
+    "total": 4725.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}
