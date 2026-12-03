@@ -1,10 +1,18 @@
 {
   "bill_id": "B038",
   "image": "B038.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0874",
-  "date": "2026-11-17",
+  "kind": "purchase",
+  "invoice_no": "MCS/0421",
+  "date": "2026-11-18",
   "seller": {
+    "name": "Malnad Coffee & Snacks Co",
+    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
+    "state_code": "29",
+    "phone": "044-5550-9486",
+    "gstin": "29ZASCY2081W7ZZ",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,57 +20,93 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
-      "item_name": "Red Chilli Powder 100g",
+      "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "3",
-      "rate": "46.04",
+      "qty": "19",
+      "rate": "8.40",
       "gst_rate": 5,
-      "taxable": "138.12",
-      "cgst": "3.45",
-      "sgst": "3.45",
-      "igst": "0.00"
+      "taxable": "159.60",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "7.98"
     },
     {
-      "item_name": "Groundnut Oil 1L",
-      "unit": "pouch",
-      "qty": "4",
-      "rate": "243.36",
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "18",
+      "rate": "122.48",
       "gst_rate": 5,
-      "taxable": "973.44",
-      "cgst": "24.34",
-      "sgst": "24.34",
-      "igst": "0.00"
+      "taxable": "2204.64",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "110.23"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "11",
+      "rate": "104.09",
+      "gst_rate": 5,
+      "taxable": "1144.99",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "57.25"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "11",
+      "rate": "27.69",
+      "gst_rate": 5,
+      "taxable": "304.59",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "15.23"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "20",
+      "rate": "50.19",
+      "gst_rate": 5,
+      "taxable": "1003.80",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "50.19"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "19",
+      "rate": "8.73",
+      "gst_rate": 5,
+      "taxable": "165.87",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "8.29"
     }
   ],
   "totals": {
-    "taxable": "1111.56",
-    "cgst": "27.79",
-    "sgst": "27.79",
-    "igst": "0.00",
-    "round_off": "-0.14",
-    "total": "1167.00"
+    "taxable": "4983.49",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "249.17",
+    "round_off": "+0.34",
+    "total": "5233.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "output",
+    "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "1111.56",
+    "correct_taxable": "4983.49",
     "correct_tax": {
-      "cgst": "27.79",
-      "sgst": "27.79",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "249.17"
     }
   }
 }

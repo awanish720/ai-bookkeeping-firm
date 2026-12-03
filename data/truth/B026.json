@@ -1,10 +1,18 @@
 {
   "bill_id": "B026",
   "image": "B026.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0871",
-  "date": "2026-11-12",
+  "kind": "purchase",
+  "invoice_no": "BTS/0641",
+  "date": "2026-11-06",
   "seller": {
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,108 +20,96 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
-  "interstate": false,
+  "interstate": true,
   "lines": [
-    {
-      "item_name": "Tea Powder 250g",
-      "unit": "pack",
-      "qty": "2",
-      "rate": "136.61",
-      "gst_rate": 5,
-      "taxable": "273.22",
-      "cgst": "6.83",
-      "sgst": "6.83",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "4",
-      "rate": "30.29",
-      "gst_rate": 5,
-      "taxable": "121.16",
-      "cgst": "3.03",
-      "sgst": "3.03",
-      "igst": "0.00"
-    },
     {
       "item_name": "Groundnut Oil 1L",
       "unit": "pouch",
-      "qty": "1",
-      "rate": "209.85",
+      "qty": "6",
+      "rate": "174.77",
       "gst_rate": 5,
-      "taxable": "209.85",
-      "cgst": "5.25",
-      "sgst": "5.25",
-      "igst": "0.00"
+      "taxable": "1048.62",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "52.43"
     },
     {
-      "item_name": "Cream Biscuits 100g",
+      "item_name": "Tea Powder 250g",
       "unit": "pack",
-      "qty": "4",
-      "rate": "12.14",
+      "qty": "22",
+      "rate": "117.34",
       "gst_rate": 5,
-      "taxable": "48.56",
-      "cgst": "1.21",
-      "sgst": "1.21",
-      "igst": "0.00"
+      "taxable": "2581.48",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "129.07"
     },
     {
-      "item_name": "Toor Dal",
-      "unit": "kg",
-      "qty": "4",
-      "rate": "153.89",
-      "gst_rate": 12,
-      "taxable": "615.56",
-      "cgst": "36.93",
-      "sgst": "36.93",
-      "igst": "0.00"
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "6",
+      "rate": "135.34",
+      "gst_rate": 5,
+      "taxable": "812.04",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "40.60"
     },
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "2",
-      "rate": "37.28",
-      "gst_rate": 40,
-      "taxable": "74.56",
-      "cgst": "14.91",
-      "sgst": "14.91",
-      "igst": "0.00"
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "37.53",
+      "gst_rate": 5,
+      "taxable": "300.24",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "15.01"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "15",
+      "rate": "118.85",
+      "gst_rate": 5,
+      "taxable": "1782.75",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "89.14"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "26.57",
+      "gst_rate": 5,
+      "taxable": "611.11",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "30.56"
     }
   ],
   "totals": {
-    "taxable": "1342.91",
-    "cgst": "68.16",
-    "sgst": "68.16",
-    "igst": "0.00",
-    "round_off": "-0.23",
-    "total": "1479.00"
+    "taxable": "7136.24",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "356.81",
+    "round_off": "-0.05",
+    "total": "7493.00"
   },
   "planted_error": {
-    "type": "old_rate",
-    "line_index": 4,
-    "item": "Toor Dal",
-    "printed_slab": 12,
-    "correct_slab": 5,
-    "correct_total": "1436.00"
+    "type": "duplicate",
+    "duplicate_of": "B012"
   },
   "expected": {
-    "treatment": "output",
+    "treatment": "excluded",
     "flag": "required",
-    "reason": "old 12%/28% rate charged; amounts use the correct slab",
-    "correct_taxable": "1342.91",
+    "reason": "duplicate of B012, counts once",
+    "correct_taxable": "7136.24",
     "correct_tax": {
-      "cgst": "46.62",
-      "sgst": "46.62",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "356.81"
     }
   }
 }

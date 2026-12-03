@@ -228,6 +228,7 @@ def items_for_supplier(supplier: Shop) -> list:
 PENNY = Decimal("0.01")
 MONTH_YEAR, MONTH_NUM = 2026, 11     # November 2026
 N_PURCHASES, N_SALES = 40, 20
+SALES_TO_PURCHASES = Decimal("1.3")   # a trader marks up ~30%: sales are ~1.3x purchases
 
 
 def money(x: Decimal) -> Decimal:
@@ -302,11 +303,20 @@ def compute_totals(bill: Bill) -> None:
 
 
 def pick_quantity(rng: random.Random, item: Item, bulk: bool) -> Decimal:
-    """Purchases are bulk (big quantities); sales are small retail quantities."""
+    """Purchases are bulk. Sales start small here and are scaled up later so that total
+    sales come out at SALES_TO_PURCHASES x total purchases (see generate_clean_bills)."""
     if item.unit == "kg":
-        # Retail kg sales go in half-kilo steps; wholesale is whole kilos.
-        return Decimal(rng.randint(10, 50)) if bulk else Decimal(rng.randint(1, 10)) / 2
-    return Decimal(rng.randint(12, 48)) if bulk else Decimal(rng.randint(1, 6))
+        # kg sales go in half-kilo steps; wholesale is whole kilos.
+        return Decimal(rng.randint(5, 25)) if bulk else Decimal(rng.randint(1, 10)) / 2
+    return Decimal(rng.randint(6, 24)) if bulk else Decimal(rng.randint(1, 6))
+
+
+def scale_quantity(item: Item, qty: Decimal, k: Decimal) -> Decimal:
+    """qty x k, kept realistic: whole units, or half-kilos for kg items, never below one step."""
+    scaled = qty * k
+    if item.unit == "kg":
+        return max(Decimal("0.5"), (scaled * 2).quantize(Decimal("1"), rounding=ROUND_HALF_UP) / 2)
+    return max(Decimal("1"), scaled.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 def pick_rate(rng: random.Random, item: Item, retail: bool) -> Decimal:
@@ -340,14 +350,25 @@ def generate_clean_bills(rng: random.Random, shops: dict) -> list:
         lines = [make_line(i, pick_quantity(rng, i, True), pick_rate(rng, i, False), interstate)
                  for i in chosen]
         drafts.append((d, "purchase", supplier, client, lines))
+    # Sales are planned first (items, small base quantities, rates). Then one scale factor is
+    # chosen so total sales taxable value is about SALES_TO_PURCHASES x total purchases.
+    purchases_taxable = sum((l.taxable for d in drafts for l in d[4]), Decimal("0"))
+    plans = []   # (date, buyer, [(item, base_qty, rate)])
     for _ in range(N_SALES):
         # About one sale in three goes to a B2B customer with a GSTIN, the rest are walk-ins.
         buyer = rng.choice(shops["b2b_customers"]) if rng.random() < 1 / 3 else walk_in
         chosen = rng.sample(CATALOGUE, rng.randint(2, 6))
         d = date(MONTH_YEAR, MONTH_NUM, rng.randint(1, 30))
+        plans.append((d, buyer, [(i, pick_quantity(rng, i, False), pick_rate(rng, i, True)) for i in chosen]))
+
+    target = purchases_taxable * SALES_TO_PURCHASES
+    k = Decimal("1")
+    for _ in range(4):   # rounding quantities moves the total a little, so nudge k a few times
+        total = sum((money(scale_quantity(i, q, k) * r) for _, _, ls in plans for i, q, r in ls), Decimal("0"))
+        k = k * target / total
+    for d, buyer, ls in plans:
         interstate = client.state_code != buyer.state_code
-        lines = [make_line(i, pick_quantity(rng, i, False), pick_rate(rng, i, True), interstate)
-                 for i in chosen]
+        lines = [make_line(i, scale_quantity(i, q, k), r, interstate) for i, q, r in ls]
         drafts.append((d, "sale", client, buyer, lines))
 
     drafts.sort(key=lambda x: x[0])  # stable sort: same-day bills keep creation order
@@ -512,6 +533,22 @@ def expected_for(bill: Bill) -> dict:
             "correct_tax": {h: f"{t[h]:.2f}" for h in ("cgst", "sgst", "igst")}}
 
 
+def utilise_credit(output: dict, credit: dict) -> tuple:
+    """Set input credit against output tax in the order the GST rules require:
+    IGST credit first against IGST, then CGST, then SGST; CGST credit against CGST, then
+    IGST; SGST credit against SGST, then IGST (never CGST against SGST or the reverse).
+    Returns (cash payable per head, unused credit per head). Written separately from
+    agent/gst.py on purpose, so the two can be checked against each other."""
+    out, cr = dict(output), dict(credit)
+    for credit_head, targets in (("igst", ("igst", "cgst", "sgst")), ("cgst", ("cgst", "igst")),
+                                 ("sgst", ("sgst", "igst"))):
+        for target in targets:
+            used = min(cr[credit_head], out[target])
+            cr[credit_head] -= used
+            out[target] -= used
+    return out, cr
+
+
 def expected_draft(bills: list) -> dict:
     """Expected monthly figures per tax head, summed from each bill's `expected` block."""
     heads = ("cgst", "sgst", "igst")
@@ -521,12 +558,15 @@ def expected_draft(bills: list) -> dict:
         if e["treatment"] in total:
             for h in heads:
                 total[e["treatment"]][h] += Decimal(e["correct_tax"][h])
-    net = {h: total["output"][h] - total["input"][h] for h in heads}
+    payable, carry = utilise_credit(total["output"], total["input"])
+    with_hold = {h: total["input"][h] + total["input_on_hold"][h] for h in heads}
+    payable_if_approved, _ = utilise_credit(total["output"], with_hold)
     fmt = lambda d: {h: f"{v:.2f}" for h, v in d.items()}
     return {"output_tax": fmt(total["output"]), "itc_eligible": fmt(total["input"]),
-            "itc_on_hold": fmt(total["input_on_hold"]), "net_payable": fmt(net),
-            "note": "net per head = output - eligible ITC; negative means credit carried forward; "
-                    "no cross-head utilisation (simplified)"}
+            "itc_on_hold": fmt(total["input_on_hold"]), "net_payable": fmt(payable),
+            "credit_carried_forward": fmt(carry), "net_if_held_credit_approved": fmt(payable_if_approved),
+            "note": "net_payable = cash payable per head after setting credit against tax in the legal "
+                    "order (IGST credit first); credit_carried_forward = credit left over"}
 
 
 def bill_to_truth(bill: Bill) -> dict:
@@ -619,8 +659,8 @@ def verify_dataset() -> None:
     manifest = json.loads((TRUTH_DIR / "_manifest.json").read_text(encoding="utf-8"))
     d = manifest["expected_draft"]
     print("Expected draft (before the accountant acts):")
-    for key in ("output_tax", "itc_eligible", "itc_on_hold", "net_payable"):
-        print(f"  {key:13} CGST {d[key]['cgst']:>10}  SGST {d[key]['sgst']:>10}  IGST {d[key]['igst']:>10}")
+    for key in ("output_tax", "itc_eligible", "itc_on_hold", "net_payable", "credit_carried_forward"):
+        print(f"  {key:22} CGST {d[key]['cgst']:>10}  SGST {d[key]['sgst']:>10}  IGST {d[key]['igst']:>10}")
     print(f"Dataset fingerprint: {digest.hexdigest()[:16]}  (same on every run)")
     print("PASS: files on disk match the plan")
 
@@ -669,8 +709,9 @@ def plant_errors(rng: random.Random, clean_bills: list) -> list:
     # 3. Old rate: one line is taxed at a slab that no longer exists. Totals are
     #    recomputed, so the bill adds up correctly; ONLY the rate is wrong.
     has_old_rate_candidate = lambda b: any(l.slab in (5, 40) for l in b.lines)
-    for _ in range(ERROR_PLAN["old_rate"]):
-        b = bills[take(has_old_rate_candidate)]
+    for n in range(ERROR_PLAN["old_rate"]):
+        # The first one lands on a purchase (so its credit is held); the rest can be anything.
+        b = bills[take(lambda b: has_old_rate_candidate(b) and (n > 0 or b.kind == "purchase"))]
         idx = rng.choice([n for n, l in enumerate(b.lines) if l.slab in (5, 40)])
         line = b.lines[idx]
         old_slab = 12 if line.slab == 5 else 28        # 5% was 12% before; 40% was 28%
@@ -780,10 +821,13 @@ def _check_bills() -> None:
         else:
             assert b.igst_total == 0, b.bill_id
         assert all(l.slab in VALID_SLABS for l in b.lines)
+    ratio = (sum(b.taxable_total for b in bills if b.kind == "sale")
+             / sum(b.taxable_total for b in bills if b.kind == "purchase"))
+    assert Decimal("1.25") <= ratio <= Decimal("1.35"), f"sales/purchases ratio {ratio:.3f}"
     n_igst = sum(b.interstate for b in bills)
     n_b2b = sum(b.kind == "sale" and b.buyer.gstin != "" for b in bills)
     print(f"\nBills: {len(bills)} ({N_PURCHASES} purchases, {N_SALES} sales); "
-          f"{n_igst} interstate (IGST); {n_b2b} B2B sales; "
+          f"{n_igst} interstate (IGST); {n_b2b} B2B sales; sales/purchases {ratio:.2f}; "
           f"{bills[0].date} to {bills[-1].date}")
     for b in (next(b for b in bills if b.interstate), next(b for b in bills if b.kind == "sale")):
         print(f"\n  {b.bill_id} {b.kind} {b.invoice_no} {b.date}  {b.seller.name} -> {b.buyer.name}")

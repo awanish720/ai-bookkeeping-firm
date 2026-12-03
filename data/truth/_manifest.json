@@ -14,25 +14,35 @@
   },
   "expected_draft": {
     "output_tax": {
-      "cgst": "1028.09",
-      "sgst": "1028.09",
+      "cgst": "8212.93",
+      "sgst": "8212.93",
       "igst": "0.00"
     },
     "itc_eligible": {
-      "cgst": "8072.20",
-      "sgst": "8072.20",
-      "igst": "3739.88"
+      "cgst": "2965.53",
+      "sgst": "2965.53",
+      "igst": "3150.40"
     },
     "itc_on_hold": {
-      "cgst": "603.23",
-      "sgst": "603.23",
+      "cgst": "936.68",
+      "sgst": "936.68",
       "igst": "0.00"
     },
     "net_payable": {
-      "cgst": "-7044.11",
-      "sgst": "-7044.11",
-      "igst": "-3739.88"
+      "cgst": "2097.00",
+      "sgst": "5247.40",
+      "igst": "0.00"
     },
-    "note": "net per head = output - eligible ITC; negative means credit carried forward; no cross-head utilisation (simplified)"
+    "credit_carried_forward": {
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    "net_if_held_credit_approved": {
+      "cgst": "1160.32",
+      "sgst": "4310.72",
+      "igst": "0.00"
+    },
+    "note": "net_payable = cash payable per head after setting credit against tax in the legal order (IGST credit first); credit_carried_forward = credit left over"
   }
 }

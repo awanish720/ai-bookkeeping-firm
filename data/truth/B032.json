@@ -1,18 +1,10 @@
 {
   "bill_id": "B032",
   "image": "B032.png",
-  "kind": "purchase",
-  "invoice_no": "KWT/0801",
+  "kind": "sale",
+  "invoice_no": "SAP/0228",
   "date": "2026-11-16",
   "seller": {
-    "name": "Kaveri Wholesale Traders",
-    "address": "22, Market Road, Sample Colony, Chennai 600098",
-    "state_code": "33",
-    "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2Z9",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,81 +12,71 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Hotel Mullai Residency",
+    "address": "30, Main Road, Demo Colony, Chennai 600096",
+    "state_code": "33",
+    "phone": "044-5550-8645",
+    "gstin": "33QYPHR0457Z2Z5",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "41",
-      "rate": "10.92",
-      "gst_rate": 5,
-      "taxable": "447.72",
-      "cgst": "11.19",
-      "sgst": "11.19",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "22",
-      "rate": "8.39",
-      "gst_rate": 5,
-      "taxable": "184.58",
-      "cgst": "4.61",
-      "sgst": "4.61",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "45",
-      "rate": "27.11",
-      "gst_rate": 5,
-      "taxable": "1219.95",
-      "cgst": "30.50",
-      "sgst": "30.50",
-      "igst": "0.00"
-    },
-    {
       "item_name": "Shampoo 180ml",
       "unit": "bottle",
-      "qty": "39",
-      "rate": "110.53",
+      "qty": "8",
+      "rate": "98.73",
       "gst_rate": 5,
-      "taxable": "4310.67",
-      "cgst": "107.77",
-      "sgst": "107.77",
+      "taxable": "789.84",
+      "cgst": "19.75",
+      "sgst": "19.75",
       "igst": "0.00"
     },
     {
-      "item_name": "UHT Milk 1L",
+      "item_name": "Mixture Namkeen 200g",
       "unit": "pack",
-      "qty": "33",
-      "rate": "66.69",
-      "gst_rate": 0,
-      "taxable": "2200.77",
-      "cgst": "0.00",
-      "sgst": "0.00",
+      "qty": "24",
+      "rate": "61.36",
+      "gst_rate": 5,
+      "taxable": "1472.64",
+      "cgst": "36.82",
+      "sgst": "36.82",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "23.5",
+      "rate": "149.03",
+      "gst_rate": 5,
+      "taxable": "3502.21",
+      "cgst": "87.56",
+      "sgst": "87.56",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "8363.69",
-    "cgst": "154.07",
-    "sgst": "154.07",
+    "taxable": "5764.69",
+    "cgst": "144.13",
+    "sgst": "144.13",
     "igst": "0.00",
-    "round_off": "+0.17",
-    "total": "8672.00"
+    "round_off": "+0.05",
+    "total": "6003.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "6003.00",
+    "correct_total": "6053.00"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "8363.69",
+    "treatment": "output",
+    "flag": "required",
+    "reason": "printed total wrong; amounts use the correct line items",
+    "correct_taxable": "5764.69",
     "correct_tax": {
-      "cgst": "154.07",
-      "sgst": "154.07",
+      "cgst": "144.13",
+      "sgst": "144.13",
       "igst": "0.00"
     }
   }

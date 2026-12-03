@@ -2,14 +2,14 @@
   "bill_id": "B034",
   "image": "B034.png",
   "kind": "purchase",
-  "invoice_no": "ABD/0712",
-  "date": "2026-11-16",
+  "invoice_no": "PRP/0233",
+  "date": "2026-11-17",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
     "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZM",
     "role": "supplier"
   },
   "buyer": {
@@ -23,56 +23,93 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "18",
-      "rate": "11.72",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "8",
+      "rate": "101.75",
       "gst_rate": 5,
-      "taxable": "210.96",
-      "cgst": "5.27",
-      "sgst": "5.27",
+      "taxable": "814.00",
+      "cgst": "20.35",
+      "sgst": "20.35",
       "igst": "0.00"
     },
     {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "16",
-      "rate": "8.97",
+      "item_name": "Sugar",
+      "unit": "kg",
+      "qty": "9",
+      "rate": "43.98",
       "gst_rate": 5,
-      "taxable": "143.52",
-      "cgst": "3.59",
-      "sgst": "3.59",
+      "taxable": "395.82",
+      "cgst": "9.90",
+      "sgst": "9.90",
       "igst": "0.00"
     },
     {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "28",
-      "rate": "52.63",
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "15",
+      "rate": "53.60",
       "gst_rate": 5,
-      "taxable": "1473.64",
-      "cgst": "36.84",
-      "sgst": "36.84",
+      "taxable": "804.00",
+      "cgst": "20.10",
+      "sgst": "20.10",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "13",
+      "rate": "126.35",
+      "gst_rate": 5,
+      "taxable": "1642.55",
+      "cgst": "41.06",
+      "sgst": "41.06",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "7",
+      "rate": "19.94",
+      "gst_rate": 0,
+      "taxable": "139.58",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "10",
+      "rate": "38.99",
+      "gst_rate": 5,
+      "taxable": "389.90",
+      "cgst": "9.75",
+      "sgst": "9.75",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1828.12",
-    "cgst": "45.70",
-    "sgst": "45.70",
+    "taxable": "4185.85",
+    "cgst": "101.16",
+    "sgst": "101.16",
     "igst": "0.00",
-    "round_off": "+0.48",
-    "total": "1920.00"
+    "round_off": "-0.17",
+    "total": "4388.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "invalid_gstin",
+    "printed_gstin": "33AVPFG6455Z7ZM",
+    "correct_gstin": "33AVPFG6455Z7ZR"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "1828.12",
+    "treatment": "input_on_hold",
+    "flag": "required",
+    "reason": "supplier GSTIN invalid: no input credit, held for review",
+    "correct_taxable": "4185.85",
     "correct_tax": {
-      "cgst": "45.70",
-      "sgst": "45.70",
+      "cgst": "101.16",
+      "sgst": "101.16",
       "igst": "0.00"
     }
   }

@@ -1,10 +1,18 @@
 {
   "bill_id": "B013",
   "image": "B013.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0865",
-  "date": "2026-11-05",
+  "kind": "purchase",
+  "invoice_no": "ABD/0729",
+  "date": "2026-11-06",
   "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,78 +20,70 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
   "interstate": false,
   "lines": [
     {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "12",
+      "rate": "49.48",
+      "gst_rate": 5,
+      "taxable": "593.76",
+      "cgst": "14.84",
+      "sgst": "14.84",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "13",
+      "rate": "33.86",
+      "gst_rate": 5,
+      "taxable": "440.18",
+      "cgst": "11.00",
+      "sgst": "11.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "17",
+      "rate": "37.77",
+      "gst_rate": 40,
+      "taxable": "642.09",
+      "cgst": "128.42",
+      "sgst": "128.42",
+      "igst": "0.00"
+    },
+    {
       "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "5",
-      "rate": "11.04",
+      "qty": "17",
+      "rate": "10.09",
       "gst_rate": 5,
-      "taxable": "55.20",
-      "cgst": "1.38",
-      "sgst": "1.38",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Sugar",
-      "unit": "kg",
-      "qty": "4",
-      "rate": "48.68",
-      "gst_rate": 5,
-      "taxable": "194.72",
-      "cgst": "4.87",
-      "sgst": "4.87",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Wheat Atta",
-      "unit": "kg",
-      "qty": "4.5",
-      "rate": "46.42",
-      "gst_rate": 5,
-      "taxable": "208.89",
-      "cgst": "5.22",
-      "sgst": "5.22",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Floor Cleaner 1L",
-      "unit": "bottle",
-      "qty": "6",
-      "rate": "127.99",
-      "gst_rate": 18,
-      "taxable": "767.94",
-      "cgst": "69.11",
-      "sgst": "69.11",
+      "taxable": "171.53",
+      "cgst": "4.29",
+      "sgst": "4.29",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1226.75",
-    "cgst": "80.58",
-    "sgst": "80.58",
+    "taxable": "1847.56",
+    "cgst": "158.55",
+    "sgst": "158.55",
     "igst": "0.00",
-    "round_off": "+0.09",
-    "total": "1388.00"
+    "round_off": "+0.34",
+    "total": "2165.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "output",
+    "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "1226.75",
+    "correct_taxable": "1847.56",
     "correct_tax": {
-      "cgst": "80.58",
-      "sgst": "80.58",
+      "cgst": "158.55",
+      "sgst": "158.55",
       "igst": "0.00"
     }
   }

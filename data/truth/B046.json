@@ -1,18 +1,10 @@
 {
   "bill_id": "B046",
   "image": "B046.png",
-  "kind": "purchase",
-  "invoice_no": "PRP/0768",
+  "kind": "sale",
+  "invoice_no": "SAP/0231",
   "date": "2026-11-21",
   "seller": {
-    "name": "Poonga Rice & Pulses",
-    "address": "7, Mill Street, Demo Puram, Madurai 625099",
-    "state_code": "33",
-    "phone": "044-5550-8367",
-    "gstin": "33AVPFG6455Z7ZI",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,52 +12,59 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Hotel Mullai Residency",
+    "address": "30, Main Road, Demo Colony, Chennai 600096",
+    "state_code": "33",
+    "phone": "044-5550-8645",
+    "gstin": "33QYPHR0457Z2Z5",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Moong Dal",
-      "unit": "kg",
-      "qty": "50",
-      "rate": "102.17",
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "31",
+      "rate": "134.96",
       "gst_rate": 5,
-      "taxable": "5108.50",
-      "cgst": "127.71",
-      "sgst": "127.71",
+      "taxable": "4183.76",
+      "cgst": "104.59",
+      "sgst": "104.59",
       "igst": "0.00"
     },
     {
-      "item_name": "Toor Dal",
-      "unit": "kg",
-      "qty": "42",
-      "rate": "126.42",
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "39",
+      "rate": "10.99",
       "gst_rate": 5,
-      "taxable": "5309.64",
-      "cgst": "132.74",
-      "sgst": "132.74",
+      "taxable": "428.61",
+      "cgst": "10.72",
+      "sgst": "10.72",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "10418.14",
-    "cgst": "260.45",
-    "sgst": "260.45",
+    "taxable": "4612.37",
+    "cgst": "115.31",
+    "sgst": "115.31",
     "igst": "0.00",
-    "round_off": "-0.04",
-    "total": "10939.00"
+    "round_off": "+0.01",
+    "total": "4843.00"
   },
   "planted_error": {
-    "type": "invalid_gstin",
-    "printed_gstin": "33AVPFG6455Z7ZI",
-    "correct_gstin": "33AVPFG6455Z7ZR"
+    "type": "blurry",
+    "blur_radius": 3.0
   },
   "expected": {
-    "treatment": "input_on_hold",
-    "flag": "required",
-    "reason": "supplier GSTIN invalid: no input credit, held for review",
-    "correct_taxable": "10418.14",
+    "treatment": "output",
+    "flag": "optional",
+    "reason": "image damaged; correct extraction or a review flag both pass",
+    "correct_taxable": "4612.37",
     "correct_tax": {
-      "cgst": "260.45",
-      "sgst": "260.45",
+      "cgst": "115.31",
+      "sgst": "115.31",
       "igst": "0.00"
     }
   }

@@ -67,5 +67,8 @@ as their own small group in the evals.
 - **Image-defect bills:** counted normally (the data on them is correct).
 - The draft also shows **credit on hold**, so the accountant sees what changes if they approve.
 
-Net payable is output tax minus eligible input credit per tax head (CGST, SGST, IGST); a negative figure is
-credit carried forward. The expected monthly figures are in `data/truth/_manifest.json` (`expected_draft`).
+Input credit is set against output tax in the order the GST rules require: IGST credit first against IGST,
+then CGST, then SGST; CGST credit against CGST, then IGST; SGST credit against SGST, then IGST. What remains
+is net payable in cash; unused credit is carried forward. The expected monthly figures are in
+`data/truth/_manifest.json` (`expected_draft`). The synthetic month has sales of about 1.3x purchases, so
+net GST is payable.

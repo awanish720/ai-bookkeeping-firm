@@ -49,20 +49,46 @@ def test_engine_reproduces_the_expected_draft_exactly(ledger):
     replay_truth_into(ledger)
     draft = gst.compute_draft(ledger, MONTH, CLIENT)
     expected = MANIFEST["expected_draft"]
-    for key in ("output_tax", "itc_eligible", "itc_on_hold", "net_payable"):
+    for key in ("output_tax", "itc_eligible", "itc_on_hold", "net_payable", "credit_carried_forward",
+                "net_if_held_credit_approved"):
         assert draft[key] == expected[key], key
     assert draft["bill_counts"]["duplicates_excluded"] == 2
-    assert draft["bill_counts"]["credit_on_hold"] == 3       # the three invalid-GSTIN purchases
+    # three invalid-GSTIN purchases + the one old-rate purchase
+    assert draft["bill_counts"]["credit_on_hold"] == 4
     assert draft["bill_counts"]["pending_not_in_figures"] == 0
     assert draft["label"] == "Draft for accountant approval" and draft["not_filed"] is True
 
 
-def test_held_credit_is_not_netted_but_shown(ledger):
+def test_held_credit_is_shown_and_approving_it_can_only_lower_the_payable_tax(ledger):
     replay_truth_into(ledger)
     d = gst.compute_draft(ledger, MONTH, CLIENT)
-    for h in gst.HEADS:
-        assert Decimal(d["net_if_held_credit_approved"][h]) == Decimal(d["net_payable"][h]) - Decimal(d["itc_on_hold"][h])
-    assert any(Decimal(v) > 0 for v in d["itc_on_hold"].values())
+    total = lambda key: sum(Decimal(v) for v in d[key].values())
+    assert total("itc_on_hold") > 0
+    assert total("net_if_held_credit_approved") < total("net_payable")
+    assert total("net_payable") - total("net_if_held_credit_approved") <= total("itc_on_hold")
+
+
+def test_credit_is_used_in_the_legal_order():
+    zero = Decimal("0")
+    D_ = Decimal
+    out = {"cgst": D_("100"), "sgst": D_("100"), "igst": zero}
+    cr = {"cgst": D_("10"), "sgst": D_("10"), "igst": D_("50")}
+    payable, carry, used = gst.utilise(out, cr)
+    # IGST credit goes to CGST first (50 of 100), CGST/SGST credit to their own head.
+    assert payable == {"cgst": D_("40"), "sgst": D_("90"), "igst": zero}
+    assert carry == {"cgst": zero, "sgst": zero, "igst": zero}
+    assert used["igst"]["cgst"] == D_("50")
+    # CGST credit can never be set against SGST tax.
+    payable, carry, _ = gst.utilise({"cgst": zero, "sgst": D_("100"), "igst": zero},
+                                    {"cgst": D_("30"), "sgst": zero, "igst": zero})
+    assert payable["sgst"] == D_("100") and carry["cgst"] == D_("30")
+
+
+def test_net_payable_is_cash_not_credit_in_the_realistic_data(ledger):
+    replay_truth_into(ledger)
+    d = gst.compute_draft(ledger, MONTH, CLIENT)
+    assert all(Decimal(v) >= 0 for v in d["net_payable"].values())
+    assert sum(Decimal(v) for v in d["net_payable"].values()) > 0
 
 
 def review_item(codes, kind="purchase", bill=None):

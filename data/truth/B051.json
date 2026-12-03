@@ -2,14 +2,14 @@
   "bill_id": "B051",
   "image": "B051.png",
   "kind": "purchase",
-  "invoice_no": "KWT/0804",
+  "invoice_no": "BTS/0644",
   "date": "2026-11-22",
   "seller": {
-    "name": "Kaveri Wholesale Traders",
-    "address": "22, Market Road, Sample Colony, Chennai 600098",
-    "state_code": "33",
-    "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2Z9",
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
     "role": "supplier"
   },
   "buyer": {
@@ -20,71 +20,82 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
-      "item_name": "Shampoo 180ml",
-      "unit": "bottle",
-      "qty": "43",
-      "rate": "112.77",
-      "gst_rate": 5,
-      "taxable": "4849.11",
-      "cgst": "121.23",
-      "sgst": "121.23",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
+      "item_name": "Tea Powder 250g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "50.58",
+      "qty": "16",
+      "rate": "104.74",
       "gst_rate": 5,
-      "taxable": "2326.68",
-      "cgst": "58.17",
-      "sgst": "58.17",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "25",
-      "rate": "10.17",
-      "gst_rate": 5,
-      "taxable": "254.25",
-      "cgst": "6.36",
-      "sgst": "6.36",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Paneer 200g",
-      "unit": "pack",
-      "qty": "34",
-      "rate": "83.27",
-      "gst_rate": 0,
-      "taxable": "2831.18",
+      "taxable": "1675.84",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "0.00"
+      "igst": "83.79"
+    },
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "11",
+      "rate": "123.19",
+      "gst_rate": 5,
+      "taxable": "1355.09",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "67.75"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "33.84",
+      "gst_rate": 5,
+      "taxable": "778.32",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "38.92"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "11",
+      "rate": "180.54",
+      "gst_rate": 5,
+      "taxable": "1985.94",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "99.30"
+    },
+    {
+      "item_name": "Red Chilli Powder 100g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "40.66",
+      "gst_rate": 5,
+      "taxable": "894.52",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "44.73"
     }
   ],
   "totals": {
-    "taxable": "10261.22",
-    "cgst": "185.76",
-    "sgst": "185.76",
-    "igst": "0.00",
-    "round_off": "+0.26",
-    "total": "10633.00"
+    "taxable": "6689.71",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "334.49",
+    "round_off": "-0.20",
+    "total": "7024.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "10261.22",
+    "correct_taxable": "6689.71",
     "correct_tax": {
-      "cgst": "185.76",
-      "sgst": "185.76",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "334.49"
     }
   }
 }

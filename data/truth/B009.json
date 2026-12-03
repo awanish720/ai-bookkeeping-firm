@@ -1,18 +1,10 @@
 {
   "bill_id": "B009",
   "image": "B009.png",
-  "kind": "purchase",
-  "invoice_no": "VOS/0360",
+  "kind": "sale",
+  "invoice_no": "SAP/0220",
   "date": "2026-11-05",
   "seller": {
-    "name": "Vel Oil & Spice Agency",
-    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
-    "state_code": "33",
-    "phone": "044-5550-9414",
-    "gstin": "33UCXFC8844O3ZR",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,70 +12,70 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Groundnut Oil 1L",
-      "unit": "pouch",
-      "qty": "36",
-      "rate": "183.66",
-      "gst_rate": 5,
-      "taxable": "6611.76",
-      "cgst": "165.29",
-      "sgst": "165.29",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Turmeric Powder 100g",
+      "item_name": "Butter 100g",
       "unit": "pack",
       "qty": "47",
-      "rate": "27.67",
+      "rate": "65.15",
       "gst_rate": 5,
-      "taxable": "1300.49",
-      "cgst": "32.51",
-      "sgst": "32.51",
+      "taxable": "3062.05",
+      "cgst": "76.55",
+      "sgst": "76.55",
       "igst": "0.00"
     },
     {
-      "item_name": "Sunflower Oil 1L",
-      "unit": "pouch",
-      "qty": "31",
-      "rate": "121.70",
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "23.5",
+      "rate": "57.27",
       "gst_rate": 5,
-      "taxable": "3772.70",
-      "cgst": "94.32",
-      "sgst": "94.32",
+      "taxable": "1345.85",
+      "cgst": "33.65",
+      "sgst": "33.65",
       "igst": "0.00"
     },
     {
-      "item_name": "Red Chilli Powder 100g",
+      "item_name": "Chocolate Bar 40g",
       "unit": "pack",
-      "qty": "24",
-      "rate": "33.32",
+      "qty": "31",
+      "rate": "37.60",
       "gst_rate": 5,
-      "taxable": "799.68",
-      "cgst": "19.99",
-      "sgst": "19.99",
+      "taxable": "1165.60",
+      "cgst": "29.14",
+      "sgst": "29.14",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "12484.63",
-    "cgst": "312.11",
-    "sgst": "312.11",
+    "taxable": "5573.50",
+    "cgst": "139.34",
+    "sgst": "139.34",
     "igst": "0.00",
-    "round_off": "+0.15",
-    "total": "13109.00"
+    "round_off": "-0.18",
+    "total": "5852.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "blurry",
+    "blur_radius": 3.0
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "12484.63",
+    "treatment": "output",
+    "flag": "optional",
+    "reason": "image damaged; correct extraction or a review flag both pass",
+    "correct_taxable": "5573.50",
     "correct_tax": {
-      "cgst": "312.11",
-      "sgst": "312.11",
+      "cgst": "139.34",
+      "sgst": "139.34",
       "igst": "0.00"
     }
   }

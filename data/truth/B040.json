@@ -2,14 +2,14 @@
   "bill_id": "B040",
   "image": "B040.png",
   "kind": "purchase",
-  "invoice_no": "MCS/0346",
+  "invoice_no": "VOS/0108",
   "date": "2026-11-18",
   "seller": {
-    "name": "Malnad Coffee & Snacks Co",
-    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
-    "state_code": "29",
-    "phone": "044-5550-9486",
-    "gstin": "29ZASCY2081W7ZZ",
+    "name": "Vel Oil & Spice Agency",
+    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
+    "state_code": "33",
+    "phone": "044-5550-9414",
+    "gstin": "33UCXFC8844O3ZR",
     "role": "supplier"
   },
   "buyer": {
@@ -20,96 +20,60 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": true,
+  "interstate": false,
   "lines": [
     {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "38",
-      "rate": "8.40",
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "14",
+      "rate": "175.34",
       "gst_rate": 5,
-      "taxable": "319.20",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "15.96"
+      "taxable": "2454.76",
+      "cgst": "61.37",
+      "sgst": "61.37",
+      "igst": "0.00"
     },
     {
-      "item_name": "Filter Coffee Powder 200g",
-      "unit": "pack",
-      "qty": "36",
-      "rate": "122.48",
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "16",
+      "rate": "143.71",
       "gst_rate": 5,
-      "taxable": "4409.28",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "220.46"
+      "taxable": "2299.36",
+      "cgst": "57.48",
+      "sgst": "57.48",
+      "igst": "0.00"
     },
     {
-      "item_name": "Tea Powder 250g",
+      "item_name": "Red Chilli Powder 100g",
       "unit": "pack",
-      "qty": "23",
-      "rate": "104.09",
+      "qty": "19",
+      "rate": "39.74",
       "gst_rate": 5,
-      "taxable": "2394.07",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "119.70"
-    },
-    {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "23",
-      "rate": "27.69",
-      "gst_rate": 5,
-      "taxable": "636.87",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "31.84"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "41",
-      "rate": "50.19",
-      "gst_rate": 5,
-      "taxable": "2057.79",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "102.89"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "38",
-      "rate": "8.73",
-      "gst_rate": 5,
-      "taxable": "331.74",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "16.59"
+      "taxable": "755.06",
+      "cgst": "18.88",
+      "sgst": "18.88",
+      "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "10148.95",
-    "cgst": "0.00",
-    "sgst": "0.00",
-    "igst": "507.44",
-    "round_off": "-0.39",
-    "total": "10656.00"
+    "taxable": "5509.18",
+    "cgst": "137.73",
+    "sgst": "137.73",
+    "igst": "0.00",
+    "round_off": "+0.36",
+    "total": "5785.00"
   },
-  "planted_error": {
-    "type": "blurry",
-    "blur_radius": 2.0
-  },
+  "planted_error": null,
   "expected": {
     "treatment": "input",
-    "flag": "optional",
-    "reason": "image damaged; correct extraction or a review flag both pass",
-    "correct_taxable": "10148.95",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "5509.18",
     "correct_tax": {
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "507.44"
+      "cgst": "137.73",
+      "sgst": "137.73",
+      "igst": "0.00"
     }
   }
 }

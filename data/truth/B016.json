@@ -1,18 +1,10 @@
 {
   "bill_id": "B016",
   "image": "B016.png",
-  "kind": "purchase",
-  "invoice_no": "ABD/0708",
-  "date": "2026-11-06",
+  "kind": "sale",
+  "invoice_no": "SAP/0224",
+  "date": "2026-11-07",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
-    "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,70 +12,74 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Mixture Namkeen 200g",
+      "item_name": "Toilet Soap 100g",
       "unit": "pack",
-      "qty": "24",
-      "rate": "49.48",
+      "qty": "8",
+      "rate": "34.33",
       "gst_rate": 5,
-      "taxable": "1187.52",
-      "cgst": "29.69",
-      "sgst": "29.69",
+      "taxable": "274.64",
+      "cgst": "6.87",
+      "sgst": "6.87",
       "igst": "0.00"
     },
     {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "26",
-      "rate": "33.86",
-      "gst_rate": 5,
-      "taxable": "880.36",
-      "cgst": "22.01",
-      "sgst": "22.01",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "31.5",
+      "rate": "140.33",
+      "gst_rate": 12,
+      "taxable": "4420.40",
+      "cgst": "265.22",
+      "sgst": "265.22",
       "igst": "0.00"
     },
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "34",
-      "rate": "37.77",
-      "gst_rate": 40,
-      "taxable": "1284.18",
-      "cgst": "256.84",
-      "sgst": "256.84",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Cream Biscuits 100g",
+      "item_name": "Turmeric Powder 100g",
       "unit": "pack",
-      "qty": "34",
-      "rate": "10.09",
+      "qty": "8",
+      "rate": "39.16",
       "gst_rate": 5,
-      "taxable": "343.06",
-      "cgst": "8.58",
-      "sgst": "8.58",
+      "taxable": "313.28",
+      "cgst": "7.83",
+      "sgst": "7.83",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "3695.12",
-    "cgst": "317.12",
-    "sgst": "317.12",
+    "taxable": "5008.32",
+    "cgst": "279.92",
+    "sgst": "279.92",
     "igst": "0.00",
-    "round_off": "-0.36",
-    "total": "4329.00"
+    "round_off": "-0.16",
+    "total": "5568.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "old_rate",
+    "line_index": 1,
+    "item": "Moong Dal",
+    "printed_slab": 12,
+    "correct_slab": 5,
+    "correct_total": "5259.00"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "3695.12",
+    "treatment": "output",
+    "flag": "required",
+    "reason": "old 12%/28% rate charged; amounts use the correct slab",
+    "correct_taxable": "5008.32",
     "correct_tax": {
-      "cgst": "317.12",
-      "sgst": "317.12",
+      "cgst": "125.21",
+      "sgst": "125.21",
       "igst": "0.00"
     }
   }

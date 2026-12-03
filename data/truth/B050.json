@@ -2,14 +2,14 @@
   "bill_id": "B050",
   "image": "B050.png",
   "kind": "purchase",
-  "invoice_no": "VOS/0363",
+  "invoice_no": "BTS/0643",
   "date": "2026-11-22",
   "seller": {
-    "name": "Vel Oil & Spice Agency",
-    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
-    "state_code": "33",
-    "phone": "044-5550-9414",
-    "gstin": "33UCXFC8844O3ZR",
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
     "role": "supplier"
   },
   "buyer": {
@@ -20,49 +20,82 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
       "item_name": "Turmeric Powder 100g",
       "unit": "pack",
-      "qty": "48",
-      "rate": "33.10",
+      "qty": "14",
+      "rate": "28.34",
       "gst_rate": 5,
-      "taxable": "1588.80",
-      "cgst": "39.72",
-      "sgst": "39.72",
-      "igst": "0.00"
+      "taxable": "396.76",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "19.84"
+    },
+    {
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "6",
+      "rate": "128.56",
+      "gst_rate": 5,
+      "taxable": "771.36",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "38.57"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "20",
+      "rate": "111.09",
+      "gst_rate": 5,
+      "taxable": "2221.80",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "111.09"
     },
     {
       "item_name": "Red Chilli Powder 100g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "34.43",
+      "qty": "14",
+      "rate": "42.75",
       "gst_rate": 5,
-      "taxable": "1583.78",
-      "cgst": "39.59",
-      "sgst": "39.59",
-      "igst": "0.00"
+      "taxable": "598.50",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "29.93"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "17",
+      "rate": "113.23",
+      "gst_rate": 5,
+      "taxable": "1924.91",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "96.25"
     }
   ],
   "totals": {
-    "taxable": "3172.58",
-    "cgst": "79.31",
-    "sgst": "79.31",
-    "igst": "0.00",
-    "round_off": "-0.20",
-    "total": "3331.00"
+    "taxable": "5913.33",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "295.68",
+    "round_off": "-0.01",
+    "total": "6209.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "3172.58",
+    "correct_taxable": "5913.33",
     "correct_tax": {
-      "cgst": "79.31",
-      "sgst": "79.31",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "295.68"
     }
   }
 }

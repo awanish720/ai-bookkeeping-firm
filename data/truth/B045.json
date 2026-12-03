@@ -2,8 +2,8 @@
   "bill_id": "B045",
   "image": "B045.png",
   "kind": "purchase",
-  "invoice_no": "MCS/0345",
-  "date": "2026-11-09",
+  "invoice_no": "MCS/0422",
+  "date": "2026-11-21",
   "seller": {
     "name": "Malnad Coffee & Snacks Co",
     "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
@@ -23,93 +23,90 @@
   "interstate": true,
   "lines": [
     {
-      "item_name": "Chocolate Bar 40g",
+      "item_name": "Mixture Namkeen 200g",
       "unit": "pack",
-      "qty": "33",
-      "rate": "33.55",
+      "qty": "20",
+      "rate": "51.23",
       "gst_rate": 5,
-      "taxable": "1107.15",
+      "taxable": "1024.60",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "55.36"
-    },
-    {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "19",
-      "rate": "9.63",
-      "gst_rate": 5,
-      "taxable": "182.97",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "9.15"
-    },
-    {
-      "item_name": "Tea Powder 250g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "108.20",
-      "gst_rate": 5,
-      "taxable": "3137.80",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "156.89"
+      "igst": "51.23"
     },
     {
       "item_name": "Filter Coffee Powder 200g",
       "unit": "pack",
-      "qty": "28",
-      "rate": "115.95",
+      "qty": "21",
+      "rate": "146.74",
       "gst_rate": 5,
-      "taxable": "3246.60",
+      "taxable": "3081.54",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "162.33"
+      "igst": "154.08"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "9.59",
+      "gst_rate": 5,
+      "taxable": "230.16",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "11.51"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "12",
+      "rate": "26.62",
+      "gst_rate": 5,
+      "taxable": "319.44",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "15.97"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "19",
+      "rate": "96.29",
+      "gst_rate": 5,
+      "taxable": "1829.51",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "91.48"
     },
     {
       "item_name": "Glucose Biscuits 150g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "9.60",
+      "qty": "21",
+      "rate": "8.01",
       "gst_rate": 5,
-      "taxable": "441.60",
+      "taxable": "168.21",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "22.08"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "44.79",
-      "gst_rate": 5,
-      "taxable": "1298.91",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "64.95"
+      "igst": "8.41"
     }
   ],
   "totals": {
-    "taxable": "9415.03",
+    "taxable": "6653.46",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "470.76",
-    "round_off": "+0.21",
-    "total": "9886.00"
+    "igst": "332.68",
+    "round_off": "-0.14",
+    "total": "6986.00"
   },
-  "planted_error": {
-    "type": "duplicate",
-    "duplicate_of": "B021"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "excluded",
-    "flag": "required",
-    "reason": "duplicate of B021, counts once",
-    "correct_taxable": "9415.03",
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "6653.46",
     "correct_tax": {
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "470.76"
+      "igst": "332.68"
     }
   }
 }

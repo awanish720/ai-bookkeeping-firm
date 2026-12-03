@@ -2,14 +2,14 @@
   "bill_id": "B004",
   "image": "B004.png",
   "kind": "purchase",
-  "invoice_no": "TSH/0122",
-  "date": "2026-11-02",
+  "invoice_no": "PRP/0231",
+  "date": "2026-11-03",
   "seller": {
-    "name": "Thendral Soaps & Home Care",
-    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
     "state_code": "33",
-    "phone": "044-5550-2907",
-    "gstin": "33NQZHM8469P9ZC",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
     "role": "supplier"
   },
   "buyer": {
@@ -23,70 +23,67 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Toilet Soap 100g",
+      "item_name": "Iodised Salt 1kg",
       "unit": "pack",
-      "qty": "26",
-      "rate": "34.95",
+      "qty": "8",
+      "rate": "23.06",
+      "gst_rate": 0,
+      "taxable": "184.48",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "14",
+      "rate": "38.71",
       "gst_rate": 5,
-      "taxable": "908.70",
-      "cgst": "22.72",
-      "sgst": "22.72",
+      "taxable": "541.94",
+      "cgst": "13.55",
+      "sgst": "13.55",
       "igst": "0.00"
     },
     {
-      "item_name": "Floor Cleaner 1L",
-      "unit": "bottle",
-      "qty": "44",
-      "rate": "106.17",
-      "gst_rate": 18,
-      "taxable": "4671.48",
-      "cgst": "420.43",
-      "sgst": "420.43",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Toothpaste 150g",
-      "unit": "pack",
-      "qty": "37",
-      "rate": "84.74",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "12",
+      "rate": "103.44",
       "gst_rate": 5,
-      "taxable": "3135.38",
-      "cgst": "78.38",
-      "sgst": "78.38",
+      "taxable": "1241.28",
+      "cgst": "31.03",
+      "sgst": "31.03",
       "igst": "0.00"
     },
     {
-      "item_name": "Detergent Powder 1kg",
-      "unit": "pack",
-      "qty": "26",
-      "rate": "113.00",
-      "gst_rate": 18,
-      "taxable": "2938.00",
-      "cgst": "264.42",
-      "sgst": "264.42",
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "15",
+      "rate": "52.42",
+      "gst_rate": 5,
+      "taxable": "786.30",
+      "cgst": "19.66",
+      "sgst": "19.66",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "11653.56",
-    "cgst": "785.95",
-    "sgst": "785.95",
+    "taxable": "2754.00",
+    "cgst": "64.24",
+    "sgst": "64.24",
     "igst": "0.00",
-    "round_off": "-0.46",
-    "total": "13225.00"
+    "round_off": "-0.48",
+    "total": "2882.00"
   },
-  "planted_error": {
-    "type": "rotated",
-    "angle": -10
-  },
+  "planted_error": null,
   "expected": {
     "treatment": "input",
-    "flag": "optional",
-    "reason": "image damaged; correct extraction or a review flag both pass",
-    "correct_taxable": "11653.56",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "2754.00",
     "correct_tax": {
-      "cgst": "785.95",
-      "sgst": "785.95",
+      "cgst": "64.24",
+      "sgst": "64.24",
       "igst": "0.00"
     }
   }

@@ -1,18 +1,10 @@
 {
   "bill_id": "B022",
   "image": "B022.png",
-  "kind": "purchase",
-  "invoice_no": "VOS/0361",
+  "kind": "sale",
+  "invoice_no": "SAP/0225",
   "date": "2026-11-10",
   "seller": {
-    "name": "Vel Oil & Spice Agency",
-    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
-    "state_code": "33",
-    "phone": "044-5550-9414",
-    "gstin": "33UCXFC8844O3ZR",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,48 +12,103 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Sunflower Oil 1L",
-      "unit": "pouch",
-      "qty": "48",
-      "rate": "138.76",
-      "gst_rate": 5,
-      "taxable": "6660.48",
-      "cgst": "166.51",
-      "sgst": "166.51",
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "8",
+      "rate": "34.21",
+      "gst_rate": 40,
+      "taxable": "273.68",
+      "cgst": "54.74",
+      "sgst": "54.74",
       "igst": "0.00"
     },
     {
-      "item_name": "Groundnut Oil 1L",
-      "unit": "pouch",
-      "qty": "37",
-      "rate": "186.36",
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "8",
+      "rate": "150.79",
+      "gst_rate": 18,
+      "taxable": "1206.32",
+      "cgst": "108.57",
+      "sgst": "108.57",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "39",
+      "rate": "51.50",
       "gst_rate": 5,
-      "taxable": "6895.32",
-      "cgst": "172.38",
-      "sgst": "172.38",
+      "taxable": "2008.50",
+      "cgst": "50.21",
+      "sgst": "50.21",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "47",
+      "rate": "41.15",
+      "gst_rate": 40,
+      "taxable": "1934.05",
+      "cgst": "386.81",
+      "sgst": "386.81",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "39",
+      "rate": "44.99",
+      "gst_rate": 5,
+      "taxable": "1754.61",
+      "cgst": "43.87",
+      "sgst": "43.87",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "16",
+      "rate": "41.02",
+      "gst_rate": 5,
+      "taxable": "656.32",
+      "cgst": "16.41",
+      "sgst": "16.41",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "13555.80",
-    "cgst": "338.89",
-    "sgst": "338.89",
+    "taxable": "7833.48",
+    "cgst": "660.61",
+    "sgst": "660.61",
     "igst": "0.00",
-    "round_off": "+0.42",
-    "total": "14234.00"
+    "round_off": "+0.30",
+    "total": "9155.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "rotated",
+    "angle": -14
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "13555.80",
+    "treatment": "output",
+    "flag": "optional",
+    "reason": "image damaged; correct extraction or a review flag both pass",
+    "correct_taxable": "7833.48",
     "correct_tax": {
-      "cgst": "338.89",
-      "sgst": "338.89",
+      "cgst": "660.61",
+      "sgst": "660.61",
       "igst": "0.00"
     }
   }

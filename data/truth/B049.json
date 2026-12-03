@@ -2,14 +2,14 @@
   "bill_id": "B049",
   "image": "B049.png",
   "kind": "purchase",
-  "invoice_no": "KWT/0803",
+  "invoice_no": "KWT/0520",
   "date": "2026-11-22",
   "seller": {
     "name": "Kaveri Wholesale Traders",
     "address": "22, Market Road, Sample Colony, Chennai 600098",
     "state_code": "33",
     "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2ZL",
+    "gstin": "33YYSHH0911J2Z9",
     "role": "supplier"
   },
   "buyer": {
@@ -23,49 +23,67 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Toilet Soap 100g",
-      "unit": "pack",
-      "qty": "34",
-      "rate": "29.58",
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "21",
+      "rate": "112.77",
       "gst_rate": 5,
-      "taxable": "1005.72",
-      "cgst": "25.14",
-      "sgst": "25.14",
+      "taxable": "2368.17",
+      "cgst": "59.20",
+      "sgst": "59.20",
       "igst": "0.00"
     },
     {
-      "item_name": "Glucose Biscuits 150g",
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "50.58",
+      "gst_rate": 5,
+      "taxable": "1163.34",
+      "cgst": "29.08",
+      "sgst": "29.08",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
       "unit": "pack",
       "qty": "12",
-      "rate": "8.80",
+      "rate": "10.17",
       "gst_rate": 5,
-      "taxable": "105.60",
-      "cgst": "2.64",
-      "sgst": "2.64",
+      "taxable": "122.04",
+      "cgst": "3.05",
+      "sgst": "3.05",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "17",
+      "rate": "83.27",
+      "gst_rate": 0,
+      "taxable": "1415.59",
+      "cgst": "0.00",
+      "sgst": "0.00",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1111.32",
-    "cgst": "27.78",
-    "sgst": "27.78",
+    "taxable": "5069.14",
+    "cgst": "91.33",
+    "sgst": "91.33",
     "igst": "0.00",
-    "round_off": "+0.12",
-    "total": "1167.00"
+    "round_off": "+0.20",
+    "total": "5252.00"
   },
-  "planted_error": {
-    "type": "invalid_gstin",
-    "printed_gstin": "33YYSHH0911J2ZL",
-    "correct_gstin": "33YYSHH0911J2Z9"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "input_on_hold",
-    "flag": "required",
-    "reason": "supplier GSTIN invalid: no input credit, held for review",
-    "correct_taxable": "1111.32",
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "5069.14",
     "correct_tax": {
-      "cgst": "27.78",
-      "sgst": "27.78",
+      "cgst": "91.33",
+      "sgst": "91.33",
       "igst": "0.00"
     }
   }

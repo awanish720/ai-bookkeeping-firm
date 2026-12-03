@@ -1,18 +1,10 @@
 {
   "bill_id": "B015",
   "image": "B015.png",
-  "kind": "purchase",
-  "invoice_no": "MCS/0344",
-  "date": "2026-11-06",
+  "kind": "sale",
+  "invoice_no": "SAP/0223",
+  "date": "2026-11-07",
   "seller": {
-    "name": "Malnad Coffee & Snacks Co",
-    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
-    "state_code": "29",
-    "phone": "044-5550-9486",
-    "gstin": "29ZASCY2081W7ZZ",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,93 +12,79 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": true,
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
   "lines": [
     {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "13",
-      "rate": "8.59",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "35.5",
+      "rate": "126.92",
       "gst_rate": 5,
-      "taxable": "111.67",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "5.58"
+      "taxable": "4505.66",
+      "cgst": "112.64",
+      "sgst": "112.64",
+      "igst": "0.00"
     },
     {
-      "item_name": "Tea Powder 250g",
+      "item_name": "Turmeric Powder 100g",
       "unit": "pack",
-      "qty": "44",
-      "rate": "117.34",
+      "qty": "39",
+      "rate": "35.33",
       "gst_rate": 5,
-      "taxable": "5162.96",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "258.15"
+      "taxable": "1377.87",
+      "cgst": "34.45",
+      "sgst": "34.45",
+      "igst": "0.00"
     },
     {
-      "item_name": "Glucose Biscuits 150g",
+      "item_name": "Iodised Salt 1kg",
       "unit": "pack",
-      "qty": "12",
-      "rate": "8.95",
-      "gst_rate": 5,
-      "taxable": "107.40",
+      "qty": "24",
+      "rate": "25.28",
+      "gst_rate": 0,
+      "taxable": "606.72",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "5.37"
+      "igst": "0.00"
     },
     {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "16",
-      "rate": "28.76",
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "15.5",
+      "rate": "166.65",
       "gst_rate": 5,
-      "taxable": "460.16",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "23.01"
-    },
-    {
-      "item_name": "Filter Coffee Powder 200g",
-      "unit": "pack",
-      "qty": "31",
-      "rate": "118.85",
-      "gst_rate": 5,
-      "taxable": "3684.35",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "184.22"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "46",
-      "rate": "43.15",
-      "gst_rate": 5,
-      "taxable": "1984.90",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "99.25"
+      "taxable": "2583.08",
+      "cgst": "64.58",
+      "sgst": "64.58",
+      "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "11511.44",
-    "cgst": "0.00",
-    "sgst": "0.00",
-    "igst": "575.58",
-    "round_off": "-0.02",
-    "total": "12087.00"
+    "taxable": "9073.33",
+    "cgst": "211.67",
+    "sgst": "211.67",
+    "igst": "0.00",
+    "round_off": "+0.33",
+    "total": "9497.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "input",
+    "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "11511.44",
+    "correct_taxable": "9073.33",
     "correct_tax": {
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "575.58"
+      "cgst": "211.67",
+      "sgst": "211.67",
+      "igst": "0.00"
     }
   }
 }

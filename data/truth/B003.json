@@ -2,14 +2,14 @@
   "bill_id": "B003",
   "image": "B003.png",
   "kind": "purchase",
-  "invoice_no": "ABD/0706",
-  "date": "2026-11-02",
+  "invoice_no": "TSH/0170",
+  "date": "2026-11-03",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "name": "Thendral Soaps & Home Care",
+    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
     "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
+    "phone": "044-5550-2907",
+    "gstin": "33NQZHM8469P9ZT",
     "role": "supplier"
   },
   "buyer": {
@@ -23,45 +23,93 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "24",
-      "rate": "36.62",
-      "gst_rate": 40,
-      "taxable": "878.88",
-      "cgst": "175.78",
-      "sgst": "175.78",
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "19",
+      "rate": "117.38",
+      "gst_rate": 18,
+      "taxable": "2230.22",
+      "cgst": "200.72",
+      "sgst": "200.72",
       "igst": "0.00"
     },
     {
-      "item_name": "Chocolate Bar 40g",
+      "item_name": "Toothpaste 150g",
       "unit": "pack",
-      "qty": "23",
-      "rate": "25.46",
+      "qty": "11",
+      "rate": "75.54",
       "gst_rate": 5,
-      "taxable": "585.58",
-      "cgst": "14.64",
-      "sgst": "14.64",
+      "taxable": "830.94",
+      "cgst": "20.77",
+      "sgst": "20.77",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "24",
+      "rate": "97.53",
+      "gst_rate": 18,
+      "taxable": "2340.72",
+      "cgst": "210.66",
+      "sgst": "210.66",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
+      "unit": "bottle",
+      "qty": "22",
+      "rate": "116.87",
+      "gst_rate": 18,
+      "taxable": "2571.14",
+      "cgst": "231.40",
+      "sgst": "231.40",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "18",
+      "rate": "36.27",
+      "gst_rate": 5,
+      "taxable": "652.86",
+      "cgst": "16.32",
+      "sgst": "16.32",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "10",
+      "rate": "106.30",
+      "gst_rate": 5,
+      "taxable": "1063.00",
+      "cgst": "26.58",
+      "sgst": "26.58",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1464.46",
-    "cgst": "190.42",
-    "sgst": "190.42",
+    "taxable": "9688.88",
+    "cgst": "706.45",
+    "sgst": "706.45",
     "igst": "0.00",
-    "round_off": "-0.30",
-    "total": "1845.00"
+    "round_off": "+0.22",
+    "total": "11102.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "invalid_gstin",
+    "printed_gstin": "33NQZHM8469P9ZT",
+    "correct_gstin": "33NQZHM8469P9ZC"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "1464.46",
+    "treatment": "input_on_hold",
+    "flag": "required",
+    "reason": "supplier GSTIN invalid: no input credit, held for review",
+    "correct_taxable": "9688.88",
     "correct_tax": {
-      "cgst": "190.42",
-      "sgst": "190.42",
+      "cgst": "706.45",
+      "sgst": "706.45",
       "igst": "0.00"
     }
   }

@@ -2,14 +2,14 @@
   "bill_id": "B029",
   "image": "B029.png",
   "kind": "purchase",
-  "invoice_no": "ABD/0711",
-  "date": "2026-11-14",
+  "invoice_no": "BTS/0642",
+  "date": "2026-11-15",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
-    "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
+    "name": "Backwater Tea & Spices",
+    "address": "41, Harbour Road, Example Beach, Kochi 682099",
+    "state_code": "32",
+    "phone": "044-5550-8701",
+    "gstin": "32EPHPU7784R7ZG",
     "role": "supplier"
   },
   "buyer": {
@@ -20,93 +20,71 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
-      "item_name": "Orange Aerated Drink 600ml",
-      "unit": "bottle",
-      "qty": "36",
-      "rate": "28.86",
-      "gst_rate": 40,
-      "taxable": "1038.96",
-      "cgst": "207.79",
-      "sgst": "207.79",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "27",
-      "rate": "48.62",
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "6",
+      "rate": "123.77",
       "gst_rate": 5,
-      "taxable": "1312.74",
-      "cgst": "32.82",
-      "sgst": "32.82",
-      "igst": "0.00"
+      "taxable": "742.62",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "37.13"
     },
     {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "26",
-      "rate": "9.98",
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "6",
+      "rate": "188.48",
       "gst_rate": 5,
-      "taxable": "259.48",
-      "cgst": "6.49",
-      "sgst": "6.49",
-      "igst": "0.00"
+      "taxable": "1130.88",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "56.54"
     },
     {
-      "item_name": "Cream Biscuits 100g",
+      "item_name": "Red Chilli Powder 100g",
       "unit": "pack",
-      "qty": "20",
-      "rate": "8.93",
+      "qty": "24",
+      "rate": "41.19",
       "gst_rate": 5,
-      "taxable": "178.60",
-      "cgst": "4.47",
-      "sgst": "4.47",
-      "igst": "0.00"
+      "taxable": "988.56",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "49.43"
     },
     {
-      "item_name": "Chocolate Bar 40g",
+      "item_name": "Filter Coffee Powder 200g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "25.29",
+      "qty": "8",
+      "rate": "134.99",
       "gst_rate": 5,
-      "taxable": "1163.34",
-      "cgst": "29.08",
-      "sgst": "29.08",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "46",
-      "rate": "37.00",
-      "gst_rate": 40,
-      "taxable": "1702.00",
-      "cgst": "340.40",
-      "sgst": "340.40",
-      "igst": "0.00"
+      "taxable": "1079.92",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "54.00"
     }
   ],
   "totals": {
-    "taxable": "5655.12",
-    "cgst": "621.05",
-    "sgst": "621.05",
-    "igst": "0.00",
-    "round_off": "-0.22",
-    "total": "6897.00"
+    "taxable": "3941.98",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "197.10",
+    "round_off": "-0.08",
+    "total": "4139.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "5655.12",
+    "correct_taxable": "3941.98",
     "correct_tax": {
-      "cgst": "621.05",
-      "sgst": "621.05",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "197.10"
     }
   }
 }

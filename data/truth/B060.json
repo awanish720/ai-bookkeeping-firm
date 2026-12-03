@@ -2,7 +2,7 @@
   "bill_id": "B060",
   "image": "B060.png",
   "kind": "purchase",
-  "invoice_no": "PRP/0770",
+  "invoice_no": "PRP/0238",
   "date": "2026-11-30",
   "seller": {
     "name": "Poonga Rice & Pulses",
@@ -25,43 +25,43 @@
     {
       "item_name": "Moong Dal",
       "unit": "kg",
-      "qty": "41",
+      "qty": "20",
       "rate": "102.47",
       "gst_rate": 5,
-      "taxable": "4201.27",
-      "cgst": "105.03",
-      "sgst": "105.03",
+      "taxable": "2049.40",
+      "cgst": "51.24",
+      "sgst": "51.24",
       "igst": "0.00"
     },
     {
       "item_name": "Wheat Atta",
       "unit": "kg",
-      "qty": "45",
+      "qty": "22",
       "rate": "41.31",
       "gst_rate": 5,
-      "taxable": "1858.95",
-      "cgst": "46.47",
-      "sgst": "46.47",
+      "taxable": "908.82",
+      "cgst": "22.72",
+      "sgst": "22.72",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "6060.22",
-    "cgst": "151.50",
-    "sgst": "151.50",
+    "taxable": "2958.22",
+    "cgst": "73.96",
+    "sgst": "73.96",
     "igst": "0.00",
-    "round_off": "-0.22",
-    "total": "6363.00"
+    "round_off": "-0.14",
+    "total": "3106.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "6060.22",
+    "correct_taxable": "2958.22",
     "correct_tax": {
-      "cgst": "151.50",
-      "sgst": "151.50",
+      "cgst": "73.96",
+      "sgst": "73.96",
       "igst": "0.00"
     }
   }

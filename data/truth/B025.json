@@ -1,10 +1,18 @@
 {
   "bill_id": "B025",
   "image": "B025.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0870",
-  "date": "2026-11-12",
+  "kind": "purchase",
+  "invoice_no": "VOS/0107",
+  "date": "2026-11-13",
   "seller": {
+    "name": "Vel Oil & Spice Agency",
+    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
+    "state_code": "33",
+    "phone": "044-5550-9414",
+    "gstin": "33UCXFC8844O3ZR",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,78 +20,48 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "3",
-      "rate": "42.99",
-      "gst_rate": 40,
-      "taxable": "128.97",
-      "cgst": "25.79",
-      "sgst": "25.79",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Dishwash Liquid 500ml",
-      "unit": "bottle",
-      "qty": "3",
-      "rate": "104.27",
-      "gst_rate": 18,
-      "taxable": "312.81",
-      "cgst": "28.15",
-      "sgst": "28.15",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "4",
-      "rate": "9.71",
-      "gst_rate": 5,
-      "taxable": "38.84",
-      "cgst": "0.97",
-      "sgst": "0.97",
-      "igst": "0.00"
-    },
-    {
       "item_name": "Sunflower Oil 1L",
       "unit": "pouch",
-      "qty": "4",
-      "rate": "148.45",
+      "qty": "7",
+      "rate": "128.00",
       "gst_rate": 5,
-      "taxable": "593.80",
-      "cgst": "14.85",
-      "sgst": "14.85",
+      "taxable": "896.00",
+      "cgst": "22.40",
+      "sgst": "22.40",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "11",
+      "rate": "25.46",
+      "gst_rate": 5,
+      "taxable": "280.06",
+      "cgst": "7.00",
+      "sgst": "7.00",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1074.42",
-    "cgst": "69.76",
-    "sgst": "69.76",
+    "taxable": "1176.06",
+    "cgst": "29.40",
+    "sgst": "29.40",
     "igst": "0.00",
-    "round_off": "+0.06",
-    "total": "1214.00"
+    "round_off": "+0.14",
+    "total": "1235.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "output",
+    "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "1074.42",
+    "correct_taxable": "1176.06",
     "correct_tax": {
-      "cgst": "69.76",
-      "sgst": "69.76",
+      "cgst": "29.40",
+      "sgst": "29.40",
       "igst": "0.00"
     }
   }

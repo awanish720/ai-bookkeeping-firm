@@ -2,8 +2,8 @@
   "bill_id": "B059",
   "image": "B059.png",
   "kind": "sale",
-  "invoice_no": "SAP/0880",
-  "date": "2026-11-28",
+  "invoice_no": "SAP/0235",
+  "date": "2026-11-29",
   "seller": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
@@ -23,78 +23,96 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Shampoo 180ml",
-      "unit": "bottle",
-      "qty": "3",
-      "rate": "113.38",
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "15.5",
+      "rate": "58.77",
       "gst_rate": 5,
-      "taxable": "340.14",
-      "cgst": "8.50",
-      "sgst": "8.50",
+      "taxable": "910.94",
+      "cgst": "22.77",
+      "sgst": "22.77",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "39.20",
+      "gst_rate": 5,
+      "taxable": "940.80",
+      "cgst": "23.52",
+      "sgst": "23.52",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "32.77",
+      "gst_rate": 5,
+      "taxable": "262.16",
+      "cgst": "6.55",
+      "sgst": "6.55",
       "igst": "0.00"
     },
     {
       "item_name": "Groundnut Oil 1L",
       "unit": "pouch",
-      "qty": "4",
-      "rate": "207.23",
+      "qty": "47",
+      "rate": "213.29",
       "gst_rate": 5,
-      "taxable": "828.92",
-      "cgst": "20.72",
-      "sgst": "20.72",
+      "taxable": "10024.63",
+      "cgst": "250.62",
+      "sgst": "250.62",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "15.5",
+      "rate": "53.50",
+      "gst_rate": 12,
+      "taxable": "829.25",
+      "cgst": "49.76",
+      "sgst": "49.76",
       "igst": "0.00"
     },
     {
       "item_name": "Ghee 500ml",
       "unit": "jar",
-      "qty": "4",
-      "rate": "333.85",
+      "qty": "16",
+      "rate": "412.18",
       "gst_rate": 5,
-      "taxable": "1335.40",
-      "cgst": "33.39",
-      "sgst": "33.39",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "5",
-      "rate": "60.69",
-      "gst_rate": 5,
-      "taxable": "303.45",
-      "cgst": "7.59",
-      "sgst": "7.59",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Orange Aerated Drink 600ml",
-      "unit": "bottle",
-      "qty": "4",
-      "rate": "33.46",
-      "gst_rate": 40,
-      "taxable": "133.84",
-      "cgst": "26.77",
-      "sgst": "26.77",
+      "taxable": "6594.88",
+      "cgst": "164.87",
+      "sgst": "164.87",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "2941.75",
-    "cgst": "96.97",
-    "sgst": "96.97",
+    "taxable": "19562.66",
+    "cgst": "518.09",
+    "sgst": "518.09",
     "igst": "0.00",
-    "round_off": "+0.31",
-    "total": "3136.00"
+    "round_off": "+0.16",
+    "total": "20599.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "old_rate",
+    "line_index": 4,
+    "item": "Wheat Atta",
+    "printed_slab": 12,
+    "correct_slab": 5,
+    "correct_total": "20541.00"
+  },
   "expected": {
     "treatment": "output",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "2941.75",
+    "flag": "required",
+    "reason": "old 12%/28% rate charged; amounts use the correct slab",
+    "correct_taxable": "19562.66",
     "correct_tax": {
-      "cgst": "96.97",
-      "sgst": "96.97",
+      "cgst": "489.06",
+      "sgst": "489.06",
       "igst": "0.00"
     }
   }

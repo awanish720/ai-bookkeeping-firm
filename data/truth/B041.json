@@ -2,14 +2,14 @@
   "bill_id": "B041",
   "image": "B041.png",
   "kind": "purchase",
-  "invoice_no": "TSH/0126",
-  "date": "2026-11-18",
+  "invoice_no": "KWT/0519",
+  "date": "2026-11-19",
   "seller": {
-    "name": "Thendral Soaps & Home Care",
-    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "name": "Kaveri Wholesale Traders",
+    "address": "22, Market Road, Sample Colony, Chennai 600098",
     "state_code": "33",
-    "phone": "044-5550-2907",
-    "gstin": "33NQZHM8469P9ZV",
+    "phone": "044-5550-9042",
+    "gstin": "33YYSHH0911J2Z9",
     "role": "supplier"
   },
   "buyer": {
@@ -23,71 +23,67 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Dishwash Liquid 500ml",
-      "unit": "bottle",
-      "qty": "15",
-      "rate": "89.61",
-      "gst_rate": 18,
-      "taxable": "1344.15",
-      "cgst": "120.97",
-      "sgst": "120.97",
-      "igst": "0.00"
-    },
-    {
       "item_name": "Toilet Soap 100g",
       "unit": "pack",
-      "qty": "22",
-      "rate": "34.33",
-      "gst_rate": 5,
-      "taxable": "755.26",
-      "cgst": "18.88",
-      "sgst": "18.88",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Shampoo 180ml",
-      "unit": "bottle",
-      "qty": "19",
-      "rate": "89.84",
-      "gst_rate": 5,
-      "taxable": "1706.96",
-      "cgst": "42.67",
-      "sgst": "42.67",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Floor Cleaner 1L",
-      "unit": "bottle",
       "qty": "14",
-      "rate": "105.14",
-      "gst_rate": 18,
-      "taxable": "1471.96",
-      "cgst": "132.48",
-      "sgst": "132.48",
+      "rate": "34.86",
+      "gst_rate": 5,
+      "taxable": "488.04",
+      "cgst": "12.20",
+      "sgst": "12.20",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toothpaste 150g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "75.43",
+      "gst_rate": 5,
+      "taxable": "1734.89",
+      "cgst": "43.37",
+      "sgst": "43.37",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Butter 100g",
+      "unit": "pack",
+      "qty": "9",
+      "rate": "54.70",
+      "gst_rate": 5,
+      "taxable": "492.30",
+      "cgst": "12.31",
+      "sgst": "12.31",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "9",
+      "rate": "9.11",
+      "gst_rate": 5,
+      "taxable": "81.99",
+      "cgst": "2.05",
+      "sgst": "2.05",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "5278.33",
-    "cgst": "315.00",
-    "sgst": "315.00",
+    "taxable": "2797.22",
+    "cgst": "69.93",
+    "sgst": "69.93",
     "igst": "0.00",
-    "round_off": "-0.33",
-    "total": "5908.00"
+    "round_off": "-0.08",
+    "total": "2937.00"
   },
-  "planted_error": {
-    "type": "invalid_gstin",
-    "printed_gstin": "33NQZHM8469P9ZV",
-    "correct_gstin": "33NQZHM8469P9ZC"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "input_on_hold",
-    "flag": "required",
-    "reason": "supplier GSTIN invalid: no input credit, held for review",
-    "correct_taxable": "5278.33",
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "2797.22",
     "correct_tax": {
-      "cgst": "315.00",
-      "sgst": "315.00",
+      "cgst": "69.93",
+      "sgst": "69.93",
       "igst": "0.00"
     }
   }

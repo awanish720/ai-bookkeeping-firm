@@ -144,7 +144,8 @@ def test_letter_digit_confusion_is_repaired_only_if_checksum_then_passes():
 
 
 def test_planted_corrupt_supplier_gstin_is_never_snapped_or_repaired():
-    t = json.loads((ROOT / "data" / "truth" / "B041.json").read_text())      # invalid_gstin bill
+    t = next(json.loads(p.read_text()) for p in TRUTH
+             if (json.loads(p.read_text())["planted_error"] or {}).get("type") == "invalid_gstin")
     bill = truth_to_bill(t)
     printed = bill.seller_gstin
     assert normalize_bill(bill, CLIENT["gstin"]) == [] and bill.seller_gstin == printed

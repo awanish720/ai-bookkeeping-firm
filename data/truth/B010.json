@@ -1,18 +1,10 @@
 {
   "bill_id": "B010",
   "image": "B010.png",
-  "kind": "purchase",
-  "invoice_no": "ABD/0707",
+  "kind": "sale",
+  "invoice_no": "SAP/0221",
   "date": "2026-11-05",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
-    "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,59 +12,78 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "33",
-      "rate": "39.95",
-      "gst_rate": 40,
-      "taxable": "1318.35",
-      "cgst": "263.67",
-      "sgst": "263.67",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
+      "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "26",
-      "rate": "9.18",
+      "qty": "39",
+      "rate": "11.04",
       "gst_rate": 5,
-      "taxable": "238.68",
-      "cgst": "5.97",
-      "sgst": "5.97",
+      "taxable": "430.56",
+      "cgst": "10.76",
+      "sgst": "10.76",
       "igst": "0.00"
     },
     {
-      "item_name": "Orange Aerated Drink 600ml",
+      "item_name": "Sugar",
+      "unit": "kg",
+      "qty": "31.5",
+      "rate": "48.68",
+      "gst_rate": 5,
+      "taxable": "1533.42",
+      "cgst": "38.34",
+      "sgst": "38.34",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Wheat Atta",
+      "unit": "kg",
+      "qty": "35.5",
+      "rate": "46.42",
+      "gst_rate": 5,
+      "taxable": "1647.91",
+      "cgst": "41.20",
+      "sgst": "41.20",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Floor Cleaner 1L",
       "unit": "bottle",
-      "qty": "25",
-      "rate": "31.20",
-      "gst_rate": 40,
-      "taxable": "780.00",
-      "cgst": "156.00",
-      "sgst": "156.00",
+      "qty": "47",
+      "rate": "127.99",
+      "gst_rate": 18,
+      "taxable": "6015.53",
+      "cgst": "541.40",
+      "sgst": "541.40",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "2337.03",
-    "cgst": "425.64",
-    "sgst": "425.64",
+    "taxable": "9627.42",
+    "cgst": "631.70",
+    "sgst": "631.70",
     "igst": "0.00",
-    "round_off": "-0.31",
-    "total": "3188.00"
+    "round_off": "+0.18",
+    "total": "10891.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "input",
+    "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "2337.03",
+    "correct_taxable": "9627.42",
     "correct_tax": {
-      "cgst": "425.64",
-      "sgst": "425.64",
+      "cgst": "631.70",
+      "sgst": "631.70",
       "igst": "0.00"
     }
   }

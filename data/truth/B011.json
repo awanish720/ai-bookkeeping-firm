@@ -1,10 +1,18 @@
 {
   "bill_id": "B011",
   "image": "B011.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0863",
-  "date": "2026-11-05",
+  "kind": "purchase",
+  "invoice_no": "PRP/0232",
+  "date": "2026-11-06",
   "seller": {
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
+    "state_code": "33",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,78 +20,55 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Dishwash Liquid 500ml",
-      "unit": "bottle",
-      "qty": "5",
-      "rate": "118.99",
-      "gst_rate": 18,
-      "taxable": "594.95",
-      "cgst": "53.55",
-      "sgst": "53.55",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "13",
+      "rate": "105.24",
+      "gst_rate": 12,
+      "taxable": "1368.12",
+      "cgst": "82.09",
+      "sgst": "82.09",
       "igst": "0.00"
     },
     {
-      "item_name": "Orange Aerated Drink 600ml",
-      "unit": "bottle",
-      "qty": "6",
-      "rate": "33.65",
-      "gst_rate": 40,
-      "taxable": "201.90",
-      "cgst": "40.38",
-      "sgst": "40.38",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Shampoo 180ml",
-      "unit": "bottle",
-      "qty": "2",
-      "rate": "125.22",
-      "gst_rate": 5,
-      "taxable": "250.44",
-      "cgst": "6.26",
-      "sgst": "6.26",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Cream Biscuits 100g",
+      "item_name": "Iodised Salt 1kg",
       "unit": "pack",
-      "qty": "6",
-      "rate": "9.95",
-      "gst_rate": 5,
-      "taxable": "59.70",
-      "cgst": "1.49",
-      "sgst": "1.49",
+      "qty": "8",
+      "rate": "18.14",
+      "gst_rate": 0,
+      "taxable": "145.12",
+      "cgst": "0.00",
+      "sgst": "0.00",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1106.99",
-    "cgst": "101.68",
-    "sgst": "101.68",
+    "taxable": "1513.24",
+    "cgst": "82.09",
+    "sgst": "82.09",
     "igst": "0.00",
-    "round_off": "-0.35",
-    "total": "1310.00"
+    "round_off": "-0.42",
+    "total": "1677.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "old_rate",
+    "line_index": 0,
+    "item": "Moong Dal",
+    "printed_slab": 12,
+    "correct_slab": 5,
+    "correct_total": "1582.00"
+  },
   "expected": {
-    "treatment": "output",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "1106.99",
+    "treatment": "input_on_hold",
+    "flag": "required",
+    "reason": "old 12%/28% rate charged; amounts use the correct slab",
+    "correct_taxable": "1513.24",
     "correct_tax": {
-      "cgst": "101.68",
-      "sgst": "101.68",
+      "cgst": "34.20",
+      "sgst": "34.20",
       "igst": "0.00"
     }
   }

@@ -1,18 +1,10 @@
 {
   "bill_id": "B028",
   "image": "B028.png",
-  "kind": "purchase",
-  "invoice_no": "KWT/0800",
+  "kind": "sale",
+  "invoice_no": "SAP/0227",
   "date": "2026-11-14",
   "seller": {
-    "name": "Kaveri Wholesale Traders",
-    "address": "22, Market Road, Sample Colony, Chennai 600098",
-    "state_code": "33",
-    "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2Z9",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,48 +12,56 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Chocolate Bar 40g",
+      "item_name": "Butter 100g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "33.02",
+      "qty": "16",
+      "rate": "62.87",
       "gst_rate": 5,
-      "taxable": "1518.92",
-      "cgst": "37.97",
-      "sgst": "37.97",
+      "taxable": "1005.92",
+      "cgst": "25.15",
+      "sgst": "25.15",
       "igst": "0.00"
     },
     {
-      "item_name": "Cream Biscuits 100g",
+      "item_name": "Toothpaste 150g",
       "unit": "pack",
-      "qty": "23",
-      "rate": "8.13",
+      "qty": "16",
+      "rate": "104.69",
       "gst_rate": 5,
-      "taxable": "186.99",
-      "cgst": "4.67",
-      "sgst": "4.67",
+      "taxable": "1675.04",
+      "cgst": "41.88",
+      "sgst": "41.88",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "1705.91",
-    "cgst": "42.64",
-    "sgst": "42.64",
+    "taxable": "2680.96",
+    "cgst": "67.03",
+    "sgst": "67.03",
     "igst": "0.00",
-    "round_off": "-0.19",
-    "total": "1791.00"
+    "round_off": "-0.02",
+    "total": "2815.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "input",
+    "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "1705.91",
+    "correct_taxable": "2680.96",
     "correct_tax": {
-      "cgst": "42.64",
-      "sgst": "42.64",
+      "cgst": "67.03",
+      "sgst": "67.03",
       "igst": "0.00"
     }
   }

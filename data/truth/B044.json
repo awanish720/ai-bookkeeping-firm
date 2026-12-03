@@ -2,14 +2,14 @@
   "bill_id": "B044",
   "image": "B044.png",
   "kind": "purchase",
-  "invoice_no": "KWT/0802",
-  "date": "2026-11-19",
+  "invoice_no": "PRP/0236",
+  "date": "2026-11-21",
   "seller": {
-    "name": "Kaveri Wholesale Traders",
-    "address": "22, Market Road, Sample Colony, Chennai 600098",
+    "name": "Poonga Rice & Pulses",
+    "address": "7, Mill Street, Demo Puram, Madurai 625099",
     "state_code": "33",
-    "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2Z9",
+    "phone": "044-5550-8367",
+    "gstin": "33AVPFG6455Z7ZR",
     "role": "supplier"
   },
   "buyer": {
@@ -23,67 +23,45 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Toilet Soap 100g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "34.86",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "25",
+      "rate": "102.17",
       "gst_rate": 5,
-      "taxable": "1010.94",
-      "cgst": "25.27",
-      "sgst": "25.27",
+      "taxable": "2554.25",
+      "cgst": "63.86",
+      "sgst": "63.86",
       "igst": "0.00"
     },
     {
-      "item_name": "Toothpaste 150g",
-      "unit": "pack",
-      "qty": "47",
-      "rate": "75.43",
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "21",
+      "rate": "126.42",
       "gst_rate": 5,
-      "taxable": "3545.21",
-      "cgst": "88.63",
-      "sgst": "88.63",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Butter 100g",
-      "unit": "pack",
-      "qty": "18",
-      "rate": "54.70",
-      "gst_rate": 5,
-      "taxable": "984.60",
-      "cgst": "24.62",
-      "sgst": "24.62",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "18",
-      "rate": "9.11",
-      "gst_rate": 5,
-      "taxable": "163.98",
-      "cgst": "4.10",
-      "sgst": "4.10",
+      "taxable": "2654.82",
+      "cgst": "66.37",
+      "sgst": "66.37",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "5704.73",
-    "cgst": "142.62",
-    "sgst": "142.62",
+    "taxable": "5209.07",
+    "cgst": "130.23",
+    "sgst": "130.23",
     "igst": "0.00",
-    "round_off": "+0.03",
-    "total": "5990.00"
+    "round_off": "+0.47",
+    "total": "5470.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "5704.73",
+    "correct_taxable": "5209.07",
     "correct_tax": {
-      "cgst": "142.62",
-      "sgst": "142.62",
+      "cgst": "130.23",
+      "sgst": "130.23",
       "igst": "0.00"
     }
   }

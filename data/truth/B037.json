@@ -1,18 +1,10 @@
 {
   "bill_id": "B037",
   "image": "B037.png",
-  "kind": "purchase",
-  "invoice_no": "TSH/0125",
+  "kind": "sale",
+  "invoice_no": "SAP/0230",
   "date": "2026-11-17",
   "seller": {
-    "name": "Thendral Soaps & Home Care",
-    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
-    "state_code": "33",
-    "phone": "044-5550-2907",
-    "gstin": "33NQZHM8469P9ZC",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,70 +12,71 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Toilet Soap 100g",
-      "unit": "pack",
-      "qty": "47",
-      "rate": "29.36",
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "31",
+      "rate": "346.87",
       "gst_rate": 5,
-      "taxable": "1379.92",
-      "cgst": "34.50",
-      "sgst": "34.50",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Dishwash Liquid 500ml",
-      "unit": "bottle",
-      "qty": "18",
-      "rate": "86.15",
-      "gst_rate": 18,
-      "taxable": "1550.70",
-      "cgst": "139.56",
-      "sgst": "139.56",
+      "taxable": "10752.97",
+      "cgst": "268.82",
+      "sgst": "268.82",
       "igst": "0.00"
     },
     {
       "item_name": "Detergent Powder 1kg",
       "unit": "pack",
-      "qty": "29",
-      "rate": "107.18",
+      "qty": "16",
+      "rate": "133.62",
       "gst_rate": 18,
-      "taxable": "3108.22",
-      "cgst": "279.74",
-      "sgst": "279.74",
+      "taxable": "2137.92",
+      "cgst": "192.41",
+      "sgst": "192.41",
       "igst": "0.00"
     },
     {
-      "item_name": "Shampoo 180ml",
-      "unit": "bottle",
-      "qty": "14",
-      "rate": "92.58",
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "19.5",
+      "rate": "166.91",
       "gst_rate": 5,
-      "taxable": "1296.12",
-      "cgst": "32.40",
-      "sgst": "32.40",
+      "taxable": "3254.75",
+      "cgst": "81.37",
+      "sgst": "81.37",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "7334.96",
-    "cgst": "486.20",
-    "sgst": "486.20",
+    "taxable": "16145.64",
+    "cgst": "542.60",
+    "sgst": "542.60",
     "igst": "0.00",
-    "round_off": "-0.36",
-    "total": "8307.00"
+    "round_off": "+0.16",
+    "total": "17131.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "17131.00",
+    "correct_total": "17231.00"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "7334.96",
+    "treatment": "output",
+    "flag": "required",
+    "reason": "printed total wrong; amounts use the correct line items",
+    "correct_taxable": "16145.64",
     "correct_tax": {
-      "cgst": "486.20",
-      "sgst": "486.20",
+      "cgst": "542.60",
+      "sgst": "542.60",
       "igst": "0.00"
     }
   }

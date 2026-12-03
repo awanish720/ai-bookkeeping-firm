@@ -2,7 +2,7 @@
   "bill_id": "B058",
   "image": "B058.png",
   "kind": "sale",
-  "invoice_no": "SAP/0879",
+  "invoice_no": "SAP/0234",
   "date": "2026-11-28",
   "seller": {
     "name": "Sri Anjali Provision Stores",
@@ -23,67 +23,78 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Paneer 200g",
-      "unit": "pack",
-      "qty": "2",
-      "rate": "91.82",
-      "gst_rate": 0,
-      "taxable": "183.64",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Iodised Salt 1kg",
-      "unit": "pack",
-      "qty": "6",
-      "rate": "22.13",
-      "gst_rate": 0,
-      "taxable": "132.78",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Moong Dal",
-      "unit": "kg",
-      "qty": "0.5",
-      "rate": "128.10",
+      "item_name": "Shampoo 180ml",
+      "unit": "bottle",
+      "qty": "24",
+      "rate": "113.38",
       "gst_rate": 5,
-      "taxable": "64.05",
-      "cgst": "1.60",
-      "sgst": "1.60",
+      "taxable": "2721.12",
+      "cgst": "68.03",
+      "sgst": "68.03",
       "igst": "0.00"
     },
     {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "2",
-      "rate": "33.50",
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "31",
+      "rate": "207.23",
       "gst_rate": 5,
-      "taxable": "67.00",
-      "cgst": "1.68",
-      "sgst": "1.68",
+      "taxable": "6424.13",
+      "cgst": "160.60",
+      "sgst": "160.60",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "31",
+      "rate": "333.85",
+      "gst_rate": 5,
+      "taxable": "10349.35",
+      "cgst": "258.73",
+      "sgst": "258.73",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "39",
+      "rate": "60.69",
+      "gst_rate": 5,
+      "taxable": "2366.91",
+      "cgst": "59.17",
+      "sgst": "59.17",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "31",
+      "rate": "33.46",
+      "gst_rate": 40,
+      "taxable": "1037.26",
+      "cgst": "207.45",
+      "sgst": "207.45",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "447.47",
-    "cgst": "3.28",
-    "sgst": "3.28",
+    "taxable": "22898.77",
+    "cgst": "753.98",
+    "sgst": "753.98",
     "igst": "0.00",
-    "round_off": "-0.03",
-    "total": "454.00"
+    "round_off": "+0.27",
+    "total": "24407.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "447.47",
+    "correct_taxable": "22898.77",
     "correct_tax": {
-      "cgst": "3.28",
-      "sgst": "3.28",
+      "cgst": "753.98",
+      "sgst": "753.98",
       "igst": "0.00"
     }
   }

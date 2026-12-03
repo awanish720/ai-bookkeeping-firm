@@ -1,10 +1,18 @@
 {
   "bill_id": "B019",
   "image": "B019.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0868",
-  "date": "2026-11-07",
+  "kind": "purchase",
+  "invoice_no": "GCO/0252",
+  "date": "2026-11-10",
   "seller": {
+    "name": "Godavari Cooking Oils",
+    "address": "12, Mill Compound, Test Peta, Vijayawada 520099",
+    "state_code": "37",
+    "phone": "044-5550-6040",
+    "gstin": "37RZUHZ6634I1Z9",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,75 +20,71 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Amudham Tiffin Centre",
-    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
-    "state_code": "33",
-    "phone": "044-5550-1542",
-    "gstin": "33EUTHZ8753I8ZQ",
-    "role": "customer"
-  },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
-      "item_name": "Toilet Soap 100g",
+      "item_name": "Red Chilli Powder 100g",
       "unit": "pack",
-      "qty": "1",
-      "rate": "34.33",
-      "gst_rate": 12,
-      "taxable": "34.33",
-      "cgst": "2.06",
-      "sgst": "2.06",
-      "igst": "0.00"
+      "qty": "17",
+      "rate": "41.19",
+      "gst_rate": 5,
+      "taxable": "700.23",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "35.01"
     },
     {
-      "item_name": "Moong Dal",
-      "unit": "kg",
-      "qty": "4",
-      "rate": "140.33",
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "14",
+      "rate": "125.65",
       "gst_rate": 5,
-      "taxable": "561.32",
-      "cgst": "14.03",
-      "sgst": "14.03",
-      "igst": "0.00"
+      "taxable": "1759.10",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "87.96"
     },
     {
       "item_name": "Turmeric Powder 100g",
       "unit": "pack",
-      "qty": "1",
-      "rate": "39.16",
+      "qty": "9",
+      "rate": "34.25",
       "gst_rate": 5,
-      "taxable": "39.16",
-      "cgst": "0.98",
-      "sgst": "0.98",
-      "igst": "0.00"
+      "taxable": "308.25",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "15.41"
+    },
+    {
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "6",
+      "rate": "191.84",
+      "gst_rate": 5,
+      "taxable": "1151.04",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "57.55"
     }
   ],
   "totals": {
-    "taxable": "634.81",
-    "cgst": "17.07",
-    "sgst": "17.07",
-    "igst": "0.00",
-    "round_off": "+0.05",
-    "total": "669.00"
+    "taxable": "3918.62",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "195.93",
+    "round_off": "+0.45",
+    "total": "4115.00"
   },
-  "planted_error": {
-    "type": "old_rate",
-    "line_index": 0,
-    "item": "Toilet Soap 100g",
-    "printed_slab": 12,
-    "correct_slab": 5,
-    "correct_total": "667.00"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "output",
-    "flag": "required",
-    "reason": "old 12%/28% rate charged; amounts use the correct slab",
-    "correct_taxable": "634.81",
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "3918.62",
     "correct_tax": {
-      "cgst": "15.87",
-      "sgst": "15.87",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "195.93"
     }
   }
 }

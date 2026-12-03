@@ -2,14 +2,14 @@
   "bill_id": "B031",
   "image": "B031.png",
   "kind": "purchase",
-  "invoice_no": "BTS/0220",
-  "date": "2026-11-15",
+  "invoice_no": "ABD/0733",
+  "date": "2026-11-16",
   "seller": {
-    "name": "Backwater Tea & Spices",
-    "address": "41, Harbour Road, Example Beach, Kochi 682099",
-    "state_code": "32",
-    "phone": "044-5550-8701",
-    "gstin": "32EPHPU7784R7ZG",
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
     "role": "supplier"
   },
   "buyer": {
@@ -20,71 +20,60 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": true,
+  "interstate": false,
   "lines": [
     {
-      "item_name": "Sunflower Oil 1L",
-      "unit": "pouch",
-      "qty": "12",
-      "rate": "123.77",
-      "gst_rate": 5,
-      "taxable": "1485.24",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "74.26"
-    },
-    {
-      "item_name": "Groundnut Oil 1L",
-      "unit": "pouch",
-      "qty": "12",
-      "rate": "188.48",
-      "gst_rate": 5,
-      "taxable": "2261.76",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "113.09"
-    },
-    {
-      "item_name": "Red Chilli Powder 100g",
+      "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "46",
-      "rate": "31.70",
+      "qty": "9",
+      "rate": "11.72",
       "gst_rate": 5,
-      "taxable": "1458.20",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "72.91"
+      "taxable": "105.48",
+      "cgst": "2.64",
+      "sgst": "2.64",
+      "igst": "0.00"
     },
     {
-      "item_name": "Filter Coffee Powder 200g",
+      "item_name": "Glucose Biscuits 150g",
       "unit": "pack",
-      "qty": "24",
-      "rate": "120.15",
+      "qty": "8",
+      "rate": "8.97",
       "gst_rate": 5,
-      "taxable": "2883.60",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "144.18"
+      "taxable": "71.76",
+      "cgst": "1.79",
+      "sgst": "1.79",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "14",
+      "rate": "52.63",
+      "gst_rate": 5,
+      "taxable": "736.82",
+      "cgst": "18.42",
+      "sgst": "18.42",
+      "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "8088.80",
-    "cgst": "0.00",
-    "sgst": "0.00",
-    "igst": "404.44",
-    "round_off": "-0.24",
-    "total": "8493.00"
+    "taxable": "914.06",
+    "cgst": "22.85",
+    "sgst": "22.85",
+    "igst": "0.00",
+    "round_off": "+0.24",
+    "total": "960.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "8088.80",
+    "correct_taxable": "914.06",
     "correct_tax": {
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "404.44"
+      "cgst": "22.85",
+      "sgst": "22.85",
+      "igst": "0.00"
     }
   }
 }

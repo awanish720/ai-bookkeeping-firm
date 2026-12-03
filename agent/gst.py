@@ -95,6 +95,25 @@ def classify_review(item: dict, client: dict) -> Entry:
     return unresolved("needs a human: " + ", ".join(sorted(codes)))
 
 
+UTILISATION_ORDER = (("igst", ("igst", "cgst", "sgst")),   # IGST credit: IGST, then CGST, then SGST
+                     ("cgst", ("cgst", "igst")),           # CGST credit: CGST, then IGST
+                     ("sgst", ("sgst", "igst")))           # SGST credit: SGST, then IGST (never CGST)
+
+
+def utilise(output: dict, credit: dict) -> tuple:
+    """Set input credit against output tax in the order the GST rules require.
+    Returns (cash payable per head, unused credit per head, used[credit_head][tax_head])."""
+    out, cr = dict(output), dict(credit)
+    used = {h: {t: Decimal("0") for t in HEADS} for h in HEADS}
+    for credit_head, targets in UTILISATION_ORDER:
+        for target in targets:
+            amount = min(cr[credit_head], out[target])
+            cr[credit_head] -= amount
+            out[target] -= amount
+            used[credit_head][target] += amount
+    return out, cr, used
+
+
 def _sum(entries: list, treatment: str) -> dict:
     chosen = [e for e in entries if e.treatment == treatment]
     return {h: sum((e.tax[h] for e in chosen), Decimal("0")) for h in HEADS}
@@ -105,8 +124,9 @@ def compute_draft(ledger: Ledger, month: str, client: dict) -> dict:
     entries += [classify_review(i, client) for i in ledger.review_items(month)]
 
     output, eligible, on_hold = _sum(entries, "output"), _sum(entries, "input"), _sum(entries, "input_on_hold")
-    net = {h: output[h] - eligible[h] for h in HEADS}
-    net_if_approved = {h: output[h] - eligible[h] - on_hold[h] for h in HEADS}
+    payable, carry, used = utilise(output, eligible)
+    with_hold = {h: eligible[h] + on_hold[h] for h in HEADS}
+    payable_if_approved, carry_if_approved, _ = utilise(output, with_hold)
     taxable_sales = sum((e.taxable for e in entries if e.treatment == "output"), Decimal("0"))
     count = lambda t: sum(1 for e in entries if e.treatment == t)
     money = lambda d: {h: f"{v:.2f}" for h, v in d.items()}
@@ -119,8 +139,10 @@ def compute_draft(ledger: Ledger, month: str, client: dict) -> dict:
         "output_tax": money(output),
         "itc_eligible": money(eligible),
         "itc_on_hold": money(on_hold),
-        "net_payable": money(net),
-        "net_if_held_credit_approved": money(net_if_approved),
+        "net_payable": money(payable),
+        "credit_carried_forward": money(carry),
+        "itc_utilised": {c: money(used[c]) for c in HEADS},
+        "net_if_held_credit_approved": money(payable_if_approved),
         "bill_counts": {"sales": count("output"), "purchases": count("input"),
                         "credit_on_hold": count("input_on_hold"), "duplicates_excluded": count("excluded"),
                         "pending_not_in_figures": count("unresolved")},
@@ -129,7 +151,7 @@ def compute_draft(ledger: Ledger, month: str, client: dict) -> dict:
         "on_hold_bills": [e.image for e in entries if e.treatment == "input_on_hold"],
         "pending_bills": [{"image": e.image, "why": e.note} for e in entries if e.treatment == "unresolved"],
         "simplifications": ["all purchase credit treated as eligible unless flagged",
-                            "no utilisation of credit across tax heads; a negative net is credit carried forward",
+                            "credit is set against tax in the legal order (IGST credit first); unused credit is carried forward",
                             "no interest, late fee or reverse charge"],
         "not_filed": True,
     }
@@ -147,8 +169,9 @@ def format_draft(d: dict) -> str:
         row("3.1 Output tax", d["output_tax"]),
         row("4A  Input credit, eligible", d["itc_eligible"]),
         row("    Input credit ON HOLD", d["itc_on_hold"]),
-        row("6.1 Net payable (- = carry forward)", d["net_payable"]),
-        row("    Net if held credit is approved", d["net_if_held_credit_approved"]),
+        row("6.1 Net payable in cash", d["net_payable"]),
+        row("    Credit carried forward", d["credit_carried_forward"]),
+        row("    Payable if held credit approved", d["net_if_held_credit_approved"]),
         "",
         f"  Bills: {c['sales']} sales, {c['purchases']} purchases counted; {c['credit_on_hold']} with credit on hold; "
         f"{c['duplicates_excluded']} duplicates excluded; {c['pending_not_in_figures']} pending (NOT in the figures).",

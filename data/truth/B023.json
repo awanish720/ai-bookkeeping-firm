@@ -1,10 +1,18 @@
 {
   "bill_id": "B023",
   "image": "B023.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0869",
-  "date": "2026-11-10",
+  "kind": "purchase",
+  "invoice_no": "ABD/0731",
+  "date": "2026-11-11",
   "seller": {
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "state_code": "33",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,107 +20,70 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Walk-in Customer",
-    "address": "",
-    "state_code": "33",
-    "phone": "",
-    "gstin": "",
-    "role": "customer"
-  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cola Soft Drink 750ml",
-      "unit": "bottle",
-      "qty": "1",
-      "rate": "34.21",
-      "gst_rate": 28,
-      "taxable": "34.21",
-      "cgst": "4.79",
-      "sgst": "4.79",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Floor Cleaner 1L",
-      "unit": "bottle",
-      "qty": "1",
-      "rate": "150.79",
-      "gst_rate": 18,
-      "taxable": "150.79",
-      "cgst": "13.57",
-      "sgst": "13.57",
-      "igst": "0.00"
-    },
-    {
       "item_name": "Mixture Namkeen 200g",
       "unit": "pack",
-      "qty": "5",
-      "rate": "51.50",
+      "qty": "12",
+      "rate": "52.16",
       "gst_rate": 5,
-      "taxable": "257.50",
-      "cgst": "6.44",
-      "sgst": "6.44",
+      "taxable": "625.92",
+      "cgst": "15.65",
+      "sgst": "15.65",
       "igst": "0.00"
     },
     {
-      "item_name": "Orange Aerated Drink 600ml",
-      "unit": "bottle",
-      "qty": "6",
-      "rate": "41.15",
-      "gst_rate": 40,
-      "taxable": "246.90",
-      "cgst": "49.38",
-      "sgst": "49.38",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Wheat Atta",
-      "unit": "kg",
-      "qty": "5",
-      "rate": "44.99",
-      "gst_rate": 5,
-      "taxable": "224.95",
-      "cgst": "5.62",
-      "sgst": "5.62",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Turmeric Powder 100g",
+      "item_name": "Chocolate Bar 40g",
       "unit": "pack",
-      "qty": "2",
-      "rate": "41.02",
+      "qty": "20",
+      "rate": "29.36",
       "gst_rate": 5,
-      "taxable": "82.04",
-      "cgst": "2.05",
-      "sgst": "2.05",
+      "taxable": "587.20",
+      "cgst": "14.68",
+      "sgst": "14.68",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "9",
+      "rate": "9.75",
+      "gst_rate": 5,
+      "taxable": "87.75",
+      "cgst": "2.19",
+      "sgst": "2.19",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cream Biscuits 100g",
+      "unit": "pack",
+      "qty": "17",
+      "rate": "10.56",
+      "gst_rate": 5,
+      "taxable": "179.52",
+      "cgst": "4.49",
+      "sgst": "4.49",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "996.39",
-    "cgst": "81.85",
-    "sgst": "81.85",
+    "taxable": "1480.39",
+    "cgst": "37.01",
+    "sgst": "37.01",
     "igst": "0.00",
-    "round_off": "-0.09",
-    "total": "1160.00"
+    "round_off": "-0.41",
+    "total": "1554.00"
   },
-  "planted_error": {
-    "type": "old_rate",
-    "line_index": 0,
-    "item": "Cola Soft Drink 750ml",
-    "printed_slab": 28,
-    "correct_slab": 40,
-    "correct_total": "1164.00"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "output",
-    "flag": "required",
-    "reason": "old 12%/28% rate charged; amounts use the correct slab",
-    "correct_taxable": "996.39",
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "1480.39",
     "correct_tax": {
-      "cgst": "83.90",
-      "sgst": "83.90",
+      "cgst": "37.01",
+      "sgst": "37.01",
       "igst": "0.00"
     }
   }

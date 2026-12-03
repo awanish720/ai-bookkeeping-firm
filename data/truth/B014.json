@@ -1,18 +1,10 @@
 {
   "bill_id": "B014",
   "image": "B014.png",
-  "kind": "purchase",
-  "invoice_no": "PRP/0767",
+  "kind": "sale",
+  "invoice_no": "SAP/0222",
   "date": "2026-11-06",
   "seller": {
-    "name": "Poonga Rice & Pulses",
-    "address": "7, Mill Street, Demo Puram, Madurai 625099",
-    "state_code": "33",
-    "phone": "044-5550-8367",
-    "gstin": "33AVPFG6455Z7ZR",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,48 +12,104 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Moong Dal",
-      "unit": "kg",
-      "qty": "26",
-      "rate": "105.24",
-      "gst_rate": 5,
-      "taxable": "2736.24",
-      "cgst": "68.41",
-      "sgst": "68.41",
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "31",
+      "rate": "97.65",
+      "gst_rate": 18,
+      "taxable": "3027.15",
+      "cgst": "272.44",
+      "sgst": "272.44",
       "igst": "0.00"
     },
     {
-      "item_name": "Iodised Salt 1kg",
+      "item_name": "UHT Milk 1L",
       "unit": "pack",
-      "qty": "16",
-      "rate": "18.14",
+      "qty": "24",
+      "rate": "71.54",
       "gst_rate": 0,
-      "taxable": "290.24",
+      "taxable": "1716.96",
       "cgst": "0.00",
       "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Ghee 500ml",
+      "unit": "jar",
+      "qty": "39",
+      "rate": "377.12",
+      "gst_rate": 5,
+      "taxable": "14707.68",
+      "cgst": "367.69",
+      "sgst": "367.69",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "31",
+      "rate": "38.65",
+      "gst_rate": 5,
+      "taxable": "1198.15",
+      "cgst": "29.95",
+      "sgst": "29.95",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "47",
+      "rate": "43.41",
+      "gst_rate": 5,
+      "taxable": "2040.27",
+      "cgst": "51.01",
+      "sgst": "51.01",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "16",
+      "rate": "124.60",
+      "gst_rate": 18,
+      "taxable": "1993.60",
+      "cgst": "179.42",
+      "sgst": "179.42",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "3026.48",
-    "cgst": "68.41",
-    "sgst": "68.41",
+    "taxable": "24683.81",
+    "cgst": "900.51",
+    "sgst": "900.51",
     "igst": "0.00",
-    "round_off": "-0.30",
-    "total": "3163.00"
+    "round_off": "+0.17",
+    "total": "25985.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "wrong_total",
+    "printed_total": "25985.00",
+    "correct_total": "26485.00"
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "3026.48",
+    "treatment": "output",
+    "flag": "required",
+    "reason": "printed total wrong; amounts use the correct line items",
+    "correct_taxable": "24683.81",
     "correct_tax": {
-      "cgst": "68.41",
-      "sgst": "68.41",
+      "cgst": "900.51",
+      "sgst": "900.51",
       "igst": "0.00"
     }
   }

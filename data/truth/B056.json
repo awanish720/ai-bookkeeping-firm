@@ -2,14 +2,14 @@
   "bill_id": "B056",
   "image": "B056.png",
   "kind": "purchase",
-  "invoice_no": "PRP/0769",
+  "invoice_no": "MCS/0425",
   "date": "2026-11-27",
   "seller": {
-    "name": "Poonga Rice & Pulses",
-    "address": "7, Mill Street, Demo Puram, Madurai 625099",
-    "state_code": "33",
-    "phone": "044-5550-8367",
-    "gstin": "33AVPFG6455Z7ZR",
+    "name": "Malnad Coffee & Snacks Co",
+    "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
+    "state_code": "29",
+    "phone": "044-5550-9486",
+    "gstin": "29ZASCY2081W7ZZ",
     "role": "supplier"
   },
   "buyer": {
@@ -20,49 +20,82 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": false,
+  "interstate": true,
   "lines": [
     {
-      "item_name": "Iodised Salt 1kg",
+      "item_name": "Glucose Biscuits 150g",
       "unit": "pack",
-      "qty": "28",
-      "rate": "21.48",
-      "gst_rate": 0,
-      "taxable": "601.44",
+      "qty": "17",
+      "rate": "9.65",
+      "gst_rate": 5,
+      "taxable": "164.05",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "0.00"
+      "igst": "8.20"
     },
     {
-      "item_name": "Sugar",
-      "unit": "kg",
-      "qty": "50",
-      "rate": "45.32",
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "17",
+      "rate": "148.27",
       "gst_rate": 5,
-      "taxable": "2266.00",
-      "cgst": "56.65",
-      "sgst": "56.65",
-      "igst": "0.00"
+      "taxable": "2520.59",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "126.03"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "25.26",
+      "gst_rate": 5,
+      "taxable": "151.56",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "7.58"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "109.49",
+      "gst_rate": 5,
+      "taxable": "2408.78",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "120.44"
+    },
+    {
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "16",
+      "rate": "53.98",
+      "gst_rate": 5,
+      "taxable": "863.68",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "43.18"
     }
   ],
   "totals": {
-    "taxable": "2867.44",
-    "cgst": "56.65",
-    "sgst": "56.65",
-    "igst": "0.00",
-    "round_off": "+0.26",
-    "total": "2981.00"
+    "taxable": "6108.66",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "305.43",
+    "round_off": "-0.09",
+    "total": "6414.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "2867.44",
+    "correct_taxable": "6108.66",
     "correct_tax": {
-      "cgst": "56.65",
-      "sgst": "56.65",
-      "igst": "0.00"
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "305.43"
     }
   }
 }

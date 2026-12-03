@@ -1,18 +1,10 @@
 {
   "bill_id": "B024",
   "image": "B024.png",
-  "kind": "purchase",
-  "invoice_no": "ABD/0710",
-  "date": "2026-11-11",
+  "kind": "sale",
+  "invoice_no": "SAP/0226",
+  "date": "2026-11-12",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
-    "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,70 +12,103 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Mixture Namkeen 200g",
+      "item_name": "Tea Powder 250g",
       "unit": "pack",
-      "qty": "25",
-      "rate": "52.16",
+      "qty": "16",
+      "rate": "136.61",
       "gst_rate": 5,
-      "taxable": "1304.00",
-      "cgst": "32.60",
-      "sgst": "32.60",
+      "taxable": "2185.76",
+      "cgst": "54.64",
+      "sgst": "54.64",
       "igst": "0.00"
     },
     {
       "item_name": "Chocolate Bar 40g",
       "unit": "pack",
-      "qty": "41",
-      "rate": "29.36",
+      "qty": "31",
+      "rate": "30.29",
       "gst_rate": 5,
-      "taxable": "1203.76",
-      "cgst": "30.09",
-      "sgst": "30.09",
+      "taxable": "938.99",
+      "cgst": "23.47",
+      "sgst": "23.47",
       "igst": "0.00"
     },
     {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "19",
-      "rate": "9.75",
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "8",
+      "rate": "209.85",
       "gst_rate": 5,
-      "taxable": "185.25",
-      "cgst": "4.63",
-      "sgst": "4.63",
+      "taxable": "1678.80",
+      "cgst": "41.97",
+      "sgst": "41.97",
       "igst": "0.00"
     },
     {
       "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "35",
-      "rate": "10.56",
+      "qty": "31",
+      "rate": "12.14",
       "gst_rate": 5,
-      "taxable": "369.60",
-      "cgst": "9.24",
-      "sgst": "9.24",
+      "taxable": "376.34",
+      "cgst": "9.41",
+      "sgst": "9.41",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Toor Dal",
+      "unit": "kg",
+      "qty": "31.5",
+      "rate": "153.89",
+      "gst_rate": 5,
+      "taxable": "4847.54",
+      "cgst": "121.19",
+      "sgst": "121.19",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "16",
+      "rate": "37.28",
+      "gst_rate": 40,
+      "taxable": "596.48",
+      "cgst": "119.30",
+      "sgst": "119.30",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "3062.61",
-    "cgst": "76.56",
-    "sgst": "76.56",
+    "taxable": "10623.91",
+    "cgst": "369.98",
+    "sgst": "369.98",
     "igst": "0.00",
-    "round_off": "+0.27",
-    "total": "3216.00"
+    "round_off": "+0.13",
+    "total": "11364.00"
   },
-  "planted_error": null,
+  "planted_error": {
+    "type": "rotated",
+    "angle": 14
+  },
   "expected": {
-    "treatment": "input",
-    "flag": "none",
-    "reason": "clean bill, counted normally",
-    "correct_taxable": "3062.61",
+    "treatment": "output",
+    "flag": "optional",
+    "reason": "image damaged; correct extraction or a review flag both pass",
+    "correct_taxable": "10623.91",
     "correct_tax": {
-      "cgst": "76.56",
-      "sgst": "76.56",
+      "cgst": "369.98",
+      "sgst": "369.98",
       "igst": "0.00"
     }
   }

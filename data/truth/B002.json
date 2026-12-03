@@ -1,18 +1,10 @@
 {
   "bill_id": "B002",
   "image": "B002.png",
-  "kind": "purchase",
-  "invoice_no": "KWT/0799",
-  "date": "2026-11-02",
+  "kind": "sale",
+  "invoice_no": "SAP/0217",
+  "date": "2026-11-01",
   "seller": {
-    "name": "Kaveri Wholesale Traders",
-    "address": "22, Market Road, Sample Colony, Chennai 600098",
-    "state_code": "33",
-    "phone": "044-5550-9042",
-    "gstin": "33YYSHH0911J2Z9",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,48 +12,89 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Amudham Tiffin Centre",
+    "address": "9, Canteen Lane, Sample Nagar, Chennai 600097",
+    "state_code": "33",
+    "phone": "044-5550-1542",
+    "gstin": "33EUTHZ8753I8ZQ",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "34",
-      "rate": "53.23",
+      "item_name": "Moong Dal",
+      "unit": "kg",
+      "qty": "4",
+      "rate": "129.16",
       "gst_rate": 5,
-      "taxable": "1809.82",
-      "cgst": "45.25",
-      "sgst": "45.25",
+      "taxable": "516.64",
+      "cgst": "12.92",
+      "sgst": "12.92",
       "igst": "0.00"
     },
     {
-      "item_name": "Paneer 200g",
+      "item_name": "Iodised Salt 1kg",
       "unit": "pack",
-      "qty": "34",
-      "rate": "70.52",
+      "qty": "39",
+      "rate": "26.36",
       "gst_rate": 0,
-      "taxable": "2397.68",
+      "taxable": "1028.04",
       "cgst": "0.00",
       "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "47",
+      "rate": "41.84",
+      "gst_rate": 5,
+      "taxable": "1966.48",
+      "cgst": "49.16",
+      "sgst": "49.16",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "47",
+      "rate": "31.60",
+      "gst_rate": 40,
+      "taxable": "1485.20",
+      "cgst": "297.04",
+      "sgst": "297.04",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Turmeric Powder 100g",
+      "unit": "pack",
+      "qty": "31",
+      "rate": "32.96",
+      "gst_rate": 5,
+      "taxable": "1021.76",
+      "cgst": "25.54",
+      "sgst": "25.54",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "4207.50",
-    "cgst": "45.25",
-    "sgst": "45.25",
+    "taxable": "6018.12",
+    "cgst": "384.66",
+    "sgst": "384.66",
     "igst": "0.00",
-    "round_off": "+0.00",
-    "total": "4298.00"
+    "round_off": "-0.44",
+    "total": "6787.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "input",
+    "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "4207.50",
+    "correct_taxable": "6018.12",
     "correct_tax": {
-      "cgst": "45.25",
-      "sgst": "45.25",
+      "cgst": "384.66",
+      "sgst": "384.66",
       "igst": "0.00"
     }
   }

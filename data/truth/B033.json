@@ -2,14 +2,14 @@
   "bill_id": "B033",
   "image": "B033.png",
   "kind": "purchase",
-  "invoice_no": "TSH/0124",
-  "date": "2026-11-16",
+  "invoice_no": "ABD/0734",
+  "date": "2026-11-17",
   "seller": {
-    "name": "Thendral Soaps & Home Care",
-    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "name": "Annam Biscuits Distributors",
+    "address": "5, Depot Road, Sample Town, Salem 636099",
     "state_code": "33",
-    "phone": "044-5550-2907",
-    "gstin": "33NQZHM8469P9ZC",
+    "phone": "044-5550-6062",
+    "gstin": "33AWLFO6169R8ZX",
     "role": "supplier"
   },
   "buyer": {
@@ -23,45 +23,67 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Detergent Powder 1kg",
-      "unit": "pack",
-      "qty": "13",
-      "rate": "95.28",
-      "gst_rate": 18,
-      "taxable": "1238.64",
-      "cgst": "111.48",
-      "sgst": "111.48",
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "22",
+      "rate": "38.15",
+      "gst_rate": 40,
+      "taxable": "839.30",
+      "cgst": "167.86",
+      "sgst": "167.86",
       "igst": "0.00"
     },
     {
-      "item_name": "Toothpaste 150g",
+      "item_name": "Chocolate Bar 40g",
       "unit": "pack",
-      "qty": "45",
-      "rate": "78.95",
+      "qty": "14",
+      "rate": "33.35",
       "gst_rate": 5,
-      "taxable": "3552.75",
-      "cgst": "88.82",
-      "sgst": "88.82",
+      "taxable": "466.90",
+      "cgst": "11.67",
+      "sgst": "11.67",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "9",
+      "rate": "33.68",
+      "gst_rate": 40,
+      "taxable": "303.12",
+      "cgst": "60.62",
+      "sgst": "60.62",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Glucose Biscuits 150g",
+      "unit": "pack",
+      "qty": "12",
+      "rate": "8.59",
+      "gst_rate": 5,
+      "taxable": "103.08",
+      "cgst": "2.58",
+      "sgst": "2.58",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "4791.39",
-    "cgst": "200.30",
-    "sgst": "200.30",
+    "taxable": "1712.40",
+    "cgst": "242.73",
+    "sgst": "242.73",
     "igst": "0.00",
-    "round_off": "+0.01",
-    "total": "5192.00"
+    "round_off": "+0.14",
+    "total": "2198.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "4791.39",
+    "correct_taxable": "1712.40",
     "correct_tax": {
-      "cgst": "200.30",
-      "sgst": "200.30",
+      "cgst": "242.73",
+      "sgst": "242.73",
       "igst": "0.00"
     }
   }

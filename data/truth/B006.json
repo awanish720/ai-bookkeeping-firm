@@ -1,18 +1,10 @@
 {
   "bill_id": "B006",
   "image": "B006.png",
-  "kind": "purchase",
-  "invoice_no": "PRP/0766",
-  "date": "2026-11-03",
+  "kind": "sale",
+  "invoice_no": "SAP/0218",
+  "date": "2026-11-04",
   "seller": {
-    "name": "Poonga Rice & Pulses",
-    "address": "7, Mill Street, Demo Puram, Madurai 625099",
-    "state_code": "33",
-    "phone": "044-5550-8367",
-    "gstin": "33AVPFG6455Z7ZR",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,74 +12,100 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
   "interstate": false,
   "lines": [
     {
-      "item_name": "Iodised Salt 1kg",
+      "item_name": "Ponni Rice",
+      "unit": "kg",
+      "qty": "39",
+      "rate": "60.05",
+      "gst_rate": 5,
+      "taxable": "2341.95",
+      "cgst": "58.55",
+      "sgst": "58.55",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
       "unit": "pack",
-      "qty": "17",
-      "rate": "23.06",
+      "qty": "39",
+      "rate": "82.28",
       "gst_rate": 0,
-      "taxable": "392.02",
+      "taxable": "3208.92",
       "cgst": "0.00",
       "sgst": "0.00",
       "igst": "0.00"
     },
     {
-      "item_name": "Wheat Atta",
-      "unit": "kg",
-      "qty": "29",
-      "rate": "38.71",
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "31",
+      "rate": "143.05",
       "gst_rate": 5,
-      "taxable": "1122.59",
-      "cgst": "28.06",
-      "sgst": "28.06",
+      "taxable": "4434.55",
+      "cgst": "110.86",
+      "sgst": "110.86",
       "igst": "0.00"
     },
     {
-      "item_name": "Moong Dal",
-      "unit": "kg",
-      "qty": "24",
-      "rate": "103.44",
+      "item_name": "Mixture Namkeen 200g",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "59.18",
       "gst_rate": 5,
-      "taxable": "2482.56",
-      "cgst": "62.06",
-      "sgst": "62.06",
+      "taxable": "473.44",
+      "cgst": "11.84",
+      "sgst": "11.84",
       "igst": "0.00"
     },
     {
-      "item_name": "Ponni Rice",
-      "unit": "kg",
-      "qty": "30",
-      "rate": "52.42",
-      "gst_rate": 5,
-      "taxable": "1572.60",
-      "cgst": "39.32",
-      "sgst": "39.32",
+      "item_name": "Iodised Salt 1kg",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "23.78",
+      "gst_rate": 0,
+      "taxable": "190.24",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "8",
+      "rate": "110.11",
+      "gst_rate": 18,
+      "taxable": "880.88",
+      "cgst": "79.28",
+      "sgst": "79.28",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "5569.77",
-    "cgst": "129.44",
-    "sgst": "129.44",
+    "taxable": "11529.98",
+    "cgst": "260.53",
+    "sgst": "260.53",
     "igst": "0.00",
-    "round_off": "+0.35",
-    "total": "6329.00"
+    "round_off": "-0.04",
+    "total": "12051.00"
   },
-  "planted_error": {
-    "type": "wrong_total",
-    "printed_total": "6329.00",
-    "correct_total": "5829.00"
-  },
+  "planted_error": null,
   "expected": {
-    "treatment": "input",
-    "flag": "required",
-    "reason": "printed total wrong; amounts use the correct line items",
-    "correct_taxable": "5569.77",
+    "treatment": "output",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "11529.98",
     "correct_tax": {
-      "cgst": "129.44",
-      "sgst": "129.44",
+      "cgst": "260.53",
+      "sgst": "260.53",
       "igst": "0.00"
     }
   }

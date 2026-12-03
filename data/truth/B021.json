@@ -2,8 +2,8 @@
   "bill_id": "B021",
   "image": "B021.png",
   "kind": "purchase",
-  "invoice_no": "MCS/0345",
-  "date": "2026-11-09",
+  "invoice_no": "MCS/0420",
+  "date": "2026-11-10",
   "seller": {
     "name": "Malnad Coffee & Snacks Co",
     "address": "3, Factory Layout, Demo Hosur Road, Bengaluru 560099",
@@ -23,90 +23,79 @@
   "interstate": true,
   "lines": [
     {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "33",
-      "rate": "33.55",
-      "gst_rate": 5,
-      "taxable": "1107.15",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "55.36"
-    },
-    {
       "item_name": "Cream Biscuits 100g",
       "unit": "pack",
-      "qty": "19",
-      "rate": "9.63",
+      "qty": "12",
+      "rate": "10.97",
       "gst_rate": 5,
-      "taxable": "182.97",
+      "taxable": "131.64",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "9.15"
-    },
-    {
-      "item_name": "Tea Powder 250g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "108.20",
-      "gst_rate": 5,
-      "taxable": "3137.80",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "156.89"
-    },
-    {
-      "item_name": "Filter Coffee Powder 200g",
-      "unit": "pack",
-      "qty": "28",
-      "rate": "115.95",
-      "gst_rate": 5,
-      "taxable": "3246.60",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "162.33"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "46",
-      "rate": "9.60",
-      "gst_rate": 5,
-      "taxable": "441.60",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "22.08"
+      "igst": "6.58"
     },
     {
       "item_name": "Mixture Namkeen 200g",
       "unit": "pack",
-      "qty": "29",
-      "rate": "44.79",
+      "qty": "7",
+      "rate": "48.41",
       "gst_rate": 5,
-      "taxable": "1298.91",
+      "taxable": "338.87",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "64.95"
+      "igst": "16.94"
+    },
+    {
+      "item_name": "Tea Powder 250g",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "119.73",
+      "gst_rate": 5,
+      "taxable": "957.84",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "47.89"
+    },
+    {
+      "item_name": "Chocolate Bar 40g",
+      "unit": "pack",
+      "qty": "22",
+      "rate": "31.98",
+      "gst_rate": 5,
+      "taxable": "703.56",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "35.18"
+    },
+    {
+      "item_name": "Filter Coffee Powder 200g",
+      "unit": "pack",
+      "qty": "23",
+      "rate": "141.36",
+      "gst_rate": 5,
+      "taxable": "3251.28",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "162.56"
     }
   ],
   "totals": {
-    "taxable": "9415.03",
+    "taxable": "5383.19",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "470.76",
-    "round_off": "+0.21",
-    "total": "9886.00"
+    "igst": "269.15",
+    "round_off": "-0.34",
+    "total": "5652.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "9415.03",
+    "correct_taxable": "5383.19",
     "correct_tax": {
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "470.76"
+      "igst": "269.15"
     }
   }
 }

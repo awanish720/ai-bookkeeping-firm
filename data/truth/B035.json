@@ -1,10 +1,18 @@
 {
   "bill_id": "B035",
   "image": "B035.png",
-  "kind": "sale",
-  "invoice_no": "SAP/0873",
-  "date": "2026-11-16",
+  "kind": "purchase",
+  "invoice_no": "TSH/0172",
+  "date": "2026-11-17",
   "seller": {
+    "name": "Thendral Soaps & Home Care",
+    "address": "18, Bazaar Cross, Mock Garden, Trichy 620099",
+    "state_code": "33",
+    "phone": "044-5550-2907",
+    "gstin": "33NQZHM8469P9ZC",
+    "role": "supplier"
+  },
+  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -12,67 +20,70 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "buyer": {
-    "name": "Hotel Mullai Residency",
-    "address": "30, Main Road, Demo Colony, Chennai 600096",
-    "state_code": "33",
-    "phone": "044-5550-8645",
-    "gstin": "33QYPHR0457Z2Z5",
-    "role": "customer"
-  },
   "interstate": false,
   "lines": [
     {
+      "item_name": "Toilet Soap 100g",
+      "unit": "pack",
+      "qty": "24",
+      "rate": "33.72",
+      "gst_rate": 5,
+      "taxable": "809.28",
+      "cgst": "20.23",
+      "sgst": "20.23",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Dishwash Liquid 500ml",
+      "unit": "bottle",
+      "qty": "10",
+      "rate": "89.42",
+      "gst_rate": 18,
+      "taxable": "894.20",
+      "cgst": "80.48",
+      "sgst": "80.48",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Detergent Powder 1kg",
+      "unit": "pack",
+      "qty": "6",
+      "rate": "101.09",
+      "gst_rate": 18,
+      "taxable": "606.54",
+      "cgst": "54.59",
+      "sgst": "54.59",
+      "igst": "0.00"
+    },
+    {
       "item_name": "Shampoo 180ml",
       "unit": "bottle",
-      "qty": "1",
-      "rate": "98.73",
+      "qty": "19",
+      "rate": "86.82",
       "gst_rate": 5,
-      "taxable": "98.73",
-      "cgst": "2.47",
-      "sgst": "2.47",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Mixture Namkeen 200g",
-      "unit": "pack",
-      "qty": "3",
-      "rate": "61.36",
-      "gst_rate": 5,
-      "taxable": "184.08",
-      "cgst": "4.60",
-      "sgst": "4.60",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Toor Dal",
-      "unit": "kg",
-      "qty": "3",
-      "rate": "149.03",
-      "gst_rate": 5,
-      "taxable": "447.09",
-      "cgst": "11.18",
-      "sgst": "11.18",
+      "taxable": "1649.58",
+      "cgst": "41.24",
+      "sgst": "41.24",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "729.90",
-    "cgst": "18.25",
-    "sgst": "18.25",
+    "taxable": "3959.60",
+    "cgst": "196.54",
+    "sgst": "196.54",
     "igst": "0.00",
-    "round_off": "-0.40",
-    "total": "766.00"
+    "round_off": "+0.32",
+    "total": "4353.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "output",
+    "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "729.90",
+    "correct_taxable": "3959.60",
     "correct_tax": {
-      "cgst": "18.25",
-      "sgst": "18.25",
+      "cgst": "196.54",
+      "sgst": "196.54",
       "igst": "0.00"
     }
   }

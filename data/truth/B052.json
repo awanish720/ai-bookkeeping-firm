@@ -1,18 +1,10 @@
 {
   "bill_id": "B052",
   "image": "B052.png",
-  "kind": "purchase",
-  "invoice_no": "BTS/0221",
-  "date": "2026-11-22",
+  "kind": "sale",
+  "invoice_no": "SAP/0232",
+  "date": "2026-11-23",
   "seller": {
-    "name": "Backwater Tea & Spices",
-    "address": "41, Harbour Road, Example Beach, Kochi 682099",
-    "state_code": "32",
-    "phone": "044-5550-8701",
-    "gstin": "32EPHPU7784R7ZG",
-    "role": "supplier"
-  },
-  "buyer": {
     "name": "Sri Anjali Provision Stores",
     "address": "14, Temple Street, Example Nagar, Chennai 600099",
     "state_code": "33",
@@ -20,82 +12,101 @@
     "gstin": "33KQQPH9986Z9ZK",
     "role": "client"
   },
-  "interstate": true,
+  "buyer": {
+    "name": "Walk-in Customer",
+    "address": "",
+    "state_code": "33",
+    "phone": "",
+    "gstin": "",
+    "role": "customer"
+  },
+  "interstate": false,
   "lines": [
     {
-      "item_name": "Turmeric Powder 100g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "28.34",
-      "gst_rate": 5,
-      "taxable": "821.86",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "41.09"
+      "item_name": "Orange Aerated Drink 600ml",
+      "unit": "bottle",
+      "qty": "16",
+      "rate": "41.54",
+      "gst_rate": 40,
+      "taxable": "664.64",
+      "cgst": "132.93",
+      "sgst": "132.93",
+      "igst": "0.00"
     },
     {
-      "item_name": "Sunflower Oil 1L",
-      "unit": "pouch",
-      "qty": "13",
-      "rate": "128.56",
+      "item_name": "Butter 100g",
+      "unit": "pack",
+      "qty": "47",
+      "rate": "70.63",
       "gst_rate": 5,
-      "taxable": "1671.28",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "83.56"
+      "taxable": "3319.61",
+      "cgst": "82.99",
+      "sgst": "82.99",
+      "igst": "0.00"
     },
     {
-      "item_name": "Tea Powder 250g",
+      "item_name": "Detergent Powder 1kg",
       "unit": "pack",
-      "qty": "41",
-      "rate": "111.09",
-      "gst_rate": 5,
-      "taxable": "4554.69",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "227.73"
+      "qty": "8",
+      "rate": "114.42",
+      "gst_rate": 18,
+      "taxable": "915.36",
+      "cgst": "82.38",
+      "sgst": "82.38",
+      "igst": "0.00"
     },
     {
-      "item_name": "Red Chilli Powder 100g",
-      "unit": "pack",
-      "qty": "29",
-      "rate": "42.75",
-      "gst_rate": 5,
-      "taxable": "1239.75",
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "61.99"
+      "item_name": "Cola Soft Drink 750ml",
+      "unit": "bottle",
+      "qty": "8",
+      "rate": "42.26",
+      "gst_rate": 40,
+      "taxable": "338.08",
+      "cgst": "67.62",
+      "sgst": "67.62",
+      "igst": "0.00"
     },
     {
-      "item_name": "Filter Coffee Powder 200g",
+      "item_name": "Glucose Biscuits 150g",
       "unit": "pack",
-      "qty": "35",
-      "rate": "113.23",
+      "qty": "24",
+      "rate": "11.29",
       "gst_rate": 5,
-      "taxable": "3963.05",
+      "taxable": "270.96",
+      "cgst": "6.77",
+      "sgst": "6.77",
+      "igst": "0.00"
+    },
+    {
+      "item_name": "Paneer 200g",
+      "unit": "pack",
+      "qty": "8",
+      "rate": "85.28",
+      "gst_rate": 0,
+      "taxable": "682.24",
       "cgst": "0.00",
       "sgst": "0.00",
-      "igst": "198.15"
+      "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "12250.63",
-    "cgst": "0.00",
-    "sgst": "0.00",
-    "igst": "612.52",
-    "round_off": "-0.15",
-    "total": "12863.00"
+    "taxable": "6190.89",
+    "cgst": "372.69",
+    "sgst": "372.69",
+    "igst": "0.00",
+    "round_off": "-0.27",
+    "total": "6936.00"
   },
   "planted_error": null,
   "expected": {
-    "treatment": "input",
+    "treatment": "output",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "12250.63",
+    "correct_taxable": "6190.89",
     "correct_tax": {
-      "cgst": "0.00",
-      "sgst": "0.00",
-      "igst": "612.52"
+      "cgst": "372.69",
+      "sgst": "372.69",
+      "igst": "0.00"
     }
   }
 }

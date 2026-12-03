@@ -2,14 +2,14 @@
   "bill_id": "B020",
   "image": "B020.png",
   "kind": "purchase",
-  "invoice_no": "ABD/0709",
-  "date": "2026-11-09",
+  "invoice_no": "VOS/0106",
+  "date": "2026-11-10",
   "seller": {
-    "name": "Annam Biscuits Distributors",
-    "address": "5, Depot Road, Sample Town, Salem 636099",
+    "name": "Vel Oil & Spice Agency",
+    "address": "91, Godown Lane, Test Nagar, Coimbatore 641099",
     "state_code": "33",
-    "phone": "044-5550-6062",
-    "gstin": "33AWLFO6169R8ZX",
+    "phone": "044-5550-9414",
+    "gstin": "33UCXFC8844O3ZR",
     "role": "supplier"
   },
   "buyer": {
@@ -23,67 +23,45 @@
   "interstate": false,
   "lines": [
     {
-      "item_name": "Cream Biscuits 100g",
-      "unit": "pack",
-      "qty": "46",
-      "rate": "10.45",
+      "item_name": "Sunflower Oil 1L",
+      "unit": "pouch",
+      "qty": "24",
+      "rate": "138.76",
       "gst_rate": 5,
-      "taxable": "480.70",
-      "cgst": "12.02",
-      "sgst": "12.02",
+      "taxable": "3330.24",
+      "cgst": "83.26",
+      "sgst": "83.26",
       "igst": "0.00"
     },
     {
-      "item_name": "Orange Aerated Drink 600ml",
-      "unit": "bottle",
-      "qty": "38",
-      "rate": "27.70",
-      "gst_rate": 40,
-      "taxable": "1052.60",
-      "cgst": "210.52",
-      "sgst": "210.52",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Glucose Biscuits 150g",
-      "unit": "pack",
-      "qty": "32",
-      "rate": "8.35",
+      "item_name": "Groundnut Oil 1L",
+      "unit": "pouch",
+      "qty": "18",
+      "rate": "186.36",
       "gst_rate": 5,
-      "taxable": "267.20",
-      "cgst": "6.68",
-      "sgst": "6.68",
-      "igst": "0.00"
-    },
-    {
-      "item_name": "Chocolate Bar 40g",
-      "unit": "pack",
-      "qty": "17",
-      "rate": "33.59",
-      "gst_rate": 5,
-      "taxable": "571.03",
-      "cgst": "14.28",
-      "sgst": "14.28",
+      "taxable": "3354.48",
+      "cgst": "83.86",
+      "sgst": "83.86",
       "igst": "0.00"
     }
   ],
   "totals": {
-    "taxable": "2371.53",
-    "cgst": "243.50",
-    "sgst": "243.50",
+    "taxable": "6684.72",
+    "cgst": "167.12",
+    "sgst": "167.12",
     "igst": "0.00",
-    "round_off": "+0.47",
-    "total": "2859.00"
+    "round_off": "+0.04",
+    "total": "7019.00"
   },
   "planted_error": null,
   "expected": {
     "treatment": "input",
     "flag": "none",
     "reason": "clean bill, counted normally",
-    "correct_taxable": "2371.53",
+    "correct_taxable": "6684.72",
     "correct_tax": {
-      "cgst": "243.50",
-      "sgst": "243.50",
+      "cgst": "167.12",
+      "sgst": "167.12",
       "igst": "0.00"
     }
   }
