@@ -54,6 +54,9 @@ Copy every value EXACTLY as printed. Never correct, recompute or guess: if the p
 total or tax rate looks wrong, return it as printed. The image may be blurry or rotated;
 read it if you can. If a field is unreadable use an empty string or 0, add the field name
 to unclear_fields and lower confidence. Dates print as DD-MM-YYYY; return YYYY-MM-DD.
+A GSTIN is exactly 15 characters: 2 digits, 5 letters, 4 digits, 1 letter, 1 letter or digit,
+the letter Z, then 1 check character. Copy it character by character and count them; use that
+pattern to tell the letter O from the digit 0 and the letter I from the digit 1.
 If the image is not a bill, set is_bill to false and leave the other fields empty."""
 
 

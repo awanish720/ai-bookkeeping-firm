@@ -7,6 +7,7 @@ fallback model from .env. Connection problems become a friendly LLMError, never 
 Model names come from .env (GEMINI_MODEL, GEMINI_FALLBACK_MODEL); none are hard-coded.
 """
 import os
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,6 +38,7 @@ class LLMResult:
 
 _client: Optional[genai.Client] = None
 _main_down_until = 0.0   # time.time() until which we go straight to the fallback
+_client_lock = threading.Lock()   # several reader threads may ask for the client at once
 
 
 def set_client(client) -> None:
@@ -46,24 +48,31 @@ def set_client(client) -> None:
 
 
 def get_client() -> genai.Client:
+    """Build the client ONCE. Without the lock, parallel threads each built their own and
+    a client could be closed by garbage collection while another thread still used it."""
     global _client
-    if _client is None:
-        key = os.getenv("GEMINI_API_KEY")
-        if not key or key == "paste-your-key-here":
-            raise LLMError("GEMINI_API_KEY is missing. Copy .env.example to .env and add your key.")
-        _client = genai.Client(
-            api_key=key,
-            http_options=types.HttpOptions(
-                timeout=90_000,   # milliseconds per request
-                retry_options=types.HttpRetryOptions(
-                    attempts=4,          # 1 try + 3 retries, for each single request
-                    initial_delay=1.0,   # seconds; doubles each retry, with jitter
-                    max_delay=8.0,
-                    http_status_codes=RETRYABLE,
-                ),
-            ),
-        )
+    with _client_lock:
+        if _client is None:
+            _client = _build_client()
     return _client
+
+
+def _build_client() -> genai.Client:
+    key = os.getenv("GEMINI_API_KEY")
+    if not key or key == "paste-your-key-here":
+        raise LLMError("GEMINI_API_KEY is missing. Copy .env.example to .env and add your key.")
+    return genai.Client(
+        api_key=key,
+        http_options=types.HttpOptions(
+            timeout=90_000,   # milliseconds per request
+            retry_options=types.HttpRetryOptions(
+                attempts=4,          # 1 try + 3 retries, for each single request
+                initial_delay=1.0,   # seconds; doubles each retry, with jitter
+                max_delay=8.0,
+                http_status_codes=RETRYABLE,
+            ),
+        ),
+    )
 
 
 def model_names() -> tuple:

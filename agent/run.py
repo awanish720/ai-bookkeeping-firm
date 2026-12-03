@@ -1,0 +1,157 @@
+"""Run the agent on one month of bills:  python -m agent.run --month 2026-11
+
+For each bill image:  extract (Gemini vision) -> validate (plain Python) -> post to the ledger,
+or send to the human review queue with the reasons. Every step is logged as a JSON line in
+traces/<month>.jsonl so the UI can replay the agent's reasoning.
+
+The agent prepares; it never files, sends or pays anything."""
+import argparse
+import json
+import os
+import re
+import threading
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+from agent import llm
+from tools.extract import ExtractError, extract_bill
+from tools.ledger import Ledger
+from tools.normalize import normalize_bill
+from tools.validate import Issue, validate_bill
+
+ROOT = Path(__file__).resolve().parent.parent
+MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE", "0.80"))   # below this, a human looks
+
+
+class Trace:
+    """Append-only JSON-lines log. A lock keeps lines whole when several threads write."""
+    def __init__(self, path: Path):
+        path.parent.mkdir(exist_ok=True)
+        self.path, self.lock = path, threading.Lock()
+        path.write_text("")                       # one trace file per run, overwritten
+
+    def log(self, image: str, step: str, tool: str, inp: str, out: str, started: float, model: str = ""):
+        event = {"ts": datetime.now().isoformat(timespec="milliseconds"), "image": image, "step": step,
+                 "tool": tool, "input": inp, "output": out,
+                 "duration_ms": round((time.time() - started) * 1000), "model": model}
+        with self.lock, self.path.open("a") as f:
+            f.write(json.dumps(event) + "\n")
+
+
+def extract_one(path: Path, trace: Trace):
+    """Worker: read one bill. Returns the ExtractionResult, or the exception (never raises)."""
+    started = time.time()
+    try:
+        result = extract_bill(path)
+    except (ExtractError, llm.LLMError) as e:
+        trace.log(path.name, "extract", "extract_bill", "image", f"FAILED: {e}", started)
+        return e
+    except Exception as e:                      # one bad bill must never crash the whole run
+        err = ExtractError(f"Unexpected problem reading {path.name} ({type(e).__name__}).")
+        trace.log(path.name, "extract", "extract_bill", "image", f"FAILED: {type(e).__name__}: {e}", started)
+        return err
+    b = result.bill
+    trace.log(path.name, "extract", "extract_bill", "image",
+              f"invoice {b.invoice_no}, {len(b.lines)} lines, total {b.total}, confidence {b.confidence}",
+              started, result.model)
+    return result
+
+
+def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, trace: Trace) -> dict:
+    """Decide the fate of one bill: failed / flagged / posted. Runs in bill order."""
+    name = path.name
+    if isinstance(outcome, Exception):
+        ledger.record_failure(month, name, str(outcome))
+        return {"status": "failed", "reason": str(outcome)}
+
+    bill = outcome.bill
+    started = time.time()
+    notes = normalize_bill(bill, client["gstin"])      # safe repairs of misread GSTINs
+    if notes:
+        trace.log(name, "normalize", "normalize_bill", "GSTINs", " | ".join(notes), started)
+        started = time.time()
+    validation = validate_bill(bill, client, month, ledger.is_duplicate)
+    issues = list(validation.issues)
+    if bill.confidence < MIN_CONFIDENCE:
+        issues.append(Issue("low_confidence", f"Extraction confidence {bill.confidence:.2f} is below {MIN_CONFIDENCE}."))
+    if bill.unclear_fields:
+        issues.append(Issue("unclear_fields", f"The model could not read: {', '.join(bill.unclear_fields)}."))
+    trace.log(name, "validate", "validate_bill", f"invoice {bill.invoice_no}",
+              "OK" if not issues else "; ".join(i.code for i in issues), started)
+
+    started = time.time()
+    if issues:
+        review_id = ledger.queue_for_review(bill, validation.kind, month, name, issues)
+        trace.log(name, "review", "queue_for_review", f"{len(issues)} issue(s)",
+                  f"queued #{review_id}: " + " | ".join(i.message for i in issues), started)
+        return {"status": "flagged", "codes": [i.code for i in issues]}
+    bill_id = ledger.post_bill(bill, validation.kind, month, name)
+    trace.log(name, "ledger", "post_bill", f"{validation.kind} {bill.invoice_no}", f"posted #{bill_id}", started)
+    return {"status": "posted"}
+
+
+def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None) -> dict:
+    client = json.loads((ROOT / "data" / "client.json").read_text())
+    images = sorted(p for p in bills_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    if limit:
+        images = images[:limit]
+    if not images:
+        raise SystemExit(f"No bill images found in {bills_dir}. Run: python data/generate_bills.py")
+
+    trace = Trace(ROOT / "traces" / f"{month}.jsonl")
+    ledger = Ledger(db_path)
+    ledger.reset_month(month)
+    print(f"Processing {len(images)} bills for {month} for {client['name']} ({workers} readers in parallel)...")
+    run_started = time.time()
+
+    # Stage 1: reading is slow network I/O, so do it in parallel.
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        outcomes = list(pool.map(lambda p: extract_one(p, trace), images))
+
+    # A busy service fails some reads. Give those one more try, slowly, after a pause.
+    retry = [i for i, o in enumerate(outcomes) if isinstance(o, llm.LLMError)]
+    if retry:
+        print(f"{len(retry)} bills hit a busy AI service; retrying them once, one at a time...")
+        time.sleep(15)
+        for i in retry:
+            outcomes[i] = extract_one(images[i], trace)
+
+    # Stage 2: decide in bill order, so a duplicate is always seen AFTER its original.
+    results = [process_one(p, o, client, month, ledger, trace) for p, o in zip(images, outcomes)]
+
+    counts = ledger.counts(month)
+    reasons = Counter(code for r in results for code in r.get("codes", []))
+    models = Counter(o.model for o in outcomes if not isinstance(o, Exception))
+    failures = Counter(str(o) for o in outcomes if isinstance(o, Exception))
+    ledger.close()
+
+    print(f"\nposted: {counts['posted']}   flagged: {counts['flagged']}   failed: {counts['failed']}"
+          f"   (of {len(images)} bills)")
+    if reasons:
+        print("flag reasons: " + ", ".join(f"{c} x{n}" for c, n in reasons.most_common()))
+    for reason, n in failures.most_common(3):
+        print(f"failed x{n}: {reason}")
+    if models:
+        print("models used: " + ", ".join(f"{m} x{n}" for m, n in models.items()))
+    print(f"time: {time.time() - run_started:.0f}s   trace: {trace.path.relative_to(ROOT)}")
+    print("Nothing was filed. Flagged bills wait in the review queue for a human.")
+    return {"counts": counts, "reasons": dict(reasons), "results": results}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the bookkeeping agent on a month of bills.")
+    parser.add_argument("--month", required=True, help="YYYY-MM, e.g. 2026-11")
+    parser.add_argument("--bills-dir", type=Path, default=ROOT / "data" / "bills")
+    parser.add_argument("--workers", type=int, default=2, help="bills read in parallel")
+    parser.add_argument("--limit", type=int, default=0, help="only the first N bills (for quick tests)")
+    args = parser.parse_args()
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month):
+        raise SystemExit("--month must look like 2026-11")
+    run(args.month, args.bills_dir, args.workers, args.limit)
+
+
+if __name__ == "__main__":
+    main()

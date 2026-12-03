@@ -126,3 +126,35 @@ def test_missing_invoice_number():
     bill = clean_bill()
     bill.invoice_no = " "
     assert "invoice_no_missing" in codes(validate_bill(bill, CLIENT, MONTH))
+
+
+# ------------------------------------------------------------ normalize.py ----
+
+from tools.normalize import edit_distance, normalize_bill, repair_gstin, snap_to_client
+
+
+def test_letter_digit_confusion_is_repaired_only_if_checksum_then_passes():
+    good = "33AWLFO6169R8ZX"                      # fictional GSTIN with a letter O inside
+    assert is_valid_gstin(good)
+    fixed, note = repair_gstin(good.replace("O", "0"))
+    assert fixed == good and note
+    # A GSTIN whose checksum is genuinely wrong must NOT be "repaired" into validity.
+    bad = good[:14] + ("A" if good[14] != "A" else "B")
+    assert repair_gstin(bad) == (bad, "")
+
+
+def test_planted_corrupt_supplier_gstin_is_never_snapped_or_repaired():
+    t = json.loads((ROOT / "data" / "truth" / "B041.json").read_text())      # invalid_gstin bill
+    bill = truth_to_bill(t)
+    printed = bill.seller_gstin
+    assert normalize_bill(bill, CLIENT["gstin"]) == [] and bill.seller_gstin == printed
+    assert "gstin_seller_invalid" in codes(validate_bill(bill, CLIENT, MONTH))
+
+
+def test_clients_own_gstin_with_a_dropped_digit_is_snapped():
+    mine = CLIENT["gstin"]
+    dropped = mine[:9] + mine[10:]               # one character missing
+    assert snap_to_client(dropped, mine)[0] == mine
+    other = make_gstin(random.Random(9), "33")
+    assert snap_to_client(other, mine) == (other, "")      # a different shop is left alone
+    assert edit_distance("kitten", "sitting") == 3
