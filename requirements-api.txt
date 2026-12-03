@@ -1,0 +1,8 @@
+# Runtime dependencies of the HTTP API (app/api.py) only: no UI, no tests, no data generator
+google-genai
+python-dotenv
+pydantic
+pillow
+httpx
+fastapi
+uvicorn

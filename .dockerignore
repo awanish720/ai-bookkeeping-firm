@@ -1,0 +1,16 @@
+# Keep secrets, generated data, tests and local state out of the image
+.env
+.env.*
+.git
+.keploy-work
+keploy
+traces
+drafts
+*.db
+data/bills
+data/cache
+data/truth
+evals
+tests
+**/__pycache__
+.pytest_cache
