@@ -54,6 +54,7 @@ accountant approves        (nothing is ever filed)
 | Checks | `tools/validate.py`, `tools/gst_rates.py` | Deterministic validators and the local slab table (`data/gst_rates.json`) |
 | Repairs | `tools/normalize.py` | Safe GSTIN repairs; the client's own GSTIN is matched, suppliers never are |
 | Ledger | `tools/ledger.py` | SQLite: posted bills, review queue, failures; money stored as exact decimal text; a unique index blocks double-posting |
+| API | `app/api.py` | FastAPI: draft, review queue, approve/reject, check one bill without posting; optional `API_KEY` for POST |
 | Rate check | `tools/verify_rates.py` | Checks the slab table against an official government rate page through Olostep |
 | UI | `app/streamlit_app.py` | Draft, review queue (approve or reject, draft recalculates), live agent trace, owner summary, evals |
 | Synthetic data | `data/generate_bills.py` | Fixed-seed bills as images, ground-truth JSON, planted errors |
@@ -93,7 +94,32 @@ streamlit run app/streamlit_app.py           # the review UI
 python evals/run_evals.py --version v4       # score the agent against the ground truth
 pytest -q                                    # unit tests (no network, no API key needed)
 python -m tools.verify_rates                 # re-check the slab table against an official page via Olostep
+uvicorn app.api:app --port 8000              # the HTTP API; interactive docs at http://localhost:8000/docs
 ```
+
+**The API** (`app/api.py`): `GET /health`, `/months/{month}/summary`, `/months/{month}/draft`,
+`/months/{month}/bills`, `/months/{month}/review`; `POST /review/{id}/approve` and `/reject`; and
+`POST /bills/check?month=YYYY-MM` with raw image bytes, which reads and validates one bill and says what *would*
+happen without posting anything. Empty files and non-images get a 400, non-bills a 422, an AI outage a 503.
+No endpoint files anything. Set `API_KEY` in the environment and every `POST` then needs the header
+`X-API-Key`; without it the API is open, which is fine on a laptop and not on the internet.
+
+**Docker** (`Dockerfile`, API dependencies only; secrets are passed at run time, never baked in):
+```bash
+docker build -t bookkeeping-api .
+docker run -p 8000:8000 -v $PWD/.keploy-work:/data -e LEDGER_DB=/data/ledger.db bookkeeping-api
+```
+
+**Keploy API tests** (`keploy/test-set-0/`, 13 recorded cases, committed). The open-source Keploy build intercepts
+traffic with eBPF, which is Linux-only, so on macOS it records the API running in Docker: start Docker Desktop and
+install the Keploy CLI (see [keploy.io](https://keploy.io/docs/server/installation/)), then:
+```bash
+scripts/keploy.sh build      # image, keploy-network, debugfs volume
+scripts/keploy.sh test       # replay the recorded cases against a fresh container and a freshly seeded ledger
+scripts/keploy.sh record     # record a new test set (reads and guardrail errors only)
+```
+The seed ledger is rebuilt from the cached model reads, so replay needs no API key. The recorded cases cover reads
+and guardrail errors, which do not change the ledger; approve and reject are covered by `pytest`.
 
 Notes
 - **Cost and time.** A first full run makes about 60 Gemini calls (about 5 minutes on a free-tier key). Every
@@ -115,7 +141,9 @@ tools/    extract.py, validate.py, normalize.py, gst_rates.py, ledger.py, verify
 data/     generate_bills.py, truth/ (ground truth, committed), cache/ (model readings, committed),
           bills/ (generated images, git-ignored), gst_rates.json, client.json
 evals/    run_evals.py, results/ (one file per version)
-app/      streamlit_app.py
+app/      streamlit_app.py (UI), api.py (HTTP API)
+keploy/   recorded Keploy API test cases (test-set-0)
+scripts/  keploy.sh, api_traffic.sh
 tests/    pytest tests
 ```
 
@@ -198,7 +226,11 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   and saves the source URL, fetch date and any mismatches to `data/rate_sources.json`. It never sends anything
   about a business, person or GSTIN, and it is not used while processing bills. The tests run with a mocked
   Olostep response; a live check needs `OLOSTEP_API_KEY` in `.env`.
-- Keploy (API record/replay tests): planned, will be credited here when used.
+- [Keploy](https://keploy.io) (open-source API test tool, v3.7.42): records real HTTP calls to the API as test cases
+  and replays them against a fresh container. `scripts/keploy.sh` drives it; the 13 recorded cases are in
+  `keploy/test-set-0/`. It runs the API inside Docker on macOS. It records nothing about business data beyond the
+  synthetic ledger, and makes no outbound calls in the recorded cases.
+- [Docker](https://www.docker.com): runs the API in a container for Keploy and for deployment.
 
 **Reference material**
 - GST 2.0 rates (effective 22 Sep 2025) were checked against the GST Council FAQ and public news coverage. The GSTIN checksum algorithm is the standard published one. All shops, GSTINs, addresses and phone numbers in `data/` are generated and fictional.
@@ -221,6 +253,12 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   (`tools/verify_rates.py`) is implemented and tested with a mocked response; its first live run is still pending.
 - **Known blind spot.** An invalid GSTIN is caught by checksum only; a well-formed GSTIN of a business that does not
   exist would pass.
+- **API security.** There are no user accounts. Optional `API_KEY` protects the POST routes (approve, reject,
+  check) with a single shared key; the GET routes are always open. Put it behind real authentication before it
+  holds real data.
+- **Keploy coverage.** The recorded cases cover reads and guardrail errors only (13 cases). Anything that changes the
+  ledger, and the endpoint that calls the AI model, is tested with `pytest` and fakes instead, because their
+  results are not repeatable across replays. Recording on macOS needs Docker.
 - **The agent prepares; it never files.** Nothing is sent to any portal.
 
 ## Future work
@@ -229,5 +267,5 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - A stronger trigger for the second opinion: also use the main model on bills that still have reading problems
   after the sharpened re-read, since confidence alone did not predict misreads.
 - Real bill photos, more layouts, and a larger labelled test set.
-- FastAPI endpoints with Keploy record/replay tests, then deployment.
+- Deployment, with real authentication in front of the API.
 - Multi-month returns and a per-supplier master list for GSTIN suggestions (never auto-applied).
