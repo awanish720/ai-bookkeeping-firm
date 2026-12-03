@@ -79,5 +79,16 @@
     "type": "wrong_total",
     "printed_total": "1191.00",
     "correct_total": "1211.00"
+  },
+  "expected": {
+    "treatment": "output",
+    "flag": "required",
+    "reason": "printed total wrong; amounts use the correct line items",
+    "correct_taxable": "1156.93",
+    "correct_tax": {
+      "cgst": "27.03",
+      "sgst": "27.03",
+      "igst": "0.00"
+    }
   }
 }

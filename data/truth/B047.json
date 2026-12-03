@@ -75,5 +75,16 @@
     "round_off": "-0.02",
     "total": "9152.00"
   },
-  "planted_error": null
+  "planted_error": null,
+  "expected": {
+    "treatment": "input",
+    "flag": "none",
+    "reason": "clean bill, counted normally",
+    "correct_taxable": "8716.21",
+    "correct_tax": {
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "435.81"
+    }
+  }
 }

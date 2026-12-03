@@ -57,5 +57,16 @@
     "type": "invalid_gstin",
     "printed_gstin": "33AVPFG6455Z7ZI",
     "correct_gstin": "33AVPFG6455Z7ZR"
+  },
+  "expected": {
+    "treatment": "input_on_hold",
+    "flag": "required",
+    "reason": "supplier GSTIN invalid: no input credit, held for review",
+    "correct_taxable": "10418.14",
+    "correct_tax": {
+      "cgst": "260.45",
+      "sgst": "260.45",
+      "igst": "0.00"
+    }
   }
 }

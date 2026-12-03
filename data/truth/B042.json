@@ -56,5 +56,16 @@
   "planted_error": {
     "type": "duplicate",
     "duplicate_of": "B003"
+  },
+  "expected": {
+    "treatment": "excluded",
+    "flag": "required",
+    "reason": "duplicate of B003, counts once",
+    "correct_taxable": "1464.46",
+    "correct_tax": {
+      "cgst": "190.42",
+      "sgst": "190.42",
+      "igst": "0.00"
+    }
   }
 }

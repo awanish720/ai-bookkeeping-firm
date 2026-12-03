@@ -15,3 +15,6 @@ data/bills/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Agent run traces (JSON lines), regenerated every run
+traces/

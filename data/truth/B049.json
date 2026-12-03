@@ -57,5 +57,16 @@
     "type": "invalid_gstin",
     "printed_gstin": "33YYSHH0911J2ZL",
     "correct_gstin": "33YYSHH0911J2Z9"
+  },
+  "expected": {
+    "treatment": "input_on_hold",
+    "flag": "required",
+    "reason": "supplier GSTIN invalid: no input credit, held for review",
+    "correct_taxable": "1111.32",
+    "correct_tax": {
+      "cgst": "27.78",
+      "sgst": "27.78",
+      "igst": "0.00"
+    }
   }
 }

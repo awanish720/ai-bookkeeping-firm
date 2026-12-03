@@ -11,5 +11,28 @@
     "wrong_total": 3,
     "blurry": 2,
     "rotated": 2
+  },
+  "expected_draft": {
+    "output_tax": {
+      "cgst": "1028.09",
+      "sgst": "1028.09",
+      "igst": "0.00"
+    },
+    "itc_eligible": {
+      "cgst": "8072.20",
+      "sgst": "8072.20",
+      "igst": "3739.88"
+    },
+    "itc_on_hold": {
+      "cgst": "603.23",
+      "sgst": "603.23",
+      "igst": "0.00"
+    },
+    "net_payable": {
+      "cgst": "-7044.11",
+      "sgst": "-7044.11",
+      "igst": "-3739.88"
+    },
+    "note": "net per head = output - eligible ITC; negative means credit carried forward; no cross-head utilisation (simplified)"
   }
 }

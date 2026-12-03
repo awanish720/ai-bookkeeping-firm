@@ -54,8 +54,18 @@ Run on 60 synthetic bills for Nov 2026 (about 40 purchases, 20 sales) with 15 pl
 
 No numeric targets are set yet; the README reports whatever the runs give.
 
-## Open decisions
-- **Image defects:** for the 2 blurry and 2 rotated bills the data is correct. Proposal: count either a
-  correct extraction or a review flag as a pass.
-- **Expected GST payable:** the truth needs a rule for flagged bills (for example, invalid-GSTIN purchases
-  earn no input credit, duplicates count once). Decide before the GST engine is built.
+Image-defect bills (2 blurry, 2 rotated) pass on a correct extraction OR a review flag, and are reported
+as their own small group in the evals.
+
+## Expected GST payable (the rule the truth files encode)
+"Expected" means what the draft shows BEFORE the accountant acts. Per bill (`expected` in `data/truth/`):
+- **Duplicate:** counts once (the copy is excluded and flagged).
+- **Purchase with an invalid GSTIN:** no input tax credit; held for review.
+- **Bill charging an old 12%/28% rate:** no input credit; held for review. A *sale* with an old rate has
+  no credit to hold, so it counts in output tax at the correct slab and is flagged.
+- **Wrong total:** use the correct line-item amounts and flag the bill.
+- **Image-defect bills:** counted normally (the data on them is correct).
+- The draft also shows **credit on hold**, so the accountant sees what changes if they approve.
+
+Net payable is output tax minus eligible input credit per tax head (CGST, SGST, IGST); a negative figure is
+credit carried forward. The expected monthly figures are in `data/truth/_manifest.json` (`expected_draft`).

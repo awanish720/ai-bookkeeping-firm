@@ -472,6 +472,63 @@ def apply_image_defect(img: Image.Image, bill: Bill) -> Image.Image:
 TRUTH_DIR = Path(__file__).parent / "truth"   # committed to git: the evals need it
 
 
+def correct_tax(bill: Bill) -> dict:
+    """Tax per head recomputed from the line items at the CORRECT slabs. Only the
+    old_rate error changes a slab; every other bill's printed lines are right."""
+    fixed = {}
+    if bill.error and bill.error["type"] == "old_rate":
+        fixed[bill.error["line_index"]] = bill.error["correct_slab"]
+    cgst = sgst = igst = taxable = Decimal("0")
+    for n, l in enumerate(bill.lines):
+        item = next(i for i in CATALOGUE if i.name == l.item_name)
+        line = make_line(replace(item, slab=fixed.get(n, l.slab)), l.qty, l.rate, bill.interstate)
+        taxable, cgst, sgst, igst = taxable + line.taxable, cgst + line.cgst, sgst + line.sgst, igst + line.igst
+    return {"taxable": taxable, "cgst": cgst, "sgst": sgst, "igst": igst}
+
+
+def expected_for(bill: Bill) -> dict:
+    """What the agent's draft SHOULD do with this bill BEFORE the accountant acts
+    (the rule in SPEC.md, 'Expected GST payable').
+      treatment: output (sale tax) | input (purchase credit) | input_on_hold | excluded
+      flag:      required (must be in the review queue) | optional | none"""
+    kind = bill.error["type"] if bill.error else None
+    side = "output" if bill.kind == "sale" else "input"
+    treatment, flag, reason = side, "none", "clean bill, counted normally"
+    if kind == "duplicate":
+        treatment, flag, reason = "excluded", "required", f"duplicate of {bill.error['duplicate_of']}, counts once"
+    elif kind == "invalid_gstin":
+        treatment, flag, reason = "input_on_hold", "required", "supplier GSTIN invalid: no input credit, held for review"
+    elif kind == "old_rate":
+        if bill.kind == "purchase":
+            treatment = "input_on_hold"
+        flag, reason = "required", "old 12%/28% rate charged; amounts use the correct slab"
+    elif kind == "wrong_total":
+        flag, reason = "required", "printed total wrong; amounts use the correct line items"
+    elif kind in ("blurry", "rotated"):
+        flag, reason = "optional", "image damaged; correct extraction or a review flag both pass"
+    t = correct_tax(bill)
+    return {"treatment": treatment, "flag": flag, "reason": reason,
+            "correct_taxable": f"{t['taxable']:.2f}",
+            "correct_tax": {h: f"{t[h]:.2f}" for h in ("cgst", "sgst", "igst")}}
+
+
+def expected_draft(bills: list) -> dict:
+    """Expected monthly figures per tax head, summed from each bill's `expected` block."""
+    heads = ("cgst", "sgst", "igst")
+    total = {k: {h: Decimal("0") for h in heads} for k in ("output", "input", "input_on_hold")}
+    for b in bills:
+        e = expected_for(b)
+        if e["treatment"] in total:
+            for h in heads:
+                total[e["treatment"]][h] += Decimal(e["correct_tax"][h])
+    net = {h: total["output"][h] - total["input"][h] for h in heads}
+    fmt = lambda d: {h: f"{v:.2f}" for h, v in d.items()}
+    return {"output_tax": fmt(total["output"]), "itc_eligible": fmt(total["input"]),
+            "itc_on_hold": fmt(total["input_on_hold"]), "net_payable": fmt(net),
+            "note": "net per head = output - eligible ITC; negative means credit carried forward; "
+                    "no cross-head utilisation (simplified)"}
+
+
 def bill_to_truth(bill: Bill) -> dict:
     """Ground truth for one bill. Values are what is PRINTED (so extraction can be
     scored against them); `planted_error` holds what is CORRECT. Money is a string
@@ -494,6 +551,7 @@ def bill_to_truth(bill: Bill) -> dict:
                    "sgst": m(bill.sgst_total), "igst": m(bill.igst_total),
                    "round_off": f"{bill.round_off:+.2f}", "total": m(bill.total)},
         "planted_error": bill.error,
+        "expected": expected_for(bill),
     }
 
 
@@ -511,8 +569,11 @@ def write_dataset(bills: list) -> None:
     client = next(b.buyer for b in bills if b.kind == "purchase")   # the shop we keep books for
     manifest = {"seed": SEED, "month": f"{MONTH_YEAR}-{MONTH_NUM:02d}", "bills": len(bills),
                 "client": client.name, "client_gstin": client.gstin,
-                "planted_error_counts": ERROR_PLAN}
+                "planted_error_counts": ERROR_PLAN, "expected_draft": expected_draft(bills)}
     (TRUTH_DIR / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    # The client profile is an INPUT to the agent (who are we keeping books for), not truth.
+    profile = {"name": client.name, "gstin": client.gstin, "state_code": client.state_code}
+    (Path(__file__).parent / "client.json").write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
 
 
 def verify_dataset() -> None:
@@ -539,6 +600,11 @@ def verify_dataset() -> None:
         digest.update(p.read_bytes())
     print(f"\nWrote {len(pngs)} PNGs to {BILLS_DIR}")
     print(f"Wrote {len(jsons)} truth files to {TRUTH_DIR} (+ _manifest.json)")
+    manifest = json.loads((TRUTH_DIR / "_manifest.json").read_text(encoding="utf-8"))
+    d = manifest["expected_draft"]
+    print("Expected draft (before the accountant acts):")
+    for key in ("output_tax", "itc_eligible", "itc_on_hold", "net_payable"):
+        print(f"  {key:13} CGST {d[key]['cgst']:>10}  SGST {d[key]['sgst']:>10}  IGST {d[key]['igst']:>10}")
     print(f"Dataset fingerprint: {digest.hexdigest()[:16]}  (same on every run)")
     print("PASS: files on disk match the plan")
 

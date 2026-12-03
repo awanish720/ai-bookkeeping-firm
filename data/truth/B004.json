@@ -78,5 +78,16 @@
   "planted_error": {
     "type": "rotated",
     "angle": -10
+  },
+  "expected": {
+    "treatment": "input",
+    "flag": "optional",
+    "reason": "image damaged; correct extraction or a review flag both pass",
+    "correct_taxable": "11653.56",
+    "correct_tax": {
+      "cgst": "785.95",
+      "sgst": "785.95",
+      "igst": "0.00"
+    }
   }
 }

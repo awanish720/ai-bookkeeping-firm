@@ -71,5 +71,16 @@
     "printed_slab": 12,
     "correct_slab": 5,
     "correct_total": "667.00"
+  },
+  "expected": {
+    "treatment": "output",
+    "flag": "required",
+    "reason": "old 12%/28% rate charged; amounts use the correct slab",
+    "correct_taxable": "634.81",
+    "correct_tax": {
+      "cgst": "15.87",
+      "sgst": "15.87",
+      "igst": "0.00"
+    }
   }
 }
