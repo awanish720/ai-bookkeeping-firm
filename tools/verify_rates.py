@@ -1,4 +1,4 @@
-"""Check our local GST rate table against an OFFICIAL public rate page, fetched with Olostep.
+"""Check our local GST rate table against an official government rate page, fetched with Olostep.
 
     python -m tools.verify_rates [--url https://...gov.in/...]
 
@@ -26,7 +26,10 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 OLOSTEP_URL = "https://api.olostep.com/v1/scrapes"
-# Consolidated GST rate chart of goods (w.e.f. 22.09.2025), published by a state tax department.
+# Official state tax department compilation of GST rates (West Bengal Commercial Taxes Directorate): the
+# consolidated chart of goods w.e.f. 22.09.2025, compiled from the CBIC rate notifications. Marked "for reference only".
+SOURCE_DESCRIPTION = ("official state tax department compilation of GST rates (West Bengal Commercial Taxes "
+                      "Directorate), compiled from CBIC Notification 9/2025-Central Tax (Rate); not a CBIC page")
 DEFAULT_SOURCE = "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf"
 OFFICIAL_SUFFIXES = (".gov.in", ".nic.in")
 
@@ -119,7 +122,7 @@ def run(url: str = DEFAULT_SOURCE, out: Path = ROOT / "data" / "rate_sources.jso
     report = verify(table, text)
     if report["rows_parsed"] == 0:
         raise OlostepError("Fetched the page but found no rate rows in it; the format is not one this checker reads.")
-    record = {"source_url": url, "fetched_at": datetime.now().isoformat(timespec="seconds"),
+    record = {"source_url": url, "source_description": SOURCE_DESCRIPTION, "fetched_at": datetime.now().isoformat(timespec="seconds"),
               "fetched_via": "Olostep /v1/scrapes (markdown)", "olostep_scrape_id": scrape_id,
               "table_effective_from": table["effective_from"], "items_checked": len(report["results"]),
               "items_ok": sum(r["status"] == "ok" for r in report["results"]),

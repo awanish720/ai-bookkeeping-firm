@@ -96,6 +96,7 @@ def test_run_writes_the_source_report(tmp_path):
     out = tmp_path / "rate_sources.json"
     record = vr.run(GOV, out, table_file, client=mock_client(lambda r: ok_response()), api_key="k")
     saved = json.loads(out.read_text())
+    assert "state tax department compilation" in saved["source_description"]
     assert saved["source_url"] == GOV and saved["fetched_at"] and saved["olostep_scrape_id"] == "scrape_123"
     assert saved["items_checked"] == 5 and saved["items_ok"] == 3
     assert [m["item"] for m in saved["mismatches"]] == ["Chocolate Bar 40g"] and saved["not_found"] == ["Mystery Item"]
