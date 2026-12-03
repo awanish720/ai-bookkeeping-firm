@@ -28,6 +28,14 @@ class LLMError(Exception):
     """Something went wrong with the AI service. The message is safe to show a user."""
 
 
+class QuotaExhausted(LLMError):
+    """The DAILY free-tier quota is used up. Retrying today is pointless: stop and resume later."""
+
+
+def _is_daily_quota(e) -> bool:
+    return e.code == 429 and "perday" in str(e).lower().replace(" ", "").replace("_", "")
+
+
 @dataclass
 class LLMResult:
     text: str
@@ -114,6 +122,8 @@ def generate(contents, schema=None, system: Optional[str] = None, temperature: f
     except (httpx.TransportError, ConnectionError, TimeoutError):
         raise LLMError("Can't reach the AI service. Check the internet connection and try again.")
     except errors.APIError as e:
+        if _is_daily_quota(e):
+            raise QuotaExhausted("The daily AI quota is used up. Results so far are saved; run again later to resume.")
         if e.code in RETRYABLE:
             raise LLMError("The AI service is busy right now. Please try again in a minute.")
         if e.code in (401, 403):

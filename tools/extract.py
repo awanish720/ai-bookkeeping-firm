@@ -2,8 +2,11 @@
 
 The model only READS: it copies what is printed, even if the print is wrong. All checks
 and all arithmetic happen later in plain Python (tools/validate.py)."""
+import hashlib
 import io
+import json
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
@@ -65,6 +68,13 @@ class ExtractionResult:
     bill: ExtractedBill
     model: str
     duration_s: float
+    from_cache: bool = False
+
+
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
+# Changes whenever the prompt or the output schema changes, so old cached answers are not reused.
+PROMPT_VERSION = hashlib.sha256(
+    (SYSTEM_PROMPT + json.dumps(ExtractedBill.model_json_schema(), sort_keys=True)).encode()).hexdigest()[:12]
 
 
 def _load_image_bytes(path: Path) -> tuple:
@@ -98,3 +108,28 @@ def extract_bill(path) -> ExtractionResult:
     if not bill.is_bill:
         raise NotABillError(f"{path.name} does not look like a bill.")
     return ExtractionResult(bill, result.model, result.duration_s)
+
+
+def extract_bill_cached(path, cache_dir: Path = CACHE_DIR) -> ExtractionResult:
+    """Like extract_bill, but saves each answer to disk and reuses it on reruns.
+    A cached answer is used only if the image bytes AND the prompt version still match.
+    Failures are never cached. Cached answers hold the model's raw reading (before any repair)."""
+    path = Path(path)
+    cache_file = Path(cache_dir) / f"{path.stem}.json"
+    image_hash = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else ""
+    if cache_file.exists() and image_hash:
+        try:
+            saved = json.loads(cache_file.read_text())
+            if saved["image_sha256"] == image_hash and saved["prompt_version"] == PROMPT_VERSION:
+                return ExtractionResult(ExtractedBill.model_validate(saved["bill"]), saved["model"],
+                                        saved["duration_s"], from_cache=True)
+        except (ValueError, KeyError):
+            pass                                  # unreadable cache entry: just read the bill again
+    result = extract_bill(path)
+    Path(cache_dir).mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps({
+        "image": path.name, "image_sha256": image_hash, "prompt_version": PROMPT_VERSION,
+        "model": result.model, "duration_s": round(result.duration_s, 2),
+        "extracted_at": datetime.now().isoformat(timespec="seconds"),
+        "bill": result.bill.model_dump()}, indent=2) + "\n")
+    return result

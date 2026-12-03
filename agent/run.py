@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import threading
 import time
 from collections import Counter
@@ -17,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from agent import llm
-from tools.extract import ExtractError, extract_bill
+from tools.extract import ExtractError, extract_bill_cached
 from tools.ledger import Ledger
 from tools.normalize import normalize_bill
 from tools.validate import Issue, validate_bill
@@ -41,11 +42,22 @@ class Trace:
             f.write(json.dumps(event) + "\n")
 
 
-def extract_one(path: Path, trace: Trace):
-    """Worker: read one bill. Returns the ExtractionResult, or the exception (never raises)."""
+class NotProcessed(Exception):
+    """The run stopped (daily quota) before this bill was read. Not a failure: resume later."""
+
+
+def extract_one(path: Path, trace: Trace, stop: threading.Event):
+    """Worker: read one bill (from the cache if possible). Returns the ExtractionResult, or
+    the exception (never raises). After a daily-quota error the other workers stop quickly."""
     started = time.time()
+    if stop.is_set():
+        return NotProcessed("daily AI quota reached before this bill was read")
     try:
-        result = extract_bill(path)
+        result = extract_bill_cached(path)
+    except llm.QuotaExhausted as e:
+        stop.set()
+        trace.log(path.name, "extract", "extract_bill", "image", f"STOPPED: {e}", started)
+        return NotProcessed(str(e))
     except (ExtractError, llm.LLMError) as e:
         trace.log(path.name, "extract", "extract_bill", "image", f"FAILED: {e}", started)
         return e
@@ -56,13 +68,15 @@ def extract_one(path: Path, trace: Trace):
     b = result.bill
     trace.log(path.name, "extract", "extract_bill", "image",
               f"invoice {b.invoice_no}, {len(b.lines)} lines, total {b.total}, confidence {b.confidence}",
-              started, result.model)
+              started, result.model + (" (cache)" if result.from_cache else ""))
     return result
 
 
 def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, trace: Trace) -> dict:
     """Decide the fate of one bill: failed / flagged / posted. Runs in bill order."""
     name = path.name
+    if isinstance(outcome, NotProcessed):
+        return {"status": "not_processed"}
     if isinstance(outcome, Exception):
         ledger.record_failure(month, name, str(outcome))
         return {"status": "failed", "reason": str(outcome)}
@@ -107,17 +121,18 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
     print(f"Processing {len(images)} bills for {month} for {client['name']} ({workers} readers in parallel)...")
     run_started = time.time()
 
-    # Stage 1: reading is slow network I/O, so do it in parallel.
+    # Stage 1: reading is slow network I/O, so do it in parallel. Answers are cached on disk.
+    stop = threading.Event()
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        outcomes = list(pool.map(lambda p: extract_one(p, trace), images))
+        outcomes = list(pool.map(lambda p: extract_one(p, trace, stop), images))
 
     # A busy service fails some reads. Give those one more try, slowly, after a pause.
-    retry = [i for i, o in enumerate(outcomes) if isinstance(o, llm.LLMError)]
-    if retry:
+    retry = [i for i, o in enumerate(outcomes) if isinstance(o, llm.LLMError) and not isinstance(o, NotProcessed)]
+    if retry and not stop.is_set():
         print(f"{len(retry)} bills hit a busy AI service; retrying them once, one at a time...")
         time.sleep(15)
         for i in retry:
-            outcomes[i] = extract_one(images[i], trace)
+            outcomes[i] = extract_one(images[i], trace, stop)
 
     # Stage 2: decide in bill order, so a duplicate is always seen AFTER its original.
     results = [process_one(p, o, client, month, ledger, trace) for p, o in zip(images, outcomes)]
@@ -125,7 +140,9 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
     counts = ledger.counts(month)
     reasons = Counter(code for r in results for code in r.get("codes", []))
     models = Counter(o.model for o in outcomes if not isinstance(o, Exception))
-    failures = Counter(str(o) for o in outcomes if isinstance(o, Exception))
+    failures = Counter(str(o) for o in outcomes if isinstance(o, Exception) and not isinstance(o, NotProcessed))
+    not_processed = sum(isinstance(o, NotProcessed) for o in outcomes)
+    cached = sum(1 for o in outcomes if not isinstance(o, Exception) and o.from_cache)
     ledger.close()
 
     print(f"\nposted: {counts['posted']}   flagged: {counts['flagged']}   failed: {counts['failed']}"
@@ -136,9 +153,13 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
         print(f"failed x{n}: {reason}")
     if models:
         print("models used: " + ", ".join(f"{m} x{n}" for m, n in models.items()))
-    print(f"time: {time.time() - run_started:.0f}s   trace: {trace.path.relative_to(ROOT)}")
+    print(f"time: {time.time() - run_started:.0f}s   read from cache: {cached}   trace: {trace.path.relative_to(ROOT)}")
+    if not_processed:
+        print(f"STOPPED EARLY: the daily AI quota is used up. {not_processed} bills were not read yet; "
+              f"everything read so far is cached. Run the same command later to resume.")
     print("Nothing was filed. Flagged bills wait in the review queue for a human.")
-    return {"counts": counts, "reasons": dict(reasons), "results": results}
+    return {"counts": counts, "reasons": dict(reasons), "results": results, "images": images,
+            "outcomes": outcomes, "not_processed": not_processed}
 
 
 def main() -> None:
@@ -150,7 +171,9 @@ def main() -> None:
     args = parser.parse_args()
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month):
         raise SystemExit("--month must look like 2026-11")
-    run(args.month, args.bills_dir, args.workers, args.limit)
+    summary = run(args.month, args.bills_dir, args.workers, args.limit)
+    if summary["not_processed"]:
+        sys.exit(2)          # partial run: lets scripts tell "stopped early" from "finished"
 
 
 if __name__ == "__main__":

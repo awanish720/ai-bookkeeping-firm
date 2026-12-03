@@ -25,8 +25,8 @@ class FakeClient:
         return FakeResponse(outcome)
 
 
-def api_error(code):
-    return errors.APIError(code, {"error": {"message": "boom", "status": "X"}})
+def api_error(code, message="boom"):
+    return errors.APIError(code, {"error": {"message": message, "status": "X"}})
 
 
 @pytest.fixture(autouse=True)
@@ -77,3 +77,18 @@ def test_circuit_breaker_skips_sick_main_model_for_next_calls():
     llm.generate("one")      # main fails, fallback answers, breaker opens
     llm.generate("two")      # goes straight to the fallback
     assert fake.calls == ["main-model", "backup-model", "backup-model"]
+
+
+def test_daily_quota_is_reported_as_quota_exhausted_so_runs_can_stop_cleanly():
+    daily = "Quota exceeded for metric GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+    llm.set_client(FakeClient({"main-model": api_error(429, daily), "backup-model": api_error(429, daily)}))
+    with pytest.raises(llm.QuotaExhausted):
+        llm.generate("hi")
+
+
+def test_per_minute_limit_is_just_busy_not_quota_exhausted():
+    minute = "Quota exceeded for metric GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    llm.set_client(FakeClient({"main-model": api_error(429, minute), "backup-model": api_error(429, minute)}))
+    with pytest.raises(llm.LLMError) as exc:
+        llm.generate("hi")
+    assert not isinstance(exc.value, llm.QuotaExhausted)
