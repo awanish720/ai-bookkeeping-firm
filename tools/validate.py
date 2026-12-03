@@ -132,17 +132,20 @@ def money(x: Decimal) -> Decimal:
     return x.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
-def recompute_tax(bill: ExtractedBill, interstate: bool) -> dict:
-    """Tax per head from the line amounts and printed slabs, rounded per line like an invoice."""
+def tax_for_lines(lines: list, interstate: bool) -> dict:
+    """Tax per head from [(amount, slab_percent), ...], rounded per line like an invoice."""
     cgst = sgst = igst = Decimal("0")
-    for l in bill.lines:
-        amount = D(l.amount)
+    for amount, slab in lines:
         if interstate:
-            igst += money(amount * l.gst_rate / 100)
+            igst += money(amount * slab / 100)
         else:
-            half = money(amount * Decimal(l.gst_rate) / 200)
+            half = money(amount * Decimal(slab) / 200)
             cgst, sgst = cgst + half, sgst + half
     return {"cgst": cgst, "sgst": sgst, "igst": igst}
+
+
+def recompute_tax(bill: ExtractedBill, interstate: bool) -> dict:
+    return tax_for_lines([(D(l.amount), l.gst_rate) for l in bill.lines], interstate)
 
 
 def check_arithmetic(bill: ExtractedBill, interstate: bool) -> list:

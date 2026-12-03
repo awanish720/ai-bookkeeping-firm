@@ -122,3 +122,22 @@ class Ledger:
         """Exact sum of grand totals for one kind (used in tests and the run summary)."""
         rows = self.db.execute("SELECT total FROM posted_bills WHERE run_month = ? AND kind = ?", (month, kind))
         return sum((Decimal(r[0]) for r in rows), Decimal("0"))
+
+    def posted_bills(self, month: str) -> list:
+        """Posted bills with their lines as [(amount, slab)], for the GST engine."""
+        out = []
+        rows = self.db.execute("SELECT id, source_image, kind, invoice_no, seller_gstin, buyer_gstin "
+                               "FROM posted_bills WHERE run_month = ? ORDER BY source_image", (month,)).fetchall()
+        for bill_id, image, kind, invoice_no, seller, buyer in rows:
+            lines = [(Decimal(a), int(g)) for a, g in self.db.execute(
+                "SELECT amount, gst_rate FROM posted_lines WHERE bill_id = ?", (bill_id,))]
+            out.append({"image": image, "kind": kind, "invoice_no": invoice_no,
+                        "seller_gstin": seller, "buyer_gstin": buyer, "lines": lines})
+        return out
+
+    def review_items(self, month: str) -> list:
+        """Review-queue entries (pending only) with reasons and the extracted bill JSON."""
+        rows = self.db.execute("SELECT id, source_image, kind, reason_codes, reasons, payload FROM review_queue "
+                               "WHERE run_month = ? AND status = 'pending' ORDER BY source_image", (month,))
+        return [{"id": i, "image": img, "kind": kind, "codes": json.loads(codes),
+                 "reasons": json.loads(reasons), "payload": payload} for i, img, kind, codes, reasons, payload in rows]

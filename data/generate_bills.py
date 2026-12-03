@@ -555,6 +555,21 @@ def bill_to_truth(bill: Bill) -> dict:
     }
 
 
+def write_rate_table() -> None:
+    """data/gst_rates.json: the slab table the agent consults (current/retired slabs plus the
+    correct slab per item). Items come from CATALOGUE, whose slabs were checked against the
+    consolidated rate chart. A test keeps this file and CATALOGUE in sync."""
+    table = {
+        "effective_from": "2025-09-22",
+        "current_slabs": list(VALID_SLABS),
+        "retired_slabs": [12, 28],
+        "source": "Consolidated GST Rate Chart of Goods, w.e.f. 22.09.2025 (CBIC Notification "
+                  "9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time).",
+        "items": {i.name: i.slab for i in CATALOGUE},
+    }
+    (Path(__file__).parent / "gst_rates.json").write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
+
+
 def write_dataset(bills: list) -> None:
     """Write one PNG and one truth JSON per bill, plus a manifest. Old files are
     removed first so a changed plan can never leave stale files behind."""
@@ -571,6 +586,7 @@ def write_dataset(bills: list) -> None:
                 "client": client.name, "client_gstin": client.gstin,
                 "planted_error_counts": ERROR_PLAN, "expected_draft": expected_draft(bills)}
     (TRUTH_DIR / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    write_rate_table()
     # The client profile is an INPUT to the agent (who are we keeping books for), not truth.
     profile = {"name": client.name, "gstin": client.gstin, "state_code": client.state_code}
     (Path(__file__).parent / "client.json").write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")

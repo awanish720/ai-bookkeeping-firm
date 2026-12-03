@@ -18,3 +18,4 @@ data/bills/
 
 # Agent run traces (JSON lines), regenerated every run
 traces/
+drafts/

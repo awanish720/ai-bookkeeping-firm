@@ -1,6 +1,44 @@
 {
   "effective_from": "2025-09-22",
-  "current_slabs": [0, 5, 18, 40],
-  "retired_slabs": [12, 28],
-  "source": "Consolidated GST Rate Chart of Goods, w.e.f. 22.09.2025 (CBIC Notification 9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time)."
+  "current_slabs": [
+    0,
+    5,
+    18,
+    40
+  ],
+  "retired_slabs": [
+    12,
+    28
+  ],
+  "source": "Consolidated GST Rate Chart of Goods, w.e.f. 22.09.2025 (CBIC Notification 9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time).",
+  "items": {
+    "Ponni Rice": 5,
+    "Toor Dal": 5,
+    "Moong Dal": 5,
+    "Wheat Atta": 5,
+    "Sugar": 5,
+    "Iodised Salt 1kg": 0,
+    "Sunflower Oil 1L": 5,
+    "Groundnut Oil 1L": 5,
+    "Turmeric Powder 100g": 5,
+    "Red Chilli Powder 100g": 5,
+    "UHT Milk 1L": 0,
+    "Paneer 200g": 0,
+    "Ghee 500ml": 5,
+    "Butter 100g": 5,
+    "Glucose Biscuits 150g": 5,
+    "Cream Biscuits 100g": 5,
+    "Mixture Namkeen 200g": 5,
+    "Chocolate Bar 40g": 5,
+    "Tea Powder 250g": 5,
+    "Filter Coffee Powder 200g": 5,
+    "Toilet Soap 100g": 5,
+    "Toothpaste 150g": 5,
+    "Shampoo 180ml": 5,
+    "Detergent Powder 1kg": 18,
+    "Dishwash Liquid 500ml": 18,
+    "Floor Cleaner 1L": 18,
+    "Cola Soft Drink 750ml": 40,
+    "Orange Aerated Drink 600ml": 40
+  }
 }

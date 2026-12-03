@@ -27,3 +27,12 @@ def is_current_slab(percent: int) -> bool:
 def is_retired_slab(percent: int, on: date) -> bool:
     """True if `percent` was abolished and the bill is dated on/after the change."""
     return percent in load_rates()["retired_slabs"] and on >= effective_from()
+
+
+def lookup_slab(item_name: str):
+    """Correct current slab for a known item (matched ignoring case and extra spaces), else None."""
+    wanted = " ".join(item_name.lower().split())
+    for name, slab in load_rates().get("items", {}).items():
+        if " ".join(name.lower().split()) == wanted:
+            return slab
+    return None
