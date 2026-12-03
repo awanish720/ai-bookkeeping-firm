@@ -28,8 +28,14 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - [pytest](https://pypi.org/project/pytest/): unit tests.
 - Python standard library: `decimal`, `random`, `json`, `dataclasses`, `sqlite3` and others.
 
-**Partner tools** (planned, will be credited here when used)
-- Keploy (API record/replay tests) and Olostep (fetching public GST rate pages).
+**Partner tools**
+- [Olostep](https://www.olostep.com) (web scraping API): `tools/verify_rates.py` sends Olostep the URL of an
+  official public GST rate chart (only `https://*.gov.in` / `*.nic.in` pages are allowed) and gets the page text
+  back. It then checks every item in `data/gst_rates.json` against the chart's rates for that item's HSN heading
+  and saves the source URL, fetch date and any mismatches to `data/rate_sources.json`. It never sends anything
+  about a business, person or GSTIN, and it is not used while processing bills. The tests run with a mocked
+  Olostep response; a live check needs `OLOSTEP_API_KEY` in `.env`.
+- Keploy (API record/replay tests): planned, will be credited here when used.
 
 **Reference material**
 - GST 2.0 rates (effective 22 Sep 2025) were checked against the GST Council FAQ and public news coverage. The GSTIN checksum algorithm is the standard published one. All shops, GSTINs, addresses and phone numbers in `data/` are generated and fictional.

@@ -29,10 +29,15 @@ def is_retired_slab(percent: int, on: date) -> bool:
     return percent in load_rates()["retired_slabs"] and on >= effective_from()
 
 
+def _find_item(item_name: str):
+    wanted = " ".join(item_name.lower().split())
+    for name, info in load_rates().get("items", {}).items():
+        if " ".join(name.lower().split()) == wanted:
+            return info
+    return None
+
+
 def lookup_slab(item_name: str):
     """Correct current slab for a known item (matched ignoring case and extra spaces), else None."""
-    wanted = " ".join(item_name.lower().split())
-    for name, slab in load_rates().get("items", {}).items():
-        if " ".join(name.lower().split()) == wanted:
-            return slab
-    return None
+    info = _find_item(item_name)
+    return info["slab"] if info else None

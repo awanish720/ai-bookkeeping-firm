@@ -204,6 +204,20 @@ CATALOGUE = [
     Item("Orange Aerated Drink 600ml", "bottle", "cold_drinks", 25, 35, 40), # confirmed
 ]
 
+# 4-digit HSN heading of each item, used only to look the item up in the official rate chart
+# (tools/verify_rates.py). Headings were read from the same consolidated chart as the slabs.
+ITEM_HSN = {
+    "Ponni Rice": "1006", "Toor Dal": "0713", "Moong Dal": "0713", "Wheat Atta": "1101",
+    "Sugar": "1701", "Iodised Salt 1kg": "2501", "Sunflower Oil 1L": "1512", "Groundnut Oil 1L": "1508",
+    "Turmeric Powder 100g": "0910", "Red Chilli Powder 100g": "0904", "UHT Milk 1L": "0401",
+    "Paneer 200g": "0406", "Ghee 500ml": "0405", "Butter 100g": "0405", "Glucose Biscuits 150g": "1905",
+    "Cream Biscuits 100g": "1905", "Mixture Namkeen 200g": "2106", "Chocolate Bar 40g": "1806",
+    "Tea Powder 250g": "0902", "Filter Coffee Powder 200g": "0901", "Toilet Soap 100g": "3401",
+    "Toothpaste 150g": "3306", "Shampoo 180ml": "3305", "Detergent Powder 1kg": "3402",
+    "Dishwash Liquid 500ml": "3402", "Floor Cleaner 1L": "3402", "Cola Soft Drink 750ml": "2202",
+    "Orange Aerated Drink 600ml": "2202",
+}
+
 # Which categories each supplier sells (keyed by supplier name from SUPPLIERS).
 SUPPLIER_CATEGORIES = {
     "Kaveri Wholesale Traders": ["dairy", "snacks", "personal_care"],
@@ -605,7 +619,7 @@ def write_rate_table() -> None:
         "retired_slabs": [12, 28],
         "source": "Consolidated GST Rate Chart of Goods, w.e.f. 22.09.2025 (CBIC Notification "
                   "9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time).",
-        "items": {i.name: i.slab for i in CATALOGUE},
+        "items": {i.name: {"slab": i.slab, "hsn": ITEM_HSN[i.name]} for i in CATALOGUE},
     }
     (Path(__file__).parent / "gst_rates.json").write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
 
@@ -844,6 +858,7 @@ def _check_catalogue() -> None:
     assert len(set(names)) == len(names), "duplicate item name"
     assert all(i.slab in VALID_SLABS for i in CATALOGUE), "item with a slab that no longer exists"
     assert all(0 < i.price_min <= i.price_max for i in CATALOGUE), "bad price range"
+    assert set(ITEM_HSN) == set(names), "every catalogue item needs exactly one HSN heading"
     # Every supplier name used in the map must exist, and every category must have a seller.
     supplier_names = {name for name, _, _ in SUPPLIERS}
     assert set(SUPPLIER_CATEGORIES) == supplier_names, "supplier/category map mismatch"

@@ -12,33 +12,117 @@
   ],
   "source": "Consolidated GST Rate Chart of Goods, w.e.f. 22.09.2025 (CBIC Notification 9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time).",
   "items": {
-    "Ponni Rice": 5,
-    "Toor Dal": 5,
-    "Moong Dal": 5,
-    "Wheat Atta": 5,
-    "Sugar": 5,
-    "Iodised Salt 1kg": 0,
-    "Sunflower Oil 1L": 5,
-    "Groundnut Oil 1L": 5,
-    "Turmeric Powder 100g": 5,
-    "Red Chilli Powder 100g": 5,
-    "UHT Milk 1L": 0,
-    "Paneer 200g": 0,
-    "Ghee 500ml": 5,
-    "Butter 100g": 5,
-    "Glucose Biscuits 150g": 5,
-    "Cream Biscuits 100g": 5,
-    "Mixture Namkeen 200g": 5,
-    "Chocolate Bar 40g": 5,
-    "Tea Powder 250g": 5,
-    "Filter Coffee Powder 200g": 5,
-    "Toilet Soap 100g": 5,
-    "Toothpaste 150g": 5,
-    "Shampoo 180ml": 5,
-    "Detergent Powder 1kg": 18,
-    "Dishwash Liquid 500ml": 18,
-    "Floor Cleaner 1L": 18,
-    "Cola Soft Drink 750ml": 40,
-    "Orange Aerated Drink 600ml": 40
+    "Ponni Rice": {
+      "slab": 5,
+      "hsn": "1006"
+    },
+    "Toor Dal": {
+      "slab": 5,
+      "hsn": "0713"
+    },
+    "Moong Dal": {
+      "slab": 5,
+      "hsn": "0713"
+    },
+    "Wheat Atta": {
+      "slab": 5,
+      "hsn": "1101"
+    },
+    "Sugar": {
+      "slab": 5,
+      "hsn": "1701"
+    },
+    "Iodised Salt 1kg": {
+      "slab": 0,
+      "hsn": "2501"
+    },
+    "Sunflower Oil 1L": {
+      "slab": 5,
+      "hsn": "1512"
+    },
+    "Groundnut Oil 1L": {
+      "slab": 5,
+      "hsn": "1508"
+    },
+    "Turmeric Powder 100g": {
+      "slab": 5,
+      "hsn": "0910"
+    },
+    "Red Chilli Powder 100g": {
+      "slab": 5,
+      "hsn": "0904"
+    },
+    "UHT Milk 1L": {
+      "slab": 0,
+      "hsn": "0401"
+    },
+    "Paneer 200g": {
+      "slab": 0,
+      "hsn": "0406"
+    },
+    "Ghee 500ml": {
+      "slab": 5,
+      "hsn": "0405"
+    },
+    "Butter 100g": {
+      "slab": 5,
+      "hsn": "0405"
+    },
+    "Glucose Biscuits 150g": {
+      "slab": 5,
+      "hsn": "1905"
+    },
+    "Cream Biscuits 100g": {
+      "slab": 5,
+      "hsn": "1905"
+    },
+    "Mixture Namkeen 200g": {
+      "slab": 5,
+      "hsn": "2106"
+    },
+    "Chocolate Bar 40g": {
+      "slab": 5,
+      "hsn": "1806"
+    },
+    "Tea Powder 250g": {
+      "slab": 5,
+      "hsn": "0902"
+    },
+    "Filter Coffee Powder 200g": {
+      "slab": 5,
+      "hsn": "0901"
+    },
+    "Toilet Soap 100g": {
+      "slab": 5,
+      "hsn": "3401"
+    },
+    "Toothpaste 150g": {
+      "slab": 5,
+      "hsn": "3306"
+    },
+    "Shampoo 180ml": {
+      "slab": 5,
+      "hsn": "3305"
+    },
+    "Detergent Powder 1kg": {
+      "slab": 18,
+      "hsn": "3402"
+    },
+    "Dishwash Liquid 500ml": {
+      "slab": 18,
+      "hsn": "3402"
+    },
+    "Floor Cleaner 1L": {
+      "slab": 18,
+      "hsn": "3402"
+    },
+    "Cola Soft Drink 750ml": {
+      "slab": 40,
+      "hsn": "2202"
+    },
+    "Orange Aerated Drink 600ml": {
+      "slab": 40,
+      "hsn": "2202"
+    }
   }
 }
