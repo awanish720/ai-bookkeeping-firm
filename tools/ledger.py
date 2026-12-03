@@ -175,3 +175,12 @@ class Ledger:
         rows = self.db.execute("SELECT id, source_image, status, reason_codes FROM review_queue "
                                "WHERE run_month = ? AND status != 'pending' ORDER BY id", (month,))
         return [{"id": i, "image": img, "status": st, "codes": json.loads(codes)} for i, img, st, codes in rows]
+
+    def posted_summary(self, month: str) -> list:
+        """One row per posted bill, for lists (the API and UI). Money as text, exactly as stored."""
+        rows = self.db.execute(
+            "SELECT id, source_image, kind, invoice_no, bill_date, seller_name, seller_gstin, buyer_name, "
+            "buyer_gstin, total FROM posted_bills WHERE run_month = ? ORDER BY source_image", (month,))
+        keys = ("id", "image", "kind", "invoice_no", "date", "seller_name", "seller_gstin",
+                "buyer_name", "buyer_gstin", "total")
+        return [dict(zip(keys, r)) for r in rows]
