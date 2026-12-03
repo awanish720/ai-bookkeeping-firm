@@ -42,6 +42,46 @@ class Trace:
             f.write(json.dumps(event) + "\n")
 
 
+# Problems that usually mean "the model misread the picture", as opposed to "the bill itself is wrong".
+READING_CODES = {"gstin_seller_invalid", "gstin_seller_missing", "gstin_buyer_invalid", "not_client_bill",
+                 "date_unreadable", "date_out_of_month"}
+
+
+def reading_problems(bill, client: dict, month: str) -> set:
+    """Reading-type issues a bill would have, judged on a repaired copy (no ledger needed)."""
+    copy = bill.model_copy(deep=True)
+    normalize_bill(copy, client["gstin"])
+    return {i.code for i in validate_bill(copy, client, month).issues} & READING_CODES
+
+
+def second_look(path: Path, outcome, client: dict, month: str, trace: Trace, stop: threading.Event):
+    """If a bill has reading-type problems, read it again from a sharpened, enlarged copy and keep
+    the new reading ONLY if it has strictly fewer reading problems. A bill that is genuinely wrong
+    (e.g. a printed GSTIN with a bad checksum) reads the same again, so it is not 'fixed' and still
+    goes to review. Returns (outcome, tried, improved)."""
+    if isinstance(outcome, Exception) or stop.is_set():
+        return outcome, False, False
+    before = reading_problems(outcome.bill, client, month)
+    if not before:
+        return outcome, False, False
+    started = time.time()
+    try:
+        retry = extract_bill_cached(path, enhanced=True)
+    except llm.QuotaExhausted:
+        stop.set()
+        return outcome, True, False
+    except (ExtractError, llm.LLMError):
+        trace.log(path.name, "second_look", "extract_bill(enhanced)", ", ".join(sorted(before)),
+                  "retry failed; keeping the first reading", started)
+        return outcome, True, False
+    after = reading_problems(retry.bill, client, month)
+    improved = len(after) < len(before)
+    trace.log(path.name, "second_look", "extract_bill(enhanced)", "sharpened 2x copy; problems before: " + ", ".join(sorted(before)),
+              f"problems after: {', '.join(sorted(after)) or 'none'} -> " + ("kept the new reading" if improved else "kept the first reading"),
+              started, retry.model + (" (cache)" if retry.from_cache else ""))
+    return (retry if improved else outcome), True, improved
+
+
 class NotProcessed(Exception):
     """The run stopped (daily quota) before this bill was read. Not a failure: resume later."""
 
@@ -134,6 +174,12 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
         for i in retry:
             outcomes[i] = extract_one(images[i], trace, stop)
 
+    # A second look at bills the model seems to have misread (blur, small print, a dropped digit).
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        looked = list(pool.map(lambda a: second_look(a[0], a[1], client, month, trace, stop), zip(images, outcomes)))
+    outcomes = [o for o, _, _ in looked]
+    tried, improved = sum(t for _, t, _ in looked), sum(i for _, _, i in looked)
+
     # Stage 2: decide in bill order, so a duplicate is always seen AFTER its original.
     results = [process_one(p, o, client, month, ledger, trace) for p, o in zip(images, outcomes)]
 
@@ -151,6 +197,8 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
         print("flag reasons: " + ", ".join(f"{c} x{n}" for c, n in reasons.most_common()))
     for reason, n in failures.most_common(3):
         print(f"failed x{n}: {reason}")
+    if tried:
+        print(f"second look (sharpened re-read): tried {tried} bills, improved {improved}")
     if models:
         print("models used: " + ", ".join(f"{m} x{n}" for m, n in models.items()))
     print(f"time: {time.time() - run_started:.0f}s   read from cache: {cached}   trace: {trace.path.relative_to(ROOT)}")
@@ -159,7 +207,8 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None)
               f"everything read so far is cached. Run the same command later to resume.")
     print("Nothing was filed. Flagged bills wait in the review queue for a human.")
     return {"counts": counts, "reasons": dict(reasons), "results": results, "images": images,
-            "outcomes": outcomes, "not_processed": not_processed}
+            "outcomes": outcomes, "not_processed": not_processed,
+            "second_look": {"tried": tried, "improved": improved}}
 
 
 def main() -> None:

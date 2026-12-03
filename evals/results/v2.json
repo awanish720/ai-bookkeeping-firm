@@ -1,0 +1,800 @@
+{
+  "metrics": {
+    "field_accuracy_raw_pct": 99.3,
+    "field_accuracy_final_pct": 99.8,
+    "bills_fully_correct": 58,
+    "gst_payable_exact_match": false,
+    "gst_payable_gap_rupees": "509.30",
+    "data_errors_caught": "11/11",
+    "data_error_catch_pct": 100.0,
+    "data_error_right_reason_pct": 100.0,
+    "image_defect_pass": "4/4",
+    "image_defect_pass_pct": 100.0,
+    "planted_15_pass": "15/15",
+    "false_flag_pct": 0.0,
+    "false_flags": "0/45",
+    "review_rate_pct": 21.7,
+    "failed_bills": 0,
+    "avg_latency_s": 5.91
+  },
+  "failure_causes": [
+    {
+      "cause": "GST draft: blurry bill expected 'output' but draft has 'unresolved' [B009, B046]; misread fields: seller_gstin x2, date x1, buyer_gstin x1",
+      "count": 2,
+      "tax_at_stake_rs": "509.30"
+    }
+  ],
+  "details": {
+    "false_flags": [],
+    "missed": [],
+    "gst_mismatch": {
+      "output_tax": {
+        "cgst": [
+          "7958.28",
+          "8212.93"
+        ],
+        "sgst": [
+          "7958.28",
+          "8212.93"
+        ]
+      },
+      "net_payable": {
+        "cgst": [
+          "1842.35",
+          "2097.00"
+        ],
+        "sgst": [
+          "4992.75",
+          "5247.40"
+        ]
+      }
+    },
+    "field_errors_final": {
+      "seller_gstin": 2,
+      "date": 1,
+      "buyer_gstin": 1
+    },
+    "silent_misreads_posted": {},
+    "per_bill": [
+      {
+        "bill_id": "B001",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B002",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B003",
+        "planted": "invalid_gstin",
+        "status": "flagged",
+        "codes": [
+          "gstin_seller_invalid"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B004",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B005",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B006",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B007",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B008",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B009",
+        "planted": "blurry",
+        "status": "flagged",
+        "codes": [
+          "gstin_seller_invalid",
+          "not_client_bill"
+        ],
+        "fields_wrong": [
+          "seller_gstin"
+        ],
+        "fields_correct": 26,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B010",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B011",
+        "planted": "old_rate",
+        "status": "flagged",
+        "codes": [
+          "old_rate"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B012",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B013",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B014",
+        "planted": "wrong_total",
+        "status": "flagged",
+        "codes": [
+          "total_mismatch"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B015",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B016",
+        "planted": "old_rate",
+        "status": "flagged",
+        "codes": [
+          "old_rate"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B017",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B018",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B019",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B020",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B021",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B022",
+        "planted": "rotated",
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B023",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B024",
+        "planted": "rotated",
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B025",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B026",
+        "planted": "duplicate",
+        "status": "flagged",
+        "codes": [
+          "duplicate"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B027",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B028",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B029",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B030",
+        "planted": "invalid_gstin",
+        "status": "flagged",
+        "codes": [
+          "gstin_seller_invalid"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B031",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B032",
+        "planted": "wrong_total",
+        "status": "flagged",
+        "codes": [
+          "total_mismatch"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B033",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B034",
+        "planted": "invalid_gstin",
+        "status": "flagged",
+        "codes": [
+          "gstin_seller_invalid"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B035",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B036",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B037",
+        "planted": "wrong_total",
+        "status": "flagged",
+        "codes": [
+          "total_mismatch"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B038",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B039",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B040",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B041",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B042",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B043",
+        "planted": "duplicate",
+        "status": "flagged",
+        "codes": [
+          "duplicate"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B044",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B045",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B046",
+        "planted": "blurry",
+        "status": "flagged",
+        "codes": [
+          "gstin_seller_invalid",
+          "gstin_buyer_invalid",
+          "not_client_bill",
+          "date_out_of_month"
+        ],
+        "fields_wrong": [
+          "date",
+          "seller_gstin",
+          "buyer_gstin"
+        ],
+        "fields_correct": 19,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B047",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      },
+      {
+        "bill_id": "B048",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B049",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B050",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B051",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B052",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B053",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B054",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 32,
+        "fields_total": 32
+      },
+      {
+        "bill_id": "B055",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 27,
+        "fields_total": 27
+      },
+      {
+        "bill_id": "B056",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B057",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B058",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 37,
+        "fields_total": 37
+      },
+      {
+        "bill_id": "B059",
+        "planted": "old_rate",
+        "status": "flagged",
+        "codes": [
+          "old_rate"
+        ],
+        "fields_wrong": [],
+        "fields_correct": 42,
+        "fields_total": 42
+      },
+      {
+        "bill_id": "B060",
+        "planted": null,
+        "status": "posted",
+        "codes": [],
+        "fields_wrong": [],
+        "fields_correct": 22,
+        "fields_total": 22
+      }
+    ]
+  },
+  "draft": {
+    "label": "Draft for accountant approval",
+    "month": "2026-11",
+    "client": "Sri Anjali Provision Stores",
+    "client_gstin": "33KQQPH9986Z9ZK",
+    "outward_taxable_value": "196523.89",
+    "output_tax": {
+      "cgst": "7958.28",
+      "sgst": "7958.28",
+      "igst": "0.00"
+    },
+    "itc_eligible": {
+      "cgst": "2965.53",
+      "sgst": "2965.53",
+      "igst": "3150.40"
+    },
+    "itc_on_hold": {
+      "cgst": "936.68",
+      "sgst": "936.68",
+      "igst": "0.00"
+    },
+    "net_payable": {
+      "cgst": "1842.35",
+      "sgst": "4992.75",
+      "igst": "0.00"
+    },
+    "credit_carried_forward": {
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "0.00"
+    },
+    "itc_utilised": {
+      "cgst": {
+        "cgst": "2965.53",
+        "sgst": "0.00",
+        "igst": "0.00"
+      },
+      "sgst": {
+        "cgst": "0.00",
+        "sgst": "2965.53",
+        "igst": "0.00"
+      },
+      "igst": {
+        "cgst": "3150.40",
+        "sgst": "0.00",
+        "igst": "0.00"
+      }
+    },
+    "net_if_held_credit_approved": {
+      "cgst": "905.67",
+      "sgst": "4056.07",
+      "igst": "0.00"
+    },
+    "bill_counts": {
+      "sales": 18,
+      "purchases": 34,
+      "credit_on_hold": 4,
+      "duplicates_excluded": 2,
+      "pending_not_in_figures": 2
+    },
+    "bill_treatments": {
+      "B001.png": "output",
+      "B002.png": "output",
+      "B004.png": "input",
+      "B005.png": "input",
+      "B006.png": "output",
+      "B007.png": "input",
+      "B008.png": "output",
+      "B010.png": "output",
+      "B012.png": "input",
+      "B013.png": "input",
+      "B015.png": "output",
+      "B017.png": "input",
+      "B018.png": "input",
+      "B019.png": "input",
+      "B020.png": "input",
+      "B021.png": "input",
+      "B022.png": "output",
+      "B023.png": "input",
+      "B024.png": "output",
+      "B025.png": "input",
+      "B027.png": "input",
+      "B028.png": "output",
+      "B029.png": "input",
+      "B031.png": "input",
+      "B033.png": "input",
+      "B035.png": "input",
+      "B036.png": "output",
+      "B038.png": "input",
+      "B039.png": "input",
+      "B040.png": "input",
+      "B041.png": "input",
+      "B042.png": "input",
+      "B044.png": "input",
+      "B045.png": "input",
+      "B047.png": "input",
+      "B048.png": "input",
+      "B049.png": "input",
+      "B050.png": "input",
+      "B051.png": "input",
+      "B052.png": "output",
+      "B053.png": "input",
+      "B054.png": "input",
+      "B055.png": "input",
+      "B056.png": "input",
+      "B057.png": "output",
+      "B058.png": "output",
+      "B060.png": "input",
+      "B003.png": "input_on_hold",
+      "B009.png": "unresolved",
+      "B011.png": "input_on_hold",
+      "B014.png": "output",
+      "B016.png": "output",
+      "B026.png": "excluded",
+      "B030.png": "input_on_hold",
+      "B032.png": "output",
+      "B034.png": "input_on_hold",
+      "B037.png": "output",
+      "B043.png": "excluded",
+      "B046.png": "unresolved",
+      "B059.png": "output"
+    },
+    "flagged_bills_in_figures": [
+      "B014.png",
+      "B016.png",
+      "B032.png",
+      "B037.png",
+      "B059.png"
+    ],
+    "on_hold_bills": [
+      "B003.png",
+      "B011.png",
+      "B030.png",
+      "B034.png"
+    ],
+    "pending_bills": [
+      {
+        "image": "B009.png",
+        "why": "could not tell whether this is a purchase or a sale"
+      },
+      {
+        "image": "B046.png",
+        "why": "could not tell whether this is a purchase or a sale"
+      }
+    ],
+    "simplifications": [
+      "all purchase credit treated as eligible unless flagged",
+      "credit is set against tax in the legal order (IGST credit first); unused credit is carried forward",
+      "no interest, late fee or reverse charge"
+    ],
+    "not_filed": true
+  },
+  "version": "v2",
+  "notes": "v1 + second look: bills with GSTIN/direction/date reading problems are re-read from a sharpened 2x copy; new reading kept only if it has fewer reading problems.",
+  "config": {
+    "models": {
+      "gemini-3.5-flash-lite": 60
+    },
+    "min_confidence": 0.8,
+    "prompt_version": "6bcafc242046",
+    "bills": 60,
+    "month": "2026-11"
+  }
+}

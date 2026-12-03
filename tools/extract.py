@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageFilter, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field, ValidationError
 from google.genai import types
 
@@ -93,9 +93,23 @@ def _load_image_bytes(path: Path) -> tuple:
     return data, mime
 
 
-def extract_bill(path) -> ExtractionResult:
+def enhance_image_bytes(data: bytes) -> bytes:
+    """A 'second look' copy of a bill image: 2x larger, contrast stretched, edges sharpened.
+    Helps with blur and small print; costs nothing but one more read."""
+    with Image.open(io.BytesIO(data)) as img:
+        img = ImageOps.autocontrast(img.convert("RGB"), cutoff=1)
+        img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
+        img = img.filter(ImageFilter.UnsharpMask(radius=3, percent=250, threshold=2))
+        out = io.BytesIO()
+        img.save(out, format="PNG")
+        return out.getvalue()
+
+
+def extract_bill(path, enhanced: bool = False) -> ExtractionResult:
     path = Path(path)
     data, mime = _load_image_bytes(path)
+    if enhanced:
+        data, mime = enhance_image_bytes(data), "image/png"
     result = llm.generate(
         [types.Part.from_bytes(data=data, mime_type=mime), "Extract this bill."],
         schema=ExtractedBill, system=SYSTEM_PROMPT)
@@ -110,12 +124,12 @@ def extract_bill(path) -> ExtractionResult:
     return ExtractionResult(bill, result.model, result.duration_s)
 
 
-def extract_bill_cached(path, cache_dir: Path = CACHE_DIR) -> ExtractionResult:
+def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = False) -> ExtractionResult:
     """Like extract_bill, but saves each answer to disk and reuses it on reruns.
     A cached answer is used only if the image bytes AND the prompt version still match.
     Failures are never cached. Cached answers hold the model's raw reading (before any repair)."""
     path = Path(path)
-    cache_file = Path(cache_dir) / f"{path.stem}.json"
+    cache_file = Path(cache_dir) / (f"{path.stem}.enhanced.json" if enhanced else f"{path.stem}.json")
     image_hash = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else ""
     if cache_file.exists() and image_hash:
         try:
@@ -125,7 +139,7 @@ def extract_bill_cached(path, cache_dir: Path = CACHE_DIR) -> ExtractionResult:
                                         saved["duration_s"], from_cache=True)
         except (ValueError, KeyError):
             pass                                  # unreadable cache entry: just read the bill again
-    result = extract_bill(path)
+    result = extract_bill(path, enhanced=True) if enhanced else extract_bill(path)
     Path(cache_dir).mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({
         "image": path.name, "image_sha256": image_hash, "prompt_version": PROMPT_VERSION,

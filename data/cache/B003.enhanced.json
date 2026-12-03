@@ -1,0 +1,75 @@
+{
+  "image": "B003.png",
+  "image_sha256": "2d99510bdbb7b704c751dff57c3288365ece2769a9939bd3dcc45fa84e51c6a2",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.9,
+  "extracted_at": "2026-12-04T00:45:08",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "TSH/0170",
+    "date": "2026-11-03",
+    "seller_name": "Thendral Soaps & Home Care",
+    "seller_gstin": "33NQZHM8469P9ZT",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Detergent Powder 1kg",
+        "qty": 19.0,
+        "unit": "pack",
+        "rate": 117.38,
+        "gst_rate": 18,
+        "amount": 2230.22
+      },
+      {
+        "item_name": "Toothpaste 150g",
+        "qty": 11.0,
+        "unit": "pack",
+        "rate": 75.54,
+        "gst_rate": 5,
+        "amount": 830.94
+      },
+      {
+        "item_name": "Dishwash Liquid 500ml",
+        "qty": 24.0,
+        "unit": "bottle",
+        "rate": 97.53,
+        "gst_rate": 18,
+        "amount": 2340.72
+      },
+      {
+        "item_name": "Floor Cleaner 1L",
+        "qty": 22.0,
+        "unit": "bottle",
+        "rate": 116.87,
+        "gst_rate": 18,
+        "amount": 2571.14
+      },
+      {
+        "item_name": "Toilet Soap 100g",
+        "qty": 18.0,
+        "unit": "pack",
+        "rate": 36.27,
+        "gst_rate": 5,
+        "amount": 652.86
+      },
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 10.0,
+        "unit": "bottle",
+        "rate": 106.3,
+        "gst_rate": 5,
+        "amount": 1063.0
+      }
+    ],
+    "taxable_total": 9688.88,
+    "cgst_total": 706.45,
+    "sgst_total": 706.45,
+    "igst_total": 0.0,
+    "round_off": 0.22,
+    "total": 11102.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}
