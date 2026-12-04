@@ -116,3 +116,14 @@ def test_the_container_start_command_builds_the_seed(tmp_path):
     assert done.returncode == 0, done.stderr[-500:]
     assert "Demo ledger ready" in done.stdout
     assert (tmp_path / "does" / "not" / "exist" / "yet" / "bookkeeping-demo" / "seed.db").exists()
+
+
+def test_demo_mode_writes_nothing_inside_the_project(tmp_path, monkeypatch):
+    """On a shared host the project folder may be read-only: the demo must only write to temp folders."""
+    monkeypatch.setattr(demo, "DEMO_TRACE_DIR", tmp_path / "trace-out")
+    project_trace = ROOT / "traces" / f"{MONTH}.jsonl"
+    before = project_trace.stat().st_mtime_ns if project_trace.exists() else None
+    demo.build_seed(tmp_path / "seed.db")
+    after = project_trace.stat().st_mtime_ns if project_trace.exists() else None
+    assert before == after                                         # the project's trace file was not touched
+    assert (tmp_path / "trace-out" / f"{MONTH}.jsonl").exists()    # it went to the temp folder instead

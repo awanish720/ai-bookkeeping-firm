@@ -28,7 +28,9 @@ from tools.ledger import Ledger               # noqa: E402
 HEADS = ("cgst", "sgst", "igst")
 DEMO = os.getenv("DEMO_MODE") == "1"
 MAX_CHECKS, MAX_UPLOAD_BYTES = 5, 5 * 1024 * 1024        # per session; one image at most 5 MB
-TRACE_DIR, RESULTS_DIR = ROOT / "traces", ROOT / "evals" / "results"
+RESULTS_DIR = ROOT / "evals" / "results"
+TRACE_DIR = demo.DEMO_TRACE_DIR if DEMO else ROOT / "traces"          # demo mode never writes inside the project
+DRAFTS_DIR = demo.DEMO_DRAFTS_DIR if DEMO else None                   # None = the project's default folder
 BILLS_DIR = demo.DEMO_BILLS if DEMO else ROOT / "data" / "bills"
 
 st.set_page_config(page_title="AI Bookkeeping Firm", layout="wide")
@@ -212,7 +214,7 @@ with tab_summary:
     if st.button("Write the owner summary"):
         if ai_limiter().allow():
             with st.spinner("Writing..."):
-                st.session_state["summary"] = summary.owner_summary(draft)
+                st.session_state["summary"] = summary.owner_summary(draft, cache_dir=DRAFTS_DIR)
         else:
             st.session_state["summary"] = {"text": summary.template_summary(draft), "source": "template", "model": "",
                                            "note": "the demo's hourly limit for AI calls is used up; plain version shown"}

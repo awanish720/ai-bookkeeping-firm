@@ -60,7 +60,7 @@ def test_rejecting_removes_the_item_from_the_queue(tmp_path, monkeypatch):
 
 def test_owner_summary_button_shows_the_checked_text(tmp_path, monkeypatch):
     monkeypatch.setattr(summary, "owner_summary",
-                        lambda draft: {"text": "Draft only. Nothing filed.", "source": "gemini",
+                        lambda draft, cache_dir=None: {"text": "Draft only. Nothing filed.", "source": "gemini",
                                        "model": "fake", "note": "numbers checked against the draft"})
     at, _ = open_app(tmp_path, monkeypatch)
     next(b for b in at.button if b.label == "Write the owner summary").click()

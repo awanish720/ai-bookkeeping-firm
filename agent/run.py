@@ -30,7 +30,7 @@ MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE", "0.80"))   # below this, a hu
 class Trace:
     """Append-only JSON-lines log. A lock keeps lines whole when several threads write."""
     def __init__(self, path: Path):
-        path.parent.mkdir(exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         self.path, self.lock = path, threading.Lock()
         path.write_text("")                       # one trace file per run, overwritten
 
@@ -182,7 +182,8 @@ def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, t
 
 
 def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
-        use_second_look: bool = True, use_second_opinion: bool = True, cache_only: bool = False) -> dict:
+        use_second_look: bool = True, use_second_opinion: bool = True, cache_only: bool = False,
+        trace_dir: Path = None) -> dict:
     client = json.loads((ROOT / "data" / "client.json").read_text())
     images = sorted(p for p in bills_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
     if limit:
@@ -190,7 +191,7 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
     if not images:
         raise SystemExit(f"No bill images found in {bills_dir}. Run: python data/generate_bills.py")
 
-    trace = Trace(ROOT / "traces" / f"{month}.jsonl")
+    trace = Trace((trace_dir or ROOT / "traces") / f"{month}.jsonl")
     ledger = Ledger(db_path)
     ledger.reset_month(month)
     print(f"Processing {len(images)} bills for {month} for {client['name']} ({workers} readers in parallel)...")
@@ -251,7 +252,8 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
               f"main model unavailable for {op_unavailable}")
     if models:
         print("models used: " + ", ".join(f"{m} x{n}" for m, n in models.items()))
-    print(f"time: {time.time() - run_started:.0f}s   read from cache: {cached}   trace: {trace.path.relative_to(ROOT)}")
+    shown = trace.path.relative_to(ROOT) if trace.path.is_relative_to(ROOT) else trace.path
+    print(f"time: {time.time() - run_started:.0f}s   read from cache: {cached}   trace: {shown}")
     if not_processed:
         print(f"STOPPED EARLY: the daily AI quota is used up. {not_processed} bills were not read yet; "
               f"everything read so far is cached. Run the same command later to resume.")

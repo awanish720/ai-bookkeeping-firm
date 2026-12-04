@@ -27,7 +27,11 @@ SAMPLES = {"B004": "a clean purchase", "B012": "a clean purchase from another st
            "B011": "planted error: old 12% rate", "B022": "planted defect: rotated image"}
 
 
-SEED_PATH = Path(os.getenv("DEMO_SEED_DIR") or tempfile.gettempdir()) / "bookkeeping-demo" / "seed.db"
+# Demo mode writes ONLY under the system temp folder, never inside the project (a shared host may make it read-only).
+DEMO_TEMP = Path(os.getenv("DEMO_SEED_DIR") or tempfile.gettempdir()) / "bookkeeping-demo"
+SEED_PATH = DEMO_TEMP / "seed.db"
+DEMO_TRACE_DIR = DEMO_TEMP / "traces"
+DEMO_DRAFTS_DIR = DEMO_TEMP / "drafts"
 
 
 class DemoBuildError(Exception):
@@ -40,7 +44,7 @@ def build_seed(db_path: Path) -> dict:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     db_path.unlink(missing_ok=True)
     summary = agent_run.run(DEMO_MONTH, DEMO_BILLS, workers=2, db_path=db_path, use_second_look=True,
-                            use_second_opinion=False, cache_only=True)
+                            use_second_opinion=False, cache_only=True, trace_dir=DEMO_TRACE_DIR)
     counts = summary["counts"]
     if summary["not_processed"] or counts["failed"] or counts["posted"] + counts["flagged"] != EXPECTED_BILLS:
         raise DemoBuildError(f"The demo ledger did not build cleanly from the cache: {counts}. "
