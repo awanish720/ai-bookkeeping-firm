@@ -1,5 +1,8 @@
 # AI Bookkeeping Firm
 
+<!-- Replace OWNER/REPO with your GitHub path once the repo is pushed, e.g. janedoe/ai-bookkeeping-firm -->
+[![tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/tests.yml)
+
 ## Problem
 
 Small GST-registered traders (roughly Rs. 40 lakh to Rs. 5 crore turnover: grocery wholesalers, hardware and
@@ -15,6 +18,19 @@ drafts a GSTR-3B-style return. **The agent prepares; it never files.** The draft
 accountant approval", and an accountant reviews only the flagged items. See `SPEC.md` for the one-page spec.
 
 Everything in this repository runs on **synthetic data**: generated shops, GSTINs, addresses and bills.
+
+## Live demo
+
+A demo of the review UI runs as a Hugging Face Space: **https://huggingface.co/spaces/YOUR-HF-USER/ai-bookkeeping-firm**
+(replace with the real address after deploying; see "Deploying the demo" in Setup). It is a demo with **synthetic bills
+only**. When it starts, the ledger is rebuilt from the 60 bundled bills and the committed readings in `data/cache`,
+without calling the AI, so a restart resets it. Every visitor gets a private copy of the ledger, so approving or
+rejecting a bill never changes what another visitor sees; "Reset my demo" undoes your own decisions.
+
+The **Check a bill** tab is the only live AI feature: upload one bill image (PNG or JPG, up to 5 MB, 5 checks per
+session) or pick a sample, and it shows what the agent *would* do. It never posts to the ledger. The owner summary
+also calls the AI. Both draw on one shared hourly cap of AI calls (`MAX_AI_CALLS_PER_HOUR`, default 40), so a visitor
+cannot use up the key by opening new sessions. The HTTP API is not deployed; it runs locally.
 
 ## Architecture
 
@@ -97,6 +113,9 @@ python -m tools.verify_rates                 # re-check the slab table against a
 uvicorn app.api:app --port 8000              # the HTTP API; interactive docs at http://localhost:8000/docs
 ```
 
+**Demo mode locally:** `DEMO_MODE=1 python -m app.demo && DEMO_MODE=1 streamlit run app/streamlit_app.py` runs the UI
+exactly as the Space does (ledger rebuilt from the bundled bills and the cache, private copy per browser session).
+
 **The API** (`app/api.py`): `GET /health`, `/months/{month}/summary`, `/months/{month}/draft`,
 `/months/{month}/bills`, `/months/{month}/review`; `POST /review/{id}/approve` and `/reject`; and
 `POST /bills/check?month=YYYY-MM` with raw image bytes, which reads and validates one bill and says what *would*
@@ -133,6 +152,17 @@ Notes
 - **Switches.** `python -m agent.run` takes `--no-second-look` and `--no-second-opinion`, and `--workers N` to
   change how many bills are read in parallel (default 2, which suits a free-tier key).
 
+**Deploying the demo** (Hugging Face Docker Space; the Space is a separate git repo that holds a small subset of this
+project, assembled by a script that also scans the result for secrets):
+```bash
+git clone https://huggingface.co/spaces/YOUR-HF-USER/ai-bookkeeping-firm build/space-repo   # the empty Space
+scripts/make_space.sh build/space-repo       # copies the UI, agent, tools, cache, bundled bills; refuses if a key is in it
+cd build/space-repo && git add -A && git commit -m "Deploy demo" && git push
+```
+`GEMINI_API_KEY`, `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` are set as Space secrets in the Space settings, never in the
+image. The Space's own Streamlit config (`deploy/space/.streamlit/config.toml`) switches XSRF protection off, because
+file uploads fail inside the Spaces iframe otherwise; the local config keeps it on.
+
 Repository layout
 
 ```
@@ -143,7 +173,10 @@ data/     generate_bills.py, truth/ (ground truth, committed), cache/ (model rea
 evals/    run_evals.py, results/ (one file per version)
 app/      streamlit_app.py (UI), api.py (HTTP API)
 keploy/   recorded Keploy API test cases (test-set-0)
-scripts/  keploy.sh, api_traffic.sh
+scripts/  keploy.sh, api_traffic.sh, make_space.sh
+deploy/   Hugging Face Space files (Dockerfile, README with Space settings, Streamlit config)
+demo/     the 60 synthetic bill images bundled with the demo
+.github/  workflows/tests.yml (pytest on every push, no API keys)
 tests/    pytest tests
 ```
 
@@ -230,7 +263,11 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   and replays them against a fresh container. `scripts/keploy.sh` drives it; the 13 recorded cases are in
   `keploy/test-set-0/`. It runs the API inside Docker on macOS. It records nothing about business data beyond the
   synthetic ledger, and makes no outbound calls in the recorded cases.
-- [Docker](https://www.docker.com): runs the API in a container for Keploy and for deployment.
+- [Docker](https://www.docker.com): runs the API in a container for Keploy, and the UI in the Hugging Face Space.
+- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces) (Docker SDK): hosts the demo UI.
+- [GitHub Actions](https://docs.github.com/actions): runs the tests on every push.
+- [Playwright](https://playwright.dev) (Python): used to test the running demo in a real browser during development;
+  not a dependency of the project.
 
 **Reference material**
 - GST 2.0 rates (effective 22 Sep 2025) were checked against the GST Council FAQ and public news coverage. The GSTIN checksum algorithm is the standard published one. All shops, GSTINs, addresses and phone numbers in `data/` are generated and fictional.
@@ -259,6 +296,12 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - **Keploy coverage.** The recorded cases cover reads and guardrail errors only (13 cases). Anything that changes the
   ledger, and the endpoint that calls the AI model, is tested with `pytest` and fakes instead, because their
   results are not repeatable across replays. Recording on macOS needs Docker.
+- **The demo spends a shared key.** The Space uses one Gemini key for the live "Check a bill" tab and the owner
+  summary. The 5-checks-per-session limit is easy to dodge by refreshing the page, so the real protection is the one
+  hourly cap shared by all visitors (default 40 AI calls per hour); beyond that the demo answers with a plain version
+  or asks the visitor to wait. Free Spaces can also sleep when idle, which restarts and resets the demo.
+- **The demo turns off XSRF protection** (needed for uploads inside the Spaces iframe). The app has no logins or
+  cookies to protect, which is why this is acceptable here, and it must not be copied to an app that has them.
 - **The agent prepares; it never files.** Nothing is sent to any portal.
 
 ## Future work
@@ -267,5 +310,7 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - A stronger trigger for the second opinion: also use the main model on bills that still have reading problems
   after the sharpened re-read, since confidence alone did not predict misreads.
 - Real bill photos, more layouts, and a larger labelled test set.
-- Deployment, with real authentication in front of the API.
+- Deploy the HTTP API, with real authentication in front of it.
+- Workflow automation with [n8n](https://n8n.io): watch a folder or an email inbox for new bill photos, send each to
+  the API's `/bills/check`, and notify the accountant when the review queue is not empty.
 - Multi-month returns and a per-supplier master list for GSTIN suggestions (never auto-applied).
