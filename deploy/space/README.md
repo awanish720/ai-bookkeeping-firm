@@ -6,6 +6,7 @@ colorTo: blue
 sdk: docker
 app_port: 7860
 pinned: false
+license: mit
 short_description: GST draft from bill photos. Synthetic-data demo.
 ---
 
