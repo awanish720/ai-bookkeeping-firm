@@ -21,9 +21,8 @@ Everything in this repository runs on **synthetic data**: generated shops, GSTIN
 
 ## Live demo
 
-A demo of the review UI runs as a Hugging Face Space: **https://huggingface.co/spaces/YOUR-HF-USER/ai-bookkeeping-firm**
-(replace with the real address after deploying; see "Deploying the demo" in Setup). It is a demo with **synthetic bills
-only**. When it starts, the ledger is rebuilt from the 60 bundled bills and the committed readings in `data/cache`,
+The review UI can run as a public demo (see "Deploying the demo" in Setup). **Live link: _add the address here once
+deployed._** It is a demo with **synthetic bills only**. When it starts, the ledger is rebuilt from the 60 bundled bills and the committed readings in `data/cache`,
 without calling the AI, so a restart resets it. Every visitor gets a private copy of the ledger, so approving or
 rejecting a bill never changes what another visitor sees; "Reset my demo" undoes your own decisions.
 
@@ -152,8 +151,23 @@ Notes
 - **Switches.** `python -m agent.run` takes `--no-second-look` and `--no-second-opinion`, and `--workers N` to
   change how many bills are read in parallel (default 2, which suits a free-tier key).
 
-**Deploying the demo** (Hugging Face Docker Space; the Space is a separate repo that holds a small subset of this
-project, assembled by a script that also scans the result for secrets):
+**Deploying the demo.** The UI runs in demo mode on any host (`DEMO_MODE=1`). Two routes are prepared:
+
+*A. Streamlit Community Cloud (free, no Docker).* Push the repository to a public GitHub repo, then at
+[share.streamlit.io](https://share.streamlit.io) choose "Create app": repository and branch `main`, main file
+`app/streamlit_app.py`. Under "Advanced settings" pick Python 3.11 and paste the secrets as TOML:
+```toml
+GEMINI_API_KEY = "your key"
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+DEMO_MODE = "1"
+```
+The app builds its demo ledger on the first visit and writes only to the system temp folder, so a read-only app folder
+is fine. `.streamlit/config.toml` limits uploads to 5 MB.
+
+*B. Hugging Face Docker Space.* The Space is a separate repo that holds a small subset of this project, assembled by a
+script that also scans the result for secrets. Note that running a Space on a free account needs available CPU quota; a
+new account may have none and be asked to add credit.
 ```bash
 pip install -U huggingface_hub               # includes hf-xet, which Hugging Face needs for binary files
 hf auth login                                # paste a Write access token when asked
@@ -163,10 +177,10 @@ hf upload YOUR-HF-USER/ai-bookkeeping-firm build/space . --repo-type=space --com
 Use `hf upload`, not `git push`: Hugging Face rejects plain-git pushes of larger binary files (here the four bill images
 over about 100 KB were refused) and asks for its Xet storage, which `hf upload` handles automatically. If the Space was
 first created as a Static Space, add `--delete "index.html" --delete "style.css"` to remove the template files; the
-`sdk: docker` line in the Space's README then switches it to Docker.
-`GEMINI_API_KEY`, `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` are set as Space secrets in the Space settings, never in the
-image. The Space's own Streamlit config (`deploy/space/.streamlit/config.toml`) switches XSRF protection off, because
-file uploads fail inside the Spaces iframe otherwise; the local config keeps it on.
+`sdk: docker` line in the Space's README then switches it to Docker. Set `GEMINI_API_KEY`, `GEMINI_MODEL` and
+`GEMINI_FALLBACK_MODEL` as Space secrets, never in the image. The Space's own Streamlit config
+(`deploy/space/.streamlit/config.toml`) switches XSRF protection off, because file uploads fail inside the Spaces iframe
+otherwise; the local config keeps it on.
 
 Repository layout
 
@@ -305,7 +319,7 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   summary. The 5-checks-per-session limit is easy to dodge by refreshing the page, so the real protection is the one
   hourly cap shared by all visitors (default 40 AI calls per hour); beyond that the demo answers with a plain version
   or asks the visitor to wait. Free Spaces can also sleep when idle, which restarts and resets the demo.
-- **The demo turns off XSRF protection** (needed for uploads inside the Spaces iframe). The app has no logins or
+- **The Hugging Face Space turns off XSRF protection** (needed for uploads inside the Spaces iframe). The app has no logins or
   cookies to protect, which is why this is acceptable here, and it must not be copied to an app that has them.
 - **The agent prepares; it never files.** Nothing is sent to any portal.
 
