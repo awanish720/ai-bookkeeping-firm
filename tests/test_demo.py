@@ -1,6 +1,9 @@
 """Demo mode: the Space must rebuild offline from the bundled bills, isolate visitors, and cap AI use."""
 import hashlib
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -54,6 +57,16 @@ def seed(tmp_path_factory):
     return path
 
 
+def test_ensure_seed_builds_once_then_reuses_it(tmp_path, monkeypatch):
+    target = tmp_path / "sub" / "seed.db"
+    assert not target.exists()
+    assert demo.ensure_seed(target) == target and target.exists()
+    assert not target.with_suffix(".building").exists()            # the temporary name is gone
+    stamp = target.stat().st_mtime_ns
+    demo.ensure_seed(target)                                       # second call: reused, not rebuilt
+    assert target.stat().st_mtime_ns == stamp
+
+
 def test_visitors_have_private_ledgers(seed):
     a, b = demo.new_session_ledger(seed), demo.new_session_ledger(seed)
     assert a != b
@@ -79,6 +92,7 @@ def test_the_limiter_allows_n_calls_then_blocks_until_the_window_passes():
 
 def test_the_app_in_demo_mode_shows_the_banner_and_keeps_each_visitor_separate(monkeypatch, tmp_path):
     monkeypatch.setenv("DEMO_MODE", "1")
+    monkeypatch.setattr(demo, "SEED_PATH", tmp_path / "seed" / "seed.db")
     monkeypatch.setenv("LEDGER_DB", str(tmp_path / "must-not-be-used.db"))     # demo mode ignores it
     one = AppTest.from_file(APP, default_timeout=120).run()
     assert not one.exception
@@ -93,3 +107,12 @@ def test_the_app_in_demo_mode_shows_the_banner_and_keeps_each_visitor_separate(m
     two = AppTest.from_file(APP, default_timeout=120).run()                      # a different visitor
     assert pending(two) == before
     assert not (tmp_path / "must-not-be-used.db").exists()
+
+
+def test_the_container_start_command_builds_the_seed(tmp_path):
+    """Runs the real command the Space container runs first: python -m app.demo."""
+    env = {**os.environ, "DEMO_SEED_DIR": str(tmp_path / "does" / "not" / "exist" / "yet")}
+    done = subprocess.run([sys.executable, "-m", "app.demo"], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+    assert done.returncode == 0, done.stderr[-500:]
+    assert "Demo ledger ready" in done.stdout
+    assert (tmp_path / "does" / "not" / "exist" / "yet" / "bookkeeping-demo" / "seed.db").exists()

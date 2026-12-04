@@ -4,7 +4,9 @@ On startup the ledger is rebuilt from the 60 bundled synthetic bills and the com
 data/cache, in cache-only mode: the AI is never called, so the demo costs nothing and cannot spend
 anyone's quota. Every visitor gets a private copy of that ledger, so one visitor's approvals never show
 up for another. A restart resets everything."""
+import os
 import shutil
+import sys
 import tempfile
 import threading
 import time
@@ -25,6 +27,9 @@ SAMPLES = {"B004": "a clean purchase", "B012": "a clean purchase from another st
            "B011": "planted error: old 12% rate", "B022": "planted defect: rotated image"}
 
 
+SEED_PATH = Path(os.getenv("DEMO_SEED_DIR") or tempfile.gettempdir()) / "bookkeeping-demo" / "seed.db"
+
+
 class DemoBuildError(Exception):
     pass
 
@@ -32,6 +37,7 @@ class DemoBuildError(Exception):
 def build_seed(db_path: Path) -> dict:
     """Run the real pipeline on the bundled bills, reading ONLY from the cache. Fails loudly if any
     bill would need the AI (a changed image or prompt), rather than quietly calling it."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
     db_path.unlink(missing_ok=True)
     summary = agent_run.run(DEMO_MONTH, DEMO_BILLS, workers=2, db_path=db_path, use_second_look=True,
                             use_second_opinion=False, cache_only=True)
@@ -40,6 +46,18 @@ def build_seed(db_path: Path) -> dict:
         raise DemoBuildError(f"The demo ledger did not build cleanly from the cache: {counts}. "
                              "The bundled images and data/cache have probably drifted apart.")
     return counts
+
+
+def ensure_seed(path: Path = None) -> Path:
+    """The seed ledger: built once at container start (python -m app.demo), or on first use if missing.
+    Built next to its final name and renamed, so a visitor can never see a half-written file."""
+    path = path or SEED_PATH
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        building = path.with_suffix(".building")
+        build_seed(building)
+        building.replace(path)
+    return path
 
 
 def new_session_ledger(seed: Path) -> Path:
@@ -79,3 +97,13 @@ class UsageLimiter:
         with self._lock:
             self._trim()
             return self.max_events - len(self._events)
+
+
+if __name__ == "__main__":      # run at container start: build the seed now, and stop loudly if it cannot be built
+    try:
+        building = SEED_PATH.with_suffix(".building")
+        counts = build_seed(building)
+        building.replace(SEED_PATH)
+    except DemoBuildError as e:
+        sys.exit(f"DEMO BUILD FAILED: {e}")
+    print(f"Demo ledger ready at {SEED_PATH}: {counts}")

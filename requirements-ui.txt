@@ -1,0 +1,8 @@
+# Runtime dependencies of the Streamlit UI (the Hugging Face Space). No tests, no data generator, no API server.
+google-genai
+python-dotenv
+pydantic
+pillow
+httpx
+streamlit
+pandas

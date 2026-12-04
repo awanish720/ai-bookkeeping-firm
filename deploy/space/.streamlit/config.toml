@@ -1,0 +1,17 @@
+# Settings for the Hugging Face Space (they are read from the working directory).
+[server]
+port = 7860
+address = "0.0.0.0"
+headless = true
+maxUploadSize = 5            # MB, for the "Check a bill" tab
+# The Space page is shown inside an iframe, where Streamlit's XSRF cookie is blocked and file uploads fail
+# with HTTP 403. This demo has no logins and no cookies to protect, so XSRF protection is switched off here
+# (and only here: the local config keeps it on).
+enableXsrfProtection = false
+enableCORS = false
+
+[client]
+toolbarMode = "minimal"   # no Deploy button
+
+[browser]
+gatherUsageStats = false

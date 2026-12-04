@@ -2,5 +2,8 @@
 [server]
 maxUploadSize = 5            # MB: the "Check a bill" tab accepts images up to 5 MB
 
+[client]
+toolbarMode = "minimal"   # no Deploy button
+
 [browser]
 gatherUsageStats = false

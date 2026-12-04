@@ -47,10 +47,9 @@ def head_row(label: str, d: dict) -> dict:
 
 @st.cache_resource(show_spinner="Building the demo ledger from the synthetic bills...")
 def demo_seed_path() -> str:
-    """Once per process: rebuild the ledger from the bundled bills and the cache (no AI calls)."""
-    seed = Path(tempfile.mkdtemp(prefix="demo-seed-")) / "seed.db"
-    demo.build_seed(seed)
-    return str(seed)
+    """Once per process: the seed ledger rebuilt from the bundled bills and the cache (no AI calls).
+    The container builds it at start (python -m app.demo); this builds it if it is somehow missing."""
+    return str(demo.ensure_seed())
 
 
 @st.cache_resource
@@ -263,8 +262,13 @@ with tab_check:
              "happen. **Nothing is posted to the ledger.**")
     used = st.session_state.get("checks_used", 0)
     left = MAX_CHECKS - used
-    st.caption(f"{left} of {MAX_CHECKS} checks left in this session. Images only (PNG or JPG), up to 5 MB. "
-               "The reading is done by an AI model, so it takes a few seconds.")
+    counter = st.empty()
+
+    def show_counter(n: int) -> None:       # redrawn after a check, so the number never lags by one
+        counter.caption(f"{n} of {MAX_CHECKS} checks left in this session. Images only (PNG or JPG), up to 5 MB. "
+                        "The reading is done by an AI model, so it takes a few seconds.")
+
+    show_counter(left)
     source = st.radio("Which bill?", ["Upload an image", "Use a sample bill"], horizontal=True, key="check_source")
     data, is_sample = None, False
     if source == "Upload an image":
@@ -286,6 +290,7 @@ with tab_check:
             if not ai_limiter().allow():
                 raise llm.LLMError("The demo has reached its hourly limit for AI reads. Please try again later.")
             st.session_state["checks_used"] = used + 1        # counts only real images that reach the AI
+            show_counter(left - 1)
             with st.spinner("Reading the bill..."):
                 found = check.check_bill_bytes(data, client, month, None if is_sample else ledger.is_duplicate)
         except (ExtractError, llm.LLMError) as e:
