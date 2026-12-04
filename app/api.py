@@ -8,7 +8,6 @@ Without API_KEY the API is open, which is fine on a laptop and NOT fine on the i
 import json
 import os
 import secrets
-import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
@@ -16,12 +15,9 @@ from typing import Optional
 from fastapi import Depends, FastAPI, Header, HTTPException, Path as PathParam, Query, Request
 from pydantic import BaseModel
 
-from agent import gst, llm
-from agent.run import is_low_confidence
+from agent import check, gst, llm
 from tools.extract import ExtractError, NotABillError, extract_bill
 from tools.ledger import Ledger
-from tools.normalize import normalize_bill
-from tools.validate import validate_bill
 
 ROOT = Path(__file__).resolve().parent.parent
 MONTH_PATTERN = r"^\d{4}-(0[1-9]|1[0-2])$"
@@ -193,25 +189,17 @@ async def check_bill(request: Request, month: str = Query(..., pattern=MONTH_PAT
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="The image is larger than 10 MB.")
     client = client_profile()
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "upload.png"
-        path.write_bytes(data)
-        try:
-            result = extract_bill(path)
-        except NotABillError as e:
-            raise HTTPException(status_code=422, detail=str(e))
-        except ExtractError as e:
-            raise HTTPException(status_code=400, detail=str(e))
-        except llm.LLMError as e:
-            raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "60"})
-    bill = result.bill
-    repairs = normalize_bill(bill, client["gstin"])
-    with open_ledger() as ledger:
-        validation = validate_bill(bill, client, month, ledger.is_duplicate)
-    issues = [Issue(code=i.code, message=i.message) for i in validation.issues]
-    if is_low_confidence(bill):
-        issues.append(Issue(code="low_confidence", message=f"Extraction confidence {bill.confidence:.2f} is low."))
-    return BillCheck(invoice_no=bill.invoice_no, date=bill.date, seller_gstin=bill.seller_gstin,
-                     buyer_gstin=bill.buyer_gstin, printed_total=bill.total, confidence=bill.confidence,
-                     kind=validation.kind, repairs=repairs, issues=issues,
-                     outcome="would_review" if issues else "would_post")
+    try:
+        with open_ledger() as ledger:
+            found = check.check_bill_bytes(data, client, month, ledger.is_duplicate, extractor=extract_bill)
+    except NotABillError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except ExtractError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except llm.LLMError as e:
+        raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "60"})
+    return BillCheck(invoice_no=found.invoice_no, date=found.date, seller_gstin=found.seller_gstin,
+                     buyer_gstin=found.buyer_gstin, printed_total=found.printed_total,
+                     confidence=found.confidence, kind=found.kind, repairs=found.repairs,
+                     issues=[Issue(code=i.code, message=i.message) for i in found.issues],
+                     outcome=found.outcome)

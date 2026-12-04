@@ -14,7 +14,7 @@ def setup(tmp_path, monkeypatch):
     Image.new("RGB", (20, 20), "white").save(img)
     calls = []
 
-    def fake_extract(path, enhanced=False, main_only=False):
+    def fake_extract(path, enhanced=False, main_only=False, cache_only=False):
         calls.append(path.name)
         return extract.ExtractionResult(truth_to_bill(json.loads(TRUTH[0].read_text())), "test-model", 1.5)
 
@@ -48,9 +48,18 @@ def test_a_changed_prompt_invalidates_the_cache(setup, monkeypatch):
 
 def test_failures_are_not_cached(setup, monkeypatch):
     img, cache, calls = setup
-    def failing(path, enhanced=False, main_only=False):
+    def failing(path, enhanced=False, main_only=False, cache_only=False):
         raise extract.ExtractError("not a bill")
     monkeypatch.setattr(extract, "extract_bill", failing)
     with pytest.raises(extract.ExtractError):
         extract.extract_bill_cached(img, cache)
     assert not list(cache.glob("*.json")) if cache.exists() else True
+
+
+def test_cache_only_mode_never_calls_the_ai_and_still_serves_cached_readings(setup):
+    img, cache, calls = setup
+    with pytest.raises(extract.CacheMiss):
+        extract.extract_bill_cached(img, cache, cache_only=True)
+    assert calls == []                                   # a miss did NOT fall through to the model
+    extract.extract_bill_cached(img, cache)              # now it is cached
+    assert extract.extract_bill_cached(img, cache, cache_only=True).from_cache

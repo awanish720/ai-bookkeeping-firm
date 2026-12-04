@@ -22,7 +22,7 @@ def bill(confidence, unclear=()):
 
 def opine(first, retry, monkeypatch):
     calls = []
-    def fake(path, cache_dir=None, enhanced=False, main_only=False):
+    def fake(path, cache_dir=None, enhanced=False, main_only=False, cache_only=False):
         calls.append(main_only)
         if isinstance(retry, Exception):
             raise retry

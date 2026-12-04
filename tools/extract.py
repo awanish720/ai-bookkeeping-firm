@@ -24,6 +24,10 @@ class NotABillError(ExtractError):
     pass
 
 
+class CacheMiss(ExtractError):
+    """cache_only mode: there is no saved reading for this image, and we must not call the AI."""
+
+
 class ExtractedLine(BaseModel):
     item_name: str
     qty: float
@@ -125,7 +129,7 @@ def extract_bill(path, enhanced: bool = False, main_only: bool = False) -> Extra
 
 
 def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = False,
-                        main_only: bool = False) -> ExtractionResult:
+                        main_only: bool = False, cache_only: bool = False) -> ExtractionResult:
     """Like extract_bill, but saves each answer to disk and reuses it on reruns.
     A cached answer is used only if the image bytes AND the prompt version still match.
     Failures are never cached. Cached answers hold the model's raw reading (before any repair)."""
@@ -141,6 +145,8 @@ def extract_bill_cached(path, cache_dir: Path = CACHE_DIR, enhanced: bool = Fals
                                         saved["duration_s"], from_cache=True)
         except (ValueError, KeyError):
             pass                                  # unreadable cache entry: just read the bill again
+    if cache_only:
+        raise CacheMiss(f"No saved reading for {path.name} (cache-only mode never calls the AI).")
     result = extract_bill(path, enhanced=enhanced, main_only=main_only)
     Path(cache_dir).mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({

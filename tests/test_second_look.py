@@ -33,7 +33,7 @@ def flip_last(gstin):
 
 def look(first_bill, retry_bill, monkeypatch):
     calls = []
-    def fake(path, cache_dir=None, enhanced=False, main_only=False):
+    def fake(path, cache_dir=None, enhanced=False, main_only=False, cache_only=False):
         calls.append(enhanced)
         return ExtractionResult(retry_bill, "test", 1.0)
     monkeypatch.setattr(agent_run, "extract_bill_cached", fake)

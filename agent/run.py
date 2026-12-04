@@ -54,7 +54,8 @@ def reading_problems(bill, client: dict, month: str) -> set:
     return {i.code for i in validate_bill(copy, client, month).issues} & READING_CODES
 
 
-def second_look(path: Path, outcome, client: dict, month: str, trace: Trace, stop: threading.Event):
+def second_look(path: Path, outcome, client: dict, month: str, trace: Trace, stop: threading.Event,
+                cache_only: bool = False):
     """If a bill has reading-type problems, read it again from a sharpened, enlarged copy and keep
     the new reading ONLY if it has strictly fewer reading problems. A bill that is genuinely wrong
     (e.g. a printed GSTIN with a bad checksum) reads the same again, so it is not 'fixed' and still
@@ -66,7 +67,7 @@ def second_look(path: Path, outcome, client: dict, month: str, trace: Trace, sto
         return outcome, False, False
     started = time.time()
     try:
-        retry = extract_bill_cached(path, enhanced=True)
+        retry = extract_bill_cached(path, enhanced=True, cache_only=cache_only)
     except llm.QuotaExhausted:
         stop.set()
         return outcome, True, False
@@ -119,14 +120,14 @@ class NotProcessed(Exception):
     """The run stopped (daily quota) before this bill was read. Not a failure: resume later."""
 
 
-def extract_one(path: Path, trace: Trace, stop: threading.Event):
+def extract_one(path: Path, trace: Trace, stop: threading.Event, cache_only: bool = False):
     """Worker: read one bill (from the cache if possible). Returns the ExtractionResult, or
     the exception (never raises). After a daily-quota error the other workers stop quickly."""
     started = time.time()
     if stop.is_set():
         return NotProcessed("daily AI quota reached before this bill was read")
     try:
-        result = extract_bill_cached(path)
+        result = extract_bill_cached(path, cache_only=cache_only)
     except llm.QuotaExhausted as e:
         stop.set()
         trace.log(path.name, "extract", "extract_bill", "image", f"STOPPED: {e}", started)
@@ -181,7 +182,7 @@ def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, t
 
 
 def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
-        use_second_look: bool = True, use_second_opinion: bool = True) -> dict:
+        use_second_look: bool = True, use_second_opinion: bool = True, cache_only: bool = False) -> dict:
     client = json.loads((ROOT / "data" / "client.json").read_text())
     images = sorted(p for p in bills_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
     if limit:
@@ -198,7 +199,7 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
     # Stage 1: reading is slow network I/O, so do it in parallel. Answers are cached on disk.
     stop = threading.Event()
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        outcomes = list(pool.map(lambda p: extract_one(p, trace, stop), images))
+        outcomes = list(pool.map(lambda p: extract_one(p, trace, stop, cache_only), images))
 
     # A busy service fails some reads. Give those one more try, slowly, after a pause.
     retry = [i for i, o in enumerate(outcomes) if isinstance(o, llm.LLMError) and not isinstance(o, NotProcessed)]
@@ -206,13 +207,14 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
         print(f"{len(retry)} bills hit a busy AI service; retrying them once, one at a time...")
         time.sleep(15)
         for i in retry:
-            outcomes[i] = extract_one(images[i], trace, stop)
+            outcomes[i] = extract_one(images[i], trace, stop, cache_only)
 
     # A second look at bills the model seems to have misread (blur, small print, a dropped digit).
     tried = improved = 0
     if use_second_look:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            looked = list(pool.map(lambda a: second_look(a[0], a[1], client, month, trace, stop), zip(images, outcomes)))
+            looked = list(pool.map(lambda a: second_look(a[0], a[1], client, month, trace, stop, cache_only),
+                                       zip(images, outcomes)))
         outcomes = [o for o, _, _ in looked]
         tried, improved = sum(t for _, t, _ in looked), sum(i for _, _, i in looked)
 
