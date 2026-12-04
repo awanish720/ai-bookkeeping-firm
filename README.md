@@ -112,7 +112,7 @@ docker run -p 8000:8000 -v $PWD/.keploy-work:/data -e LEDGER_DB=/data/ledger.db 
 
 **Keploy API tests** (`keploy/test-set-0/`, 13 recorded cases, committed). The open-source Keploy build intercepts
 traffic with eBPF, which is Linux-only, so on macOS it records the API running in Docker: start Docker Desktop and
-install the Keploy CLI (see [keploy.io](https://keploy.io/docs/server/installation/)), then:
+install the Keploy CLI (releases at [github.com/keploy/keploy](https://github.com/keploy/keploy/releases), docs at [keploy.io](https://keploy.io/docs/server/installation/)), then:
 ```bash
 scripts/keploy.sh build      # image, keploy-network, debugfs volume
 scripts/keploy.sh test       # replay the recorded cases against a fresh container and a freshly seeded ledger
@@ -226,7 +226,7 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   and saves the source URL, fetch date and any mismatches to `data/rate_sources.json`. It never sends anything
   about a business, person or GSTIN, and it is not used while processing bills. The tests run with a mocked
   Olostep response; a live check needs `OLOSTEP_API_KEY` in `.env`.
-- [Keploy](https://keploy.io) (open-source API test tool, v3.7.42): records real HTTP calls to the API as test cases
+- [Keploy](https://github.com/keploy/keploy) (open-source API test tool, v3.7.42, binary from its GitHub releases; docs at [keploy.io](https://keploy.io)): records real HTTP calls to the API as test cases
   and replays them against a fresh container. `scripts/keploy.sh` drives it; the 13 recorded cases are in
   `keploy/test-set-0/`. It runs the API inside Docker on macOS. It records nothing about business data beyond the
   synthetic ledger, and makes no outbound calls in the recorded cases.
