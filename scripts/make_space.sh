@@ -3,7 +3,9 @@
 #
 # The Space repo gets a small subset of this project: the UI, the agent and tools it imports, the committed
 # cache and bundled synthetic bills, and the eval results. Only the items listed below are replaced in the
-# target, so pointing it at a fresh clone of the Space repo (which has a .git folder) is safe.
+# target, so pointing it at a folder that already has other files (even a .git folder) is safe.
+# Upload the result with:  hf upload USER/SPACE build/space . --repo-type=space   (plain git push is rejected for
+# larger binary files such as the bill images).
 # It refuses to finish if anything that looks like a secret ended up in the output.
 set -euo pipefail
 cd "$(dirname "$0")/.."

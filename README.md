@@ -152,13 +152,18 @@ Notes
 - **Switches.** `python -m agent.run` takes `--no-second-look` and `--no-second-opinion`, and `--workers N` to
   change how many bills are read in parallel (default 2, which suits a free-tier key).
 
-**Deploying the demo** (Hugging Face Docker Space; the Space is a separate git repo that holds a small subset of this
+**Deploying the demo** (Hugging Face Docker Space; the Space is a separate repo that holds a small subset of this
 project, assembled by a script that also scans the result for secrets):
 ```bash
-git clone https://huggingface.co/spaces/YOUR-HF-USER/ai-bookkeeping-firm build/space-repo   # the empty Space
-scripts/make_space.sh build/space-repo       # copies the UI, agent, tools, cache, bundled bills; refuses if a key is in it
-cd build/space-repo && git add -A && git commit -m "Deploy demo" && git push
+pip install -U huggingface_hub               # includes hf-xet, which Hugging Face needs for binary files
+hf auth login                                # paste a Write access token when asked
+scripts/make_space.sh build/space            # copies the UI, agent, tools, cache, bundled bills; refuses if a key is in it
+hf upload YOUR-HF-USER/ai-bookkeeping-firm build/space . --repo-type=space --commit-message "Deploy demo"
 ```
+Use `hf upload`, not `git push`: Hugging Face rejects plain-git pushes of larger binary files (here the four bill images
+over about 100 KB were refused) and asks for its Xet storage, which `hf upload` handles automatically. If the Space was
+first created as a Static Space, add `--delete "index.html" --delete "style.css"` to remove the template files; the
+`sdk: docker` line in the Space's README then switches it to Docker.
 `GEMINI_API_KEY`, `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL` are set as Space secrets in the Space settings, never in the
 image. The Space's own Streamlit config (`deploy/space/.streamlit/config.toml`) switches XSRF protection off, because
 file uploads fail inside the Spaces iframe otherwise; the local config keeps it on.
