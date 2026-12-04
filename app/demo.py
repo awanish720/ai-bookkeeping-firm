@@ -1,0 +1,81 @@
+"""Demo mode helpers (used by the Hugging Face Space).
+
+On startup the ledger is rebuilt from the 60 bundled synthetic bills and the committed readings in
+data/cache, in cache-only mode: the AI is never called, so the demo costs nothing and cannot spend
+anyone's quota. Every visitor gets a private copy of that ledger, so one visitor's approvals never show
+up for another. A restart resets everything."""
+import shutil
+import tempfile
+import threading
+import time
+from collections import deque
+from pathlib import Path
+from typing import Callable
+
+from agent import run as agent_run
+
+ROOT = Path(__file__).resolve().parent.parent
+DEMO_BILLS = ROOT / "demo" / "bills"
+DEMO_MONTH = "2026-11"
+EXPECTED_BILLS = 60
+
+# Bills a visitor can send through the live "check a bill" reader (label -> bill id).
+SAMPLES = {"B004": "a clean purchase", "B012": "a clean purchase from another state (IGST)",
+           "B014": "planted error: wrong total", "B003": "planted error: invalid supplier GSTIN",
+           "B011": "planted error: old 12% rate", "B022": "planted defect: rotated image"}
+
+
+class DemoBuildError(Exception):
+    pass
+
+
+def build_seed(db_path: Path) -> dict:
+    """Run the real pipeline on the bundled bills, reading ONLY from the cache. Fails loudly if any
+    bill would need the AI (a changed image or prompt), rather than quietly calling it."""
+    db_path.unlink(missing_ok=True)
+    summary = agent_run.run(DEMO_MONTH, DEMO_BILLS, workers=2, db_path=db_path, use_second_look=True,
+                            use_second_opinion=False, cache_only=True)
+    counts = summary["counts"]
+    if summary["not_processed"] or counts["failed"] or counts["posted"] + counts["flagged"] != EXPECTED_BILLS:
+        raise DemoBuildError(f"The demo ledger did not build cleanly from the cache: {counts}. "
+                             "The bundled images and data/cache have probably drifted apart.")
+    return counts
+
+
+def new_session_ledger(seed: Path) -> Path:
+    """A private copy of the seed ledger for one visitor."""
+    folder = Path(tempfile.mkdtemp(prefix="demo-session-"))
+    target = folder / "ledger.db"
+    shutil.copy(seed, target)
+    return target
+
+
+def reset_session_ledger(session_ledger: Path, seed: Path) -> None:
+    shutil.copy(seed, session_ledger)
+
+
+class UsageLimiter:
+    """At most `max_events` AI calls per `window_s` seconds across ALL visitors of this process. Per-session
+    limits are easy to dodge by opening a new session; this one protects the shared API key."""
+    def __init__(self, max_events: int, window_s: float = 3600, clock: Callable[[], float] = time.time):
+        self.max_events, self.window_s, self.clock = max_events, window_s, clock
+        self._events: deque = deque()
+        self._lock = threading.Lock()
+
+    def _trim(self) -> None:
+        cutoff = self.clock() - self.window_s
+        while self._events and self._events[0] <= cutoff:
+            self._events.popleft()
+
+    def allow(self) -> bool:
+        with self._lock:
+            self._trim()
+            if len(self._events) >= self.max_events:
+                return False
+            self._events.append(self.clock())
+            return True
+
+    def remaining(self) -> int:
+        with self._lock:
+            self._trim()
+            return self.max_events - len(self._events)

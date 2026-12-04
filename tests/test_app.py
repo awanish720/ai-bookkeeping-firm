@@ -18,10 +18,11 @@ def open_app(tmp_path, monkeypatch):
     return AppTest.from_file(APP, default_timeout=60).run(), db
 
 
-def test_all_five_tabs_render_and_the_draft_is_labelled(tmp_path, monkeypatch):
+def test_all_six_tabs_render_and_the_draft_is_labelled(tmp_path, monkeypatch):
     at, _ = open_app(tmp_path, monkeypatch)
     assert not at.exception
-    assert [t.label for t in at.tabs] == ["Draft", "Review queue", "Agent trace", "Owner summary", "Evals"]
+    assert [t.label for t in at.tabs] == ["Draft", "Review queue", "Agent trace", "Owner summary", "Evals",
+                                          "Check a bill"]
     assert any("Draft for accountant approval" in w.value for w in at.warning)
     assert any(m.label == "Credit ON HOLD" for m in at.metric)
 

@@ -2,13 +2,16 @@
 
 The bill is read, repaired, validated and compared with the ledger for duplicates, and the result says what
 WOULD happen. Nothing is ever posted from here."""
+import io
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
 from agent.run import is_low_confidence
-from tools.extract import extract_bill
+from PIL import Image, UnidentifiedImageError
+
+from tools.extract import ExtractError, extract_bill
 from tools.normalize import normalize_bill
 from tools.validate import Issue, validate_bill
 
@@ -25,6 +28,17 @@ class BillCheck:
     repairs: list
     issues: list          # [Issue]
     outcome: str          # "would_post" or "would_review"
+
+
+def require_image(data: bytes) -> None:
+    """Cheap local guard (no AI): reject empty or non-image bytes, so they never cost an AI call."""
+    if not data:
+        raise ExtractError("The file is empty.")
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            img.verify()
+    except (UnidentifiedImageError, OSError):
+        raise ExtractError("That is not a readable image. Upload a PNG or JPG of a bill.")
 
 
 def check_bill_bytes(data: bytes, client: dict, month: str,

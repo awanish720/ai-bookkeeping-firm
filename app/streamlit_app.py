@@ -1,11 +1,16 @@
 """Review UI for the AI bookkeeping firm.   streamlit run app/streamlit_app.py
 
-Five tabs: Draft (GSTR-3B-style, held credit, pending bills), Review queue (approve/reject with
+Six tabs: Draft (GSTR-3B-style, held credit, pending bills), Review queue (approve/reject with
 the draft recalculated), Agent trace (live step log), Owner summary (Gemini words the computed
-numbers), Evals (version comparison). The agent prepares; it never files."""
+numbers), Evals (version comparison), Check a bill (read one image, nothing is posted).
+DEMO_MODE=1 (the Hugging Face Space): the ledger is rebuilt from the bundled synthetic bills and the
+committed cache, never calling the AI, and every visitor gets a private copy. The agent prepares; it never files."""
 import json
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from decimal import Decimal
 from pathlib import Path
 
@@ -15,11 +20,16 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agent import gst, summary          # noqa: E402
-from tools.ledger import Ledger          # noqa: E402
+from agent import check, gst, llm, summary   # noqa: E402
+from app import demo                          # noqa: E402
+from tools.extract import ExtractError        # noqa: E402
+from tools.ledger import Ledger               # noqa: E402
 
 HEADS = ("cgst", "sgst", "igst")
-TRACE_DIR, RESULTS_DIR, BILLS_DIR = ROOT / "traces", ROOT / "evals" / "results", ROOT / "data" / "bills"
+DEMO = os.getenv("DEMO_MODE") == "1"
+MAX_CHECKS, MAX_UPLOAD_BYTES = 5, 5 * 1024 * 1024        # per session; one image at most 5 MB
+TRACE_DIR, RESULTS_DIR = ROOT / "traces", ROOT / "evals" / "results"
+BILLS_DIR = demo.DEMO_BILLS if DEMO else ROOT / "data" / "bills"
 
 st.set_page_config(page_title="AI Bookkeeping Firm", layout="wide")
 client = json.loads((ROOT / "data" / "client.json").read_text())
@@ -35,26 +45,56 @@ def head_row(label: str, d: dict) -> dict:
 
 # ---------------------------------------------------------------- sidebar ----
 
+@st.cache_resource(show_spinner="Building the demo ledger from the synthetic bills...")
+def demo_seed_path() -> str:
+    """Once per process: rebuild the ledger from the bundled bills and the cache (no AI calls)."""
+    seed = Path(tempfile.mkdtemp(prefix="demo-seed-")) / "seed.db"
+    demo.build_seed(seed)
+    return str(seed)
+
+
+@st.cache_resource
+def ai_limiter() -> demo.UsageLimiter:
+    """One cap on AI calls per hour across ALL visitors, to protect the shared API key."""
+    return demo.UsageLimiter(int(os.getenv("MAX_AI_CALLS_PER_HOUR", "40")))
+
+
 st.title("AI Bookkeeping Firm")
 st.caption(f"{client['name']}  |  GSTIN {client['gstin']}  |  the agent prepares, a human approves, nothing is filed")
-month = st.sidebar.text_input("Month (YYYY-MM)", value="2026-11")
-ledger = Ledger()
+if DEMO:
+    st.info("Demo with synthetic bills. Resets on restart.")
+    seed = Path(demo_seed_path())
+    if "ledger_path" not in st.session_state:                  # every visitor gets a private ledger
+        st.session_state["ledger_path"] = str(demo.new_session_ledger(seed))
+    ledger_path = st.session_state["ledger_path"]
+else:
+    ledger_path = None
+month = st.sidebar.text_input("Month (YYYY-MM)", value="2026-11", disabled=DEMO)
+ledger = Ledger(ledger_path)
 counts = ledger.counts(month)
 st.sidebar.metric("Posted bills", counts["posted"])
 st.sidebar.metric("In review queue", len(ledger.review_items(month)))
 st.sidebar.metric("Failed to read", counts["failed"])
 
-proc = st.session_state.get("agent_proc")
-running = proc is not None and proc.poll() is None
-if st.sidebar.button("Run the agent on this month", disabled=running):
-    log = open(ROOT / "traces" / "ui_run.log", "w") if (ROOT / "traces").exists() else None
-    st.session_state["agent_proc"] = subprocess.Popen(
-        [sys.executable, "-m", "agent.run", "--month", month], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-    st.rerun()
-if running:
-    st.sidebar.info("Agent is running. Watch the Agent trace tab.")
-st.sidebar.caption("Re-running re-reads the bills (cached answers are reused) and clears review decisions "
-                   "for the month.")
+running = False
+if DEMO:
+    if st.sidebar.button("Reset my demo"):
+        demo.reset_session_ledger(Path(ledger_path), seed)
+        st.session_state["flash"] = ("ok", "Demo reset: all review decisions undone.")
+        st.rerun()
+    st.sidebar.caption("Your approvals and rejections are private to this browser session.")
+else:
+    proc = st.session_state.get("agent_proc")
+    running = proc is not None and proc.poll() is None
+    if st.sidebar.button("Run the agent on this month", disabled=running):
+        log = open(ROOT / "traces" / "ui_run.log", "w") if (ROOT / "traces").exists() else None
+        st.session_state["agent_proc"] = subprocess.Popen(
+            [sys.executable, "-m", "agent.run", "--month", month], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+        st.rerun()
+    if running:
+        st.sidebar.info("Agent is running. Watch the Agent trace tab.")
+    st.sidebar.caption("Re-running re-reads the bills (cached answers are reused) and clears review decisions "
+                       "for the month.")
 
 flash = st.session_state.pop("flash", None)
 if flash:
@@ -65,8 +105,8 @@ if counts == {"posted": 0, "flagged": 0, "failed": 0}:
             f"or run:  python -m agent.run --month {month}")
 
 draft = gst.compute_draft(ledger, month, client)
-tab_draft, tab_review, tab_trace, tab_summary, tab_evals = st.tabs(
-    ["Draft", "Review queue", "Agent trace", "Owner summary", "Evals"])
+tab_draft, tab_review, tab_trace, tab_summary, tab_evals, tab_check = st.tabs(
+    ["Draft", "Review queue", "Agent trace", "Owner summary", "Evals", "Check a bill"])
 
 # ------------------------------------------------------------------ draft ----
 
@@ -171,8 +211,12 @@ with tab_summary:
     st.write("Gemini writes this from the computed numbers only. Every money figure in the text is checked "
              "against the draft; if it invents one, a plain version is shown instead.")
     if st.button("Write the owner summary"):
-        with st.spinner("Writing..."):
-            st.session_state["summary"] = summary.owner_summary(draft)
+        if ai_limiter().allow():
+            with st.spinner("Writing..."):
+                st.session_state["summary"] = summary.owner_summary(draft)
+        else:
+            st.session_state["summary"] = {"text": summary.template_summary(draft), "source": "template", "model": "",
+                                           "note": "the demo's hourly limit for AI calls is used up; plain version shown"}
     result = st.session_state.get("summary")
     if result:
         st.info(result["text"])
@@ -211,5 +255,52 @@ with tab_evals:
             st.write(f"- x{c['count']}  {c['cause']}")
         with st.expander("Per-bill results"):
             st.dataframe(pd.DataFrame(latest["details"]["per_bill"]).astype(str), hide_index=True)
+
+# ------------------------------------------------------------ check a bill ----
+
+with tab_check:
+    st.write("Send one bill image through the same reader and checks the agent uses. It shows what *would* "
+             "happen. **Nothing is posted to the ledger.**")
+    used = st.session_state.get("checks_used", 0)
+    left = MAX_CHECKS - used
+    st.caption(f"{left} of {MAX_CHECKS} checks left in this session. Images only (PNG or JPG), up to 5 MB. "
+               "The reading is done by an AI model, so it takes a few seconds.")
+    source = st.radio("Which bill?", ["Upload an image", "Use a sample bill"], horizontal=True, key="check_source")
+    data, is_sample = None, False
+    if source == "Upload an image":
+        up = st.file_uploader("Bill image", type=["png", "jpg", "jpeg"], key="check_upload")
+        if up is not None:
+            data = up.getvalue()
+    else:
+        pick = st.selectbox("Sample bill", list(demo.SAMPLES), format_func=lambda b: f"{b}: {demo.SAMPLES[b]}")
+        sample_path = demo.DEMO_BILLS / f"{pick}.png"
+        if sample_path.exists():
+            data, is_sample = sample_path.read_bytes(), True
+            st.image(data, width=280)
+        st.caption("Sample bills are already in the demo ledger, so the duplicate check is skipped for them.")
+    if st.button("Check this bill", disabled=data is None or left <= 0):
+        try:
+            if len(data) > MAX_UPLOAD_BYTES:
+                raise ExtractError("That image is larger than 5 MB.")
+            check.require_image(data)                         # cheap local guard: no AI call yet
+            if not ai_limiter().allow():
+                raise llm.LLMError("The demo has reached its hourly limit for AI reads. Please try again later.")
+            st.session_state["checks_used"] = used + 1        # counts only real images that reach the AI
+            with st.spinner("Reading the bill..."):
+                found = check.check_bill_bytes(data, client, month, None if is_sample else ledger.is_duplicate)
+        except (ExtractError, llm.LLMError) as e:
+            st.error(str(e))
+        else:
+            (st.success if found.outcome == "would_post" else st.warning)(
+                "Would be posted to the ledger." if found.outcome == "would_post"
+                else "Would go to the review queue.")
+            st.write(f"Invoice **{found.invoice_no}** | {found.date} | seller {found.seller_gstin} | "
+                     f"buyer {found.buyer_gstin or '(none)'} | printed total Rs. {found.printed_total:,.2f} | "
+                     f"confidence {found.confidence:.2f} | {found.kind or 'direction unknown'}")
+            for issue in found.issues:
+                st.write(f"- **{issue.code}**: {issue.message}")
+            for note in found.repairs:
+                st.caption(f"Repair applied: {note}")
+            st.caption("Nothing was posted.")
 
 ledger.close()

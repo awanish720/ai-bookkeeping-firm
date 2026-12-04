@@ -1,0 +1,6 @@
+# Streamlit settings for local runs. The Hugging Face Space uses its own copy (deploy/space/).
+[server]
+maxUploadSize = 5            # MB: the "Check a bill" tab accepts images up to 5 MB
+
+[browser]
+gatherUsageStats = false
