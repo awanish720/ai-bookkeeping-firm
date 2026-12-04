@@ -1,0 +1,42 @@
+name: tests
+
+# Runs the test suite on every push and pull request. No API keys are set anywhere in this workflow:
+# every test uses fakes or mocks, so a green run proves nothing depends on a live service.
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the tests (no API keys)
+        run: pytest -q
+        env:
+          GEMINI_API_KEY: ""
+          OLOSTEP_API_KEY: ""
+
+  space-bundle:
+    # Checks that the Hugging Face Space files still assemble and pass the secret scan.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the Space files
+        run: scripts/make_space.sh build/space
+      - name: Check the bundle has what the Space needs and nothing it must not
+        run: |
+          test -f build/space/Dockerfile
+          test -f build/space/README.md
+          test -f build/space/app/streamlit_app.py
+          test "$(ls build/space/demo/bills | wc -l)" -eq 60
+          test "$(ls build/space/data/cache/B*.json | wc -l)" -ge 60
+          ! find build/space \( -name ".env*" -o -name "*.db" \) | grep -q .
