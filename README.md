@@ -69,7 +69,7 @@ accountant approves        (nothing is ever filed)
 | Repairs | `tools/normalize.py` | Safe GSTIN repairs; the client's own GSTIN is matched, suppliers never are |
 | Ledger | `tools/ledger.py` | SQLite: posted bills, review queue, failures; money stored as exact decimal text; a unique index blocks double-posting |
 | API | `app/api.py` | FastAPI: draft, review queue, approve/reject, check one bill without posting; optional `API_KEY` for POST |
-| Rate check | `tools/verify_rates.py` | Checks the slab table against an official government rate page through Olostep |
+| Rate check | `tools/verify_rates.py` | Verifies the slab table against the official chart through Olostep; `--strict` for the weekly monitor |
 | UI | `app/streamlit_app.py` | Draft, review queue (approve or reject, draft recalculates), live agent trace, owner summary, evals |
 | Synthetic data | `data/generate_bills.py` | Fixed-seed bills as images, ground-truth JSON, planted errors |
 | Evals | `evals/run_evals.py` | Scores the agent against the ground truth, saves versioned results |
@@ -107,7 +107,8 @@ python -m agent.gst --month 2026-11          # print the GSTR-3B-style draft (al
 streamlit run app/streamlit_app.py           # the review UI
 python evals/run_evals.py --version v4       # score the agent against the ground truth
 pytest -q                                    # unit tests (no network, no API key needed)
-python -m tools.verify_rates                 # re-check the slab table against an official page via Olostep
+python -m tools.verify_rates                 # re-check the slab table against the official chart via Olostep
+python -m tools.verify_rates --strict        # same, but fail if a slab stops matching or the chart changed
 uvicorn app.api:app --port 8000              # the HTTP API; interactive docs at http://localhost:8000/docs
 ```
 
@@ -247,6 +248,34 @@ compared as text); it was fixed, tested, and v1 was re-scored from the same cach
 (fixing a letter read as a digit, accepted only if the checksum then passes) changed 8 of 60 bills in the last run,
 which is why raw and repaired accuracy are reported separately.
 
+## How we use Olostep
+
+GST slabs change by government notification, and a bookkeeping agent is only as good as its rate table. We use
+[Olostep](https://www.olostep.com) to tie that table to an **official government source** and keep it tied:
+
+1. **Verify.** `python -m tools.verify_rates` fetches the official consolidated GST rate chart (an official state tax
+   department compilation of GST rates, West Bengal, compiled from the CBIC notifications) through Olostep and checks
+   every slab in `data/gst_rates.json` against the chart's rates for that item's HSN heading. **Last run: 28 of 28
+   match.** The source URL, fetch time, Olostep scrape id and the PDF's SHA-256 are saved in `data/rate_sources.json`.
+2. **Enforce.** The validator uses the verified table on every bill line: a real slab that is wrong for the item
+   (say 18% on rice) is flagged `rate_mismatch`, and the GST engine treats it like an abolished rate: purchase
+   credit is held, a sale counts at the correct slab. (Unit-tested; the 15 planted errors do not include this case,
+   so the evals neither prove nor disprove it, and it raised no false flags on the 60 real readings.)
+3. **Show.** Every draft, API response, agent trace and the UI's "Rate sources" panel says which official source the
+   slabs were verified against and when. The draft warns if that check is missing, failed, or more than 30 days old.
+4. **Monitor.** A weekly GitHub Actions job (`.github/workflows/rates-monitor.yml`) re-fetches the chart through Olostep
+   with `--strict` and **fails if a slab stops matching or the official chart's content changes** (new notification),
+   so a rate change cannot slip by unnoticed. It needs the repository secret `OLOSTEP_API_KEY` (GitHub: Settings,
+   Secrets and variables, Actions); without it the job skips with a warning. About one Olostep request per week.
+
+**Boundaries.** Only official `https://*.gov.in` / `*.nic.in` pages can be fetched. Nothing about any business,
+person or GSTIN is ever sent to Olostep, and it is not used while reading bills.
+
+**What it took.** From Olostep's default region the government site timed out, so requests are routed through India
+(`country: IN`). Olostep returns a PDF's raw bytes rather than its text, so the tool asks for the original file
+(`raw_pdf`), decodes Olostep's stored copy (byte-identical to a direct download, checked by SHA-256) and reads the
+text locally with `pypdf`.
+
 ## Credits
 
 Every open-source library, API, model and AI tool used in this project. Updated whenever a dependency is added.
@@ -318,7 +347,10 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - **API security.** There are no user accounts. Optional `API_KEY` protects the POST routes (approve, reject,
   check) with a single shared key; the GET routes are always open. Put it behind real authentication before it
   holds real data.
-- **Keploy coverage.** The recorded cases cover reads and guardrail errors only (13 cases). Anything that changes the
+- **Rate monitoring watches one URL.** If the state publishes a new compilation at a new address, the monitor will
+  not find it by itself; the URL in `tools/verify_rates.py` has to be updated by hand.
+- **Keploy coverage.** The recorded cases cover reads and guardrail errors only (13 cases). Keploy's comparison also
+  tolerates fields added to a response (it checks the recorded ones), so new fields need a re-recording to be covered. Anything that changes the
   ledger, and the endpoint that calls the AI model, is tested with `pytest` and fakes instead, because their
   results are not repeatable across replays. Recording on macOS needs Docker.
 - **The demo spends a shared key.** The live demo uses one Gemini key for the live "Check a bill" tab and the owner
