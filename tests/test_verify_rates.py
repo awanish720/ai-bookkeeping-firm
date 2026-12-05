@@ -6,7 +6,8 @@ import pytest
 
 from tools import verify_rates as vr
 
-GOV = "https://comtax.wb.gov.in/GST/chart.pdf"
+GOV = "https://comtax.wb.gov.in/GST/rates.html"          # an HTML page: markdown route
+GOV_PDF = "https://comtax.wb.gov.in/GST/chart.pdf"      # a PDF: raw_pdf route
 
 # Rows in the layout of the real consolidated chart (text extracted from the PDF).
 CHART_TEXT = """
@@ -56,9 +57,10 @@ def test_fetch_sends_the_right_request_and_reads_markdown_content():
     def handler(request):
         seen["auth"], seen["body"] = request.headers["authorization"], json.loads(request.content)
         return ok_response()
-    text, scrape_id = vr.fetch_page(GOV, api_key="k123", client=mock_client(handler))
-    assert "Chocolates" in text and scrape_id == "scrape_123"
-    assert seen["auth"] == "Bearer k123" and seen["body"] == {"url_to_scrape": GOV, "formats": ["markdown"]}
+    text, scrape_id, pdf_hash = vr.fetch_page(GOV, api_key="k123", client=mock_client(handler))
+    assert "Chocolates" in text and scrape_id == "scrape_123" and pdf_hash == ""
+    assert seen["auth"] == "Bearer k123"
+    assert seen["body"] == {"url_to_scrape": GOV, "formats": ["markdown"], "country": "IN"}
 
 
 def test_only_official_government_pages_are_allowed():
@@ -86,7 +88,7 @@ def test_a_gateway_timeout_is_retried_once():
     def handler(request):
         calls.append(1)
         return httpx.Response(504, json={}) if len(calls) == 1 else ok_response()
-    text, _ = vr.fetch_page(GOV, "k", mock_client(handler))
+    text, _, _ = vr.fetch_page(GOV, "k", mock_client(handler))
     assert len(calls) == 2 and text
 
 
@@ -108,3 +110,54 @@ def test_a_page_with_no_rate_rows_is_reported_not_trusted(tmp_path):
     table_file.write_text(json.dumps(TABLE))
     with pytest.raises(vr.OlostepError, match="no rate rows"):
         vr.run(GOV, tmp_path / "o.json", table_file, client=mock_client(lambda r: ok_response("hello world")), api_key="k")
+
+
+def test_a_slow_olostep_is_reported_as_a_timeout_not_as_no_internet():
+    def slow(request):
+        raise httpx.ReadTimeout("too slow")
+    with pytest.raises(vr.OlostepError, match="did not answer"):
+        vr.fetch_page(GOV, "k", mock_client(slow))
+
+
+def test_two_olostep_timeouts_in_a_row_give_a_clear_message():
+    with pytest.raises(vr.OlostepError, match="timed out while scraping"):
+        vr.fetch_page(GOV, "k", mock_client(lambda r: httpx.Response(504, json={})))
+
+
+
+# ---- PDF route: Olostep fetches the file, we decode its stored copy and read the text locally
+
+import base64
+
+FAKE_PDF = b"%PDF-1.4 a pretend pdf"
+HOSTED = "https://olostep-storage.example/copy.txt"
+
+
+def pdf_client(stored: bytes, seen: dict = None):
+    def handler(request):
+        if request.url.host == "api.olostep.com":
+            if seen is not None:
+                seen["body"] = json.loads(request.content)
+            return httpx.Response(200, json={"id": "scrape_pdf", "result": {"markdown_hosted_url": HOSTED}})
+        return httpx.Response(200, content=stored)            # the stored copy
+    return mock_client(handler)
+
+
+def test_pdf_route_asks_for_the_raw_file_decodes_the_stored_copy_and_reads_it_locally(monkeypatch):
+    got = {}
+    monkeypatch.setattr(vr, "_pdf_text", lambda pdf: got.setdefault("pdf", pdf) and CHART_TEXT)
+    seen = {}
+    text, scrape_id, pdf_hash = vr.fetch_page(GOV_PDF, "k", pdf_client(base64.b64encode(FAKE_PDF), seen))
+    assert seen["body"] == {"url_to_scrape": GOV_PDF, "formats": ["raw_pdf"], "country": "IN"}
+    assert got["pdf"] == FAKE_PDF                              # base64 decoded back to the exact bytes
+    assert text == CHART_TEXT and scrape_id == "scrape_pdf" and len(pdf_hash) == 64
+
+
+def test_pdf_route_also_accepts_a_plain_stored_pdf(monkeypatch):
+    monkeypatch.setattr(vr, "_pdf_text", lambda pdf: CHART_TEXT if pdf == FAKE_PDF else "")
+    assert vr.fetch_page(GOV_PDF, "k", pdf_client(FAKE_PDF))[0] == CHART_TEXT
+
+
+def test_a_stored_copy_that_is_not_a_pdf_is_refused():
+    with pytest.raises(vr.OlostepError, match="not a PDF"):
+        vr.fetch_page(GOV_PDF, "k", pdf_client(b"<html>sorry</html>"))

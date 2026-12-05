@@ -1,0 +1,403 @@
+{
+  "source_url": "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf",
+  "source_description": "official state tax department compilation of GST rates (West Bengal Commercial Taxes Directorate), compiled from CBIC Notification 9/2025-Central Tax (Rate); not a CBIC page",
+  "fetched_at": "2026-12-05T10:38:20",
+  "fetched_via": "Olostep /v1/scrapes, format raw_pdf, country IN; PDF text extracted locally with pypdf",
+  "olostep_scrape_id": "scrape_d2440nkzqmjd",
+  "source_pdf_sha256": "a8c54a1448af175bedc966845b6d11bc7dc69f2ba0ed42ae066f335840959c03",
+  "table_effective_from": "2025-09-22",
+  "items_checked": 28,
+  "items_ok": 28,
+  "mismatches": [],
+  "not_found": [],
+  "rows_parsed": 1368,
+  "results": [
+    {
+      "item": "Ponni Rice",
+      "hsn": "1006",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1006 Rice, other than pre-packaged and labelled",
+        "1006 Rice, pre-packaged and labelled"
+      ]
+    },
+    {
+      "item": "Toor Dal",
+      "hsn": "0713",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0713 Dried leguminous vegetables, shelled, whether or not skinned or split other than pre-packaged and labelle",
+        "0713 Dried leguminous vegetables, shelled, whether or not skinned or split pre-packaged and labelled; Guar gum"
+      ]
+    },
+    {
+      "item": "Moong Dal",
+      "hsn": "0713",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0713 Dried leguminous vegetables, shelled, whether or not skinned or split other than pre-packaged and labelle",
+        "0713 Dried leguminous vegetables, shelled, whether or not skinned or split pre-packaged and labelled; Guar gum"
+      ]
+    },
+    {
+      "item": "Wheat Atta",
+      "hsn": "1101",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1101 Wheat or meslin flour, other than pre-packaged and labelled",
+        "1101 Wheat or meslin flour, pre-packaged and labelled"
+      ]
+    },
+    {
+      "item": "Sugar",
+      "hsn": "1701",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1701 or 1702 (i) Jaggery of all types including Cane Jaggery (gur), Palmyra Jaggery, other than pre-packaged a",
+        "1701 Cane or beet sugar and chemically pure sucrose, in solid form including refined sugar containing added fl",
+        "1701 or1702 Jaggery of all types including Cane Jaggery (gur), Palmyra Jaggery, Khandsari Sugar, Rab, pre-pack"
+      ]
+    },
+    {
+      "item": "Iodised Salt 1kg",
+      "hsn": "2501",
+      "our_slab": 0,
+      "chart_rates_for_heading": [
+        0
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "2501 Salt (including table salt and denatured salt) and pure sodium chloride, whether or not in aqueous soluti"
+      ]
+    },
+    {
+      "item": "Sunflower Oil 1L",
+      "hsn": "1512",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1512 Sunflower-seed, safflower or cotton-seed oil and fractions thereof, whether or not refined, but not chemi"
+      ]
+    },
+    {
+      "item": "Groundnut Oil 1L",
+      "hsn": "1508",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1508 Ground-nut oil and its fractions, whether or not refined, but not chemically modified"
+      ]
+    },
+    {
+      "item": "Turmeric Powder 100g",
+      "hsn": "0910",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0910 11 10 Fresh ginger, other than in processed form",
+        "0910 30 10 Fresh turmeric, other than in processed form",
+        "0910 [other than 0910 11 10, 0910 30 10] Ginger other than fresh ginger, saffron, turmeric (curcuma) other tha"
+      ]
+    },
+    {
+      "item": "Red Chilli Powder 100g",
+      "hsn": "0904",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0904 Pepper of the genus Piper; dried or crushed or ground fruits of the genus Capsicum or of the genus Piment"
+      ]
+    },
+    {
+      "item": "UHT Milk 1L",
+      "hsn": "0401",
+      "our_slab": 0,
+      "chart_rates_for_heading": [
+        0
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0401 Fresh milk and pasteurised milk, including separated milk, milk and cream, not concentrated nor containin"
+      ]
+    },
+    {
+      "item": "Paneer 200g",
+      "hsn": "0406",
+      "our_slab": 0,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0406 Chena or paneer, whether or not pre-packaged and labelled",
+        "0406 Cheese, other than chena or paneer"
+      ]
+    },
+    {
+      "item": "Ghee 500ml",
+      "hsn": "0405",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0405 Butter and other fats and oils derived from milk, including ghee; dairy spreads"
+      ]
+    },
+    {
+      "item": "Butter 100g",
+      "hsn": "0405",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0405 Butter and other fats and oils derived from milk, including ghee; dairy spreads"
+      ]
+    },
+    {
+      "item": "Glucose Biscuits 150g",
+      "hsn": "1905",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1905 Pappad, by whatever name it is known",
+        "1905 or 2106 Khakhra; Bread (branded or otherwise), Pizza bread, roti, chapathi, paratha, parotta and other In",
+        "1905 Pastry, cakes, biscuits and other bakers\u2019 wares, whether or not containing cocoa; communion wafers, empty"
+      ]
+    },
+    {
+      "item": "Cream Biscuits 100g",
+      "hsn": "1905",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1905 Pappad, by whatever name it is known",
+        "1905 or 2106 Khakhra; Bread (branded or otherwise), Pizza bread, roti, chapathi, paratha, parotta and other In",
+        "1905 Pastry, cakes, biscuits and other bakers\u2019 wares, whether or not containing cocoa; communion wafers, empty"
+      ]
+    },
+    {
+      "item": "Mixture Namkeen 200g",
+      "hsn": "2106",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5,
+        40
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1905 or 2106 Khakhra; Bread (branded or otherwise), Pizza bread, roti, chapathi, paratha, parotta and other In",
+        "2106 Prasadam supplied by religious places like temples, mosques, churches, gurudwaras, dargahs, etc",
+        "2106 Texturised vegetable proteins (soya bari), Bari made of pulses including mungodi and batters; Roasted Gra"
+      ]
+    },
+    {
+      "item": "Chocolate Bar 40g",
+      "hsn": "1806",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1806 Chocolates and other food preparations containing cocoa"
+      ]
+    },
+    {
+      "item": "Tea Powder 250g",
+      "hsn": "0902",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0902 Unprocessed green leaves of tea",
+        "0902 Tea, whether or not flavoured [other than unprocessed green leaves of tea]"
+      ]
+    },
+    {
+      "item": "Filter Coffee Powder 200g",
+      "hsn": "0901",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        0,
+        5
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "0901 Coffee beans, not roasted",
+        "0901 Coffee roasted, whether or not decaffeinated; coffee husks and skins; coffee substitutes containing coffe"
+      ]
+    },
+    {
+      "item": "Toilet Soap 100g",
+      "hsn": "3401",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "3401 Toilet Soap (other than industrial soap) in the form of bars, cakes, moulded pieces or shapes",
+        "3401 Soap; organic surface-active products and preparations for use as soap, in the form of cakes, moulded pie"
+      ]
+    },
+    {
+      "item": "Toothpaste 150g",
+      "hsn": "3306",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "3306 Toothpaste",
+        "3306 10 10 Tooth powder",
+        "3306 20 00 Yarn used to clean between the teeth (Dental floss)"
+      ]
+    },
+    {
+      "item": "Shampoo 180ml",
+      "hsn": "3305",
+      "our_slab": 5,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "1404 or 3305 Mehendi paste in cones",
+        "3305 Hair oil, shampoo",
+        "3305 Preparations for use on the hair [other than mehendi paste in cones, hair oil, shampoo]"
+      ]
+    },
+    {
+      "item": "Detergent Powder 1kg",
+      "hsn": "3402",
+      "our_slab": 18,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "3402 Sulphonated castor oil, fish oil or sperm oil",
+        "3402 Organic surface-active agents (other than soap); surface- active preparations, washing preparations (incl"
+      ]
+    },
+    {
+      "item": "Dishwash Liquid 500ml",
+      "hsn": "3402",
+      "our_slab": 18,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "3402 Sulphonated castor oil, fish oil or sperm oil",
+        "3402 Organic surface-active agents (other than soap); surface- active preparations, washing preparations (incl"
+      ]
+    },
+    {
+      "item": "Floor Cleaner 1L",
+      "hsn": "3402",
+      "our_slab": 18,
+      "chart_rates_for_heading": [
+        5,
+        18
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "3402 Sulphonated castor oil, fish oil or sperm oil",
+        "3402 Organic surface-active agents (other than soap); surface- active preparations, washing preparations (incl"
+      ]
+    },
+    {
+      "item": "Cola Soft Drink 750ml",
+      "hsn": "2202",
+      "our_slab": 40,
+      "chart_rates_for_heading": [
+        5,
+        40
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "2202 99 Plant-based milk drinks, ready for direct consumption as beverages",
+        "2202 99 10 Soya milk drinks, whether or not sweetened or flavoured",
+        "2202 99 20 Fruit pulp or fruit juice based drinks [other than Carbonated Beverages of Fruit Drink or Carbonate"
+      ]
+    },
+    {
+      "item": "Orange Aerated Drink 600ml",
+      "hsn": "2202",
+      "our_slab": 40,
+      "chart_rates_for_heading": [
+        5,
+        40
+      ],
+      "status": "ok",
+      "chart_rows": [
+        "2202 99 Plant-based milk drinks, ready for direct consumption as beverages",
+        "2202 99 10 Soya milk drinks, whether or not sweetened or flavoured",
+        "2202 99 20 Fruit pulp or fruit juice based drinks [other than Carbonated Beverages of Fruit Drink or Carbonate"
+      ]
+    }
+  ],
+  "note": "An item is 'ok' when our slab appears among the rates the chart lists for its HSN heading. Conditions such as 'pre-packaged and labelled' are not checked: a human reads the rows."
+}

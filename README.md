@@ -263,6 +263,7 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - [Pydantic](https://pypi.org/project/pydantic/): structured data and LLM output schemas.
 - [python-dotenv](https://pypi.org/project/python-dotenv/): loads settings and keys from `.env`.
 - [Streamlit](https://pypi.org/project/streamlit/): the review UI.
+- [pypdf](https://pypi.org/project/pypdf/): reads the text of the official GST rate chart (a PDF) for the rate check.
 - [pandas](https://pypi.org/project/pandas/): tables in the review UI.
 - [HTTPX](https://pypi.org/project/httpx/): HTTP calls to the Olostep API (also used by the Gemini SDK).
 - [FastAPI](https://pypi.org/project/fastapi/) and [Uvicorn](https://pypi.org/project/uvicorn/): the API.
@@ -271,12 +272,15 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 
 **Partner tools**
 - [Olostep](https://www.olostep.com) (web scraping API): `tools/verify_rates.py` sends Olostep the URL of an
-  official government rate page (only `https://*.gov.in` / `*.nic.in` are allowed) and gets the page text back.
-  The default page is an *official state tax department compilation of GST rates* (the West Bengal Commercial Taxes
-  Directorate's consolidated chart, which compiles the CBIC rate notifications), not a CBIC page. It then checks every item in `data/gst_rates.json` against the chart's rates for that item's HSN heading
-  and saves the source URL, fetch date and any mismatches to `data/rate_sources.json`. It never sends anything
-  about a business, person or GSTIN, and it is not used while processing bills. The tests run with a mocked
-  Olostep response; a live check needs `OLOSTEP_API_KEY` in `.env`.
+  official government rate page (only `https://*.gov.in` / `*.nic.in` are allowed) and gets the page back. The default
+  page is an *official state tax department compilation of GST rates* (the West Bengal Commercial Taxes Directorate's
+  consolidated chart, which compiles the CBIC rate notifications), not a CBIC page. It is an 86-page PDF: Olostep fetches
+  the original file (format `raw_pdf`, routed through India with `country: IN`, because from its default region the site
+  timed out), the tool decodes Olostep's stored copy and reads the text locally with `pypdf`, then checks every item in
+  `data/gst_rates.json` against the chart's rates for that item's HSN heading. The source URL, fetch date, Olostep scrape
+  id, the PDF's SHA-256 and any mismatches are saved to `data/rate_sources.json`. **Last run (5 Dec 2026): 28 of 28 items
+  match, 0 mismatches.** It never sends anything about a business, person or GSTIN, and it is not used while processing
+  bills. The tests run with a mocked Olostep response; a live check needs `OLOSTEP_API_KEY` in `.env`.
 - [Keploy](https://github.com/keploy/keploy) (open-source API test tool, v3.7.42, binary from its GitHub releases; docs at [keploy.io](https://keploy.io)): records real HTTP calls to the API as test cases
   and replays them against a fresh container. `scripts/keploy.sh` drives it; the 13 recorded cases are in
   `keploy/test-set-0/`. It runs the API inside Docker on macOS. It records nothing about business data beyond the
@@ -306,8 +310,9 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   interest, late fee, blocked credit or place-of-supply rules beyond comparing state codes; tax is rounded per line.
   Credit is set against tax in the legal order (IGST credit first), with no other cross-head rules.
 - **Rate table.** Slabs for our 28 catalogue items are checked against an official state tax department
-  compilation of GST rates (West Bengal), which is "for reference only". The Olostep-based re-check
-  (`tools/verify_rates.py`) is implemented and tested with a mocked response; its first live run is still pending.
+  compilation of GST rates (West Bengal), which is "for reference only". The live Olostep re-check on 5 Dec 2026 found
+  all 28 slabs among the chart's rates for their HSN headings; it cannot read conditions such as "pre-packaged and
+  labelled" (rice, for example, is 0% loose and 5% packaged), so a human still reads the matched rows.
 - **Known blind spot.** An invalid GSTIN is caught by checksum only; a well-formed GSTIN of a business that does not
   exist would pass.
 - **API security.** There are no user accounts. Optional `API_KEY` protects the POST routes (approve, reject,

@@ -11,6 +11,9 @@ Scope, on purpose: only official government rate pages (*.gov.in / *.nic.in). No
 any business, person or GSTIN is ever sent to Olostep. The check cannot read the chart's
 conditions (e.g. 'pre-packaged and labelled'), so a human still reviews the report."""
 import argparse
+import base64
+import hashlib
+import io
 import json
 import os
 import re
@@ -32,6 +35,10 @@ SOURCE_DESCRIPTION = ("official state tax department compilation of GST rates (W
                       "Directorate), compiled from CBIC Notification 9/2025-Central Tax (Rate); not a CBIC page")
 DEFAULT_SOURCE = "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf"
 OFFICIAL_SUFFIXES = (".gov.in", ".nic.in")
+# Route the fetch through India. Measured on 2026-12-05: from Olostep's default region the chart timed out after
+# ~111 s three times in a row; with country "IN" it answered in 34-42 s. Indian government sites are often slow or
+# unreachable from abroad.
+COUNTRY = "IN"
 
 
 class OlostepError(Exception):
@@ -45,35 +52,75 @@ def check_official(url: str) -> None:
 
 
 def fetch_page(url: str, api_key: Optional[str] = None, client: Optional[httpx.Client] = None) -> tuple:
-    """Fetch a page as text through Olostep. Returns (text, scrape_id)."""
+    """Fetch an official page as text through Olostep. Returns (text, scrape_id, pdf_sha256 or "").
+
+    HTML pages come back as markdown. For a PDF, Olostep does not extract the text (it returns the file's raw
+    bytes), so we ask for the original file (format raw_pdf), download Olostep's stored copy, and extract the
+    text locally with pypdf."""
     check_official(url)
     api_key = api_key or os.getenv("OLOSTEP_API_KEY")
     if not api_key:
         raise OlostepError("OLOSTEP_API_KEY is missing. Add it to .env (see .env.example).")
+    is_pdf = urlparse(url).path.lower().endswith(".pdf")
+    body = {"url_to_scrape": url, "formats": ["raw_pdf"] if is_pdf else ["markdown"], "country": COUNTRY}
     own_client = client is None
-    client = client or httpx.Client(timeout=90)
+    # Olostep can take about two minutes on a slow site before answering (or timing out itself), so wait 3 minutes.
+    client = client or httpx.Client(timeout=180)
     try:
         for attempt in (1, 2):                      # a 504 means 'did not finish in time; safe to retry'
             try:
-                resp = client.post(OLOSTEP_URL, headers={"Authorization": f"Bearer {api_key}"},
-                                   json={"url_to_scrape": url, "formats": ["markdown"]})
+                resp = client.post(OLOSTEP_URL, headers={"Authorization": f"Bearer {api_key}"}, json=body)
+            except httpx.TimeoutException:
+                raise OlostepError("Olostep did not answer within 3 minutes. Try again later, or try another page.")
             except httpx.TransportError:
                 raise OlostepError("Can't reach Olostep. Check the internet connection and try again.")
             if resp.status_code != 504 or attempt == 2:
                 break
+        if resp.status_code == 504:
+            raise OlostepError("Olostep timed out while scraping the page (twice). Try again later, or another page.")
+        if resp.status_code == 402:
+            raise OlostepError("Olostep rejected the API key (invalid or out of credits).")
+        if resp.status_code != 200:
+            raise OlostepError(f"Olostep returned an error ({resp.status_code}).")
+        data = resp.json()
+        result = data.get("result") or {}
+        if is_pdf:
+            pdf = _download_stored_pdf(result, client)
+            return _pdf_text(pdf), data.get("id", ""), hashlib.sha256(pdf).hexdigest()
+        text = (result.get("markdown_content") or "").strip()
+        if not text:
+            raise OlostepError("Olostep returned no text for this page.")
+        return text, data.get("id", ""), ""
     finally:
         if own_client:
             client.close()
-    if resp.status_code == 402:
-        raise OlostepError("Olostep rejected the API key (invalid or out of credits).")
-    if resp.status_code != 200:
-        raise OlostepError(f"Olostep returned an error ({resp.status_code}).")
-    data = resp.json()
-    text = ((data.get("result") or {}).get("markdown_content") or "").strip()
-    if not text:
-        raise OlostepError("Olostep returned no text for this page. If it is a PDF, text extraction may not be "
-                           "supported; try --url with an HTML rate page.")
-    return text, data.get("id", "")
+
+
+def _download_stored_pdf(result: dict, client: httpx.Client) -> bytes:
+    """Olostep keeps the fetched file at a hosted URL. For raw_pdf the file is the PDF, base64-encoded
+    (checked against a direct download: byte-identical after decoding). Accept plain PDF bytes too."""
+    hosted = next((v for k, v in result.items() if k.endswith("hosted_url") and isinstance(v, str) and v), None)
+    if not hosted:
+        raise OlostepError("Olostep did not return a stored copy of the PDF.")
+    try:
+        content = client.get(hosted, follow_redirects=True).content
+    except httpx.HTTPError:
+        raise OlostepError("Could not download Olostep's stored copy of the PDF.")
+    if content.startswith(b"%PDF"):
+        return content
+    try:
+        decoded = base64.b64decode(content, validate=False)
+    except ValueError:
+        decoded = b""
+    if not decoded.startswith(b"%PDF"):
+        raise OlostepError("Olostep's stored copy is not a PDF; the page could not be checked.")
+    return decoded
+
+
+def _pdf_text(pdf: bytes) -> str:
+    import pypdf                                   # only this tool needs it
+    reader = pypdf.PdfReader(io.BytesIO(pdf))
+    return "\n".join(page.extract_text() or "" for page in reader.pages)
 
 
 # ------------------------------------------------------------------ parsing ----
@@ -118,12 +165,14 @@ def run(url: str = DEFAULT_SOURCE, out: Path = ROOT / "data" / "rate_sources.jso
         table_path: Path = ROOT / "data" / "gst_rates.json", client: Optional[httpx.Client] = None,
         api_key: Optional[str] = None) -> dict:
     table = json.loads(table_path.read_text())
-    text, scrape_id = fetch_page(url, api_key=api_key, client=client)
+    text, scrape_id, pdf_sha256 = fetch_page(url, api_key=api_key, client=client)
     report = verify(table, text)
     if report["rows_parsed"] == 0:
         raise OlostepError("Fetched the page but found no rate rows in it; the format is not one this checker reads.")
     record = {"source_url": url, "source_description": SOURCE_DESCRIPTION, "fetched_at": datetime.now().isoformat(timespec="seconds"),
-              "fetched_via": "Olostep /v1/scrapes (markdown)", "olostep_scrape_id": scrape_id,
+              "fetched_via": ("Olostep /v1/scrapes, format raw_pdf, country IN; PDF text extracted locally with pypdf"
+                              if pdf_sha256 else "Olostep /v1/scrapes, format markdown, country IN"),
+              "olostep_scrape_id": scrape_id, "source_pdf_sha256": pdf_sha256 or None,
               "table_effective_from": table["effective_from"], "items_checked": len(report["results"]),
               "items_ok": sum(r["status"] == "ok" for r in report["results"]),
               "mismatches": report["mismatches"], "not_found": report["not_found"],

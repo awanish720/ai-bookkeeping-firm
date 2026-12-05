@@ -6,8 +6,9 @@ pydantic
 # Synthetic bills
 faker
 pillow
-# HTTP (Olostep rate check)
+# HTTP and PDF reading (Olostep rate check)
 httpx
+pypdf
 # UI and API
 streamlit
 pandas
