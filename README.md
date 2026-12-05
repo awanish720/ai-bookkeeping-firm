@@ -20,8 +20,8 @@ Everything in this repository runs on **synthetic data**: generated shops, GSTIN
 
 ## Live demo
 
-The review UI can run as a public demo (see "Deploying the demo" in Setup). **Live link: _add the address here once
-deployed._** It is a demo with **synthetic bills only**. When it starts, the ledger is rebuilt from the 60 bundled bills and the committed readings in `data/cache`,
+**Live demo: https://ai-bookkeeping-firm-gjgendne2e95ru4zs3pcgd.streamlit.app/** (hosted free on Streamlit Community
+Cloud; see "Deploying the demo" in Setup). It is a demo with **synthetic bills only**. When it starts, the ledger is rebuilt from the 60 bundled bills and the committed readings in `data/cache`,
 without calling the AI, so a restart resets it. Every visitor gets a private copy of the ledger, so approving or
 rejecting a bill never changes what another visitor sees; "Reset my demo" undoes your own decisions.
 
@@ -282,7 +282,9 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   `keploy/test-set-0/`. It runs the API inside Docker on macOS. It records nothing about business data beyond the
   synthetic ledger, and makes no outbound calls in the recorded cases.
 - [Docker](https://www.docker.com): runs the API in a container for Keploy, and the UI in the Hugging Face Space.
-- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces) (Docker SDK): hosts the demo UI.
+- [Streamlit Community Cloud](https://streamlit.io/cloud): hosts the live demo.
+- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces) (Docker SDK): an alternative host; the Space files are in
+  `deploy/space/` (not running: the account had no CPU quota).
 - [GitHub Actions](https://docs.github.com/actions): runs the tests on every push.
 - [Playwright](https://playwright.dev) (Python): used to test the running demo in a real browser during development;
   not a dependency of the project.
@@ -314,10 +316,10 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - **Keploy coverage.** The recorded cases cover reads and guardrail errors only (13 cases). Anything that changes the
   ledger, and the endpoint that calls the AI model, is tested with `pytest` and fakes instead, because their
   results are not repeatable across replays. Recording on macOS needs Docker.
-- **The demo spends a shared key.** The Space uses one Gemini key for the live "Check a bill" tab and the owner
+- **The demo spends a shared key.** The live demo uses one Gemini key for the live "Check a bill" tab and the owner
   summary. The 5-checks-per-session limit is easy to dodge by refreshing the page, so the real protection is the one
   hourly cap shared by all visitors (default 40 AI calls per hour); beyond that the demo answers with a plain version
-  or asks the visitor to wait. Free Spaces can also sleep when idle, which restarts and resets the demo.
+  or asks the visitor to wait. Free hosting sleeps when the app is idle, so the first visit may take a moment, and a restart resets the demo.
 - **The Hugging Face Space turns off XSRF protection** (needed for uploads inside the Spaces iframe). The app has no logins or
   cookies to protect, which is why this is acceptable here, and it must not be copied to an app that has them.
 - **The agent prepares; it never files.** Nothing is sent to any portal.
