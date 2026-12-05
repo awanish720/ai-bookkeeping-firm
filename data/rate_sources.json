@@ -1,9 +1,9 @@
 {
   "source_url": "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf",
   "source_description": "official state tax department compilation of GST rates (West Bengal Commercial Taxes Directorate), compiled from CBIC Notification 9/2025-Central Tax (Rate); not a CBIC page",
-  "fetched_at": "2026-12-05T10:38:20",
+  "fetched_at": "2026-12-05T11:12:19",
   "fetched_via": "Olostep /v1/scrapes, format raw_pdf, country IN; PDF text extracted locally with pypdf",
-  "olostep_scrape_id": "scrape_d2440nkzqmjd",
+  "olostep_scrape_id": "scrape_3zfrcing2lz1",
   "source_pdf_sha256": "a8c54a1448af175bedc966845b6d11bc7dc69f2ba0ed42ae066f335840959c03",
   "table_effective_from": "2025-09-22",
   "items_checked": 28,

@@ -183,10 +183,27 @@ def run(url: str = DEFAULT_SOURCE, out: Path = ROOT / "data" / "rate_sources.jso
     return record
 
 
+def problems_since(previous: Optional[dict], record: dict) -> list:
+    """What a monitor should alert on: slabs that no longer match, items missing from the chart, or an
+    official chart whose content has changed since the last committed check (new notification?)."""
+    found = [f"{m['item']} (HSN {m['hsn']}): our {m['our_slab']}% is not among the chart's {m['chart_rates_for_heading']}"
+             for m in record.get("mismatches", [])]
+    found += [f"{name}: its HSN heading was not found in the chart" for name in record.get("not_found", [])]
+    old_hash, new_hash = (previous or {}).get("source_pdf_sha256"), record.get("source_pdf_sha256")
+    if old_hash and new_hash and old_hash != new_hash:
+        found.append(f"the official chart has changed since the check on {previous.get('fetched_at', '?')[:10]}: "
+                     "re-check the slabs and commit the new data/rate_sources.json")
+    return found
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify data/gst_rates.json against an official rate page via Olostep.")
     parser.add_argument("--url", default=DEFAULT_SOURCE)
+    parser.add_argument("--strict", action="store_true",
+                        help="exit with an error on any mismatch, or if the official chart changed since the last check")
     args = parser.parse_args()
+    out = ROOT / "data" / "rate_sources.json"
+    previous = json.loads(out.read_text()) if out.exists() else None
     try:
         record = run(args.url)
     except OlostepError as e:
@@ -199,6 +216,13 @@ def main() -> None:
     for name in record["not_found"]:
         print(f"  NOT FOUND {name}")
     print("Saved data/rate_sources.json")
+    if args.strict:
+        found = problems_since(previous, record)
+        for p in found:
+            print(f"  ALERT: {p}")
+        if found:
+            raise SystemExit(1)
+        print("Strict check passed: every slab matches and the official chart is unchanged.")
 
 
 if __name__ == "__main__":

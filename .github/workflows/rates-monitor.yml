@@ -1,0 +1,39 @@
+name: rates-monitor
+
+# Once a week, re-fetch the official GST rate chart through Olostep and check every slab in
+# data/gst_rates.json against it. The job FAILS (so GitHub emails you) if a slab no longer matches, or if
+# the official chart's content has changed since the committed check, e.g. after a new rate notification.
+# Uses one or two Olostep requests per run. Needs the repository secret OLOSTEP_API_KEY; without it the
+# job skips with a warning instead of failing.
+on:
+  schedule:
+    - cron: "30 3 * * 1"      # Mondays 03:30 UTC (09:00 IST)
+  workflow_dispatch:           # or run it by hand from the Actions tab
+
+jobs:
+  verify-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install what the rate check needs
+        run: pip install httpx python-dotenv pypdf
+      - name: Re-check the slabs against the official chart (via Olostep)
+        env:
+          OLOSTEP_API_KEY: ${{ secrets.OLOSTEP_API_KEY }}
+        run: |
+          if [ -z "$OLOSTEP_API_KEY" ]; then
+            echo "::warning::The OLOSTEP_API_KEY repository secret is not set, so the rate check was skipped."
+            exit 0
+          fi
+          python -m tools.verify_rates --strict
+      - name: Keep this run's report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rate-sources
+          path: data/rate_sources.json
+          if-no-files-found: ignore

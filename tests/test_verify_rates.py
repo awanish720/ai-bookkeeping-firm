@@ -161,3 +161,21 @@ def test_pdf_route_also_accepts_a_plain_stored_pdf(monkeypatch):
 def test_a_stored_copy_that_is_not_a_pdf_is_refused():
     with pytest.raises(vr.OlostepError, match="not a PDF"):
         vr.fetch_page(GOV_PDF, "k", pdf_client(b"<html>sorry</html>"))
+
+
+
+# ---- monitoring: what the weekly job alerts on
+
+def test_monitor_is_quiet_when_nothing_changed():
+    rec = {"mismatches": [], "not_found": [], "source_pdf_sha256": "abc", "fetched_at": "2026-12-12T03:30:00"}
+    assert vr.problems_since({"source_pdf_sha256": "abc"}, rec) == []
+    assert vr.problems_since(None, rec) == []                     # first ever run
+
+
+def test_monitor_alerts_on_a_changed_chart_a_mismatch_and_a_missing_heading():
+    rec = {"mismatches": [{"item": "Sugar", "hsn": "1701", "our_slab": 5, "chart_rates_for_heading": [18]}],
+           "not_found": ["Tea Powder 250g"], "source_pdf_sha256": "new"}
+    found = vr.problems_since({"source_pdf_sha256": "old", "fetched_at": "2026-12-05T10:38:20"}, rec)
+    assert len(found) == 3
+    assert any("changed since the check on 2026-12-05" in f for f in found)
+    assert any(f.startswith("Sugar") for f in found) and any(f.startswith("Tea Powder") for f in found)
