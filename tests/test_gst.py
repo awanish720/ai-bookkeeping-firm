@@ -123,3 +123,22 @@ def test_old_rate_sale_counts_in_output_at_the_correct_slab():
     # Fixing the slab gives the same tax as the untouched bill would.
     if correct in (5, 40):
         assert entry.tax == clean.tax
+
+
+
+def test_a_wrong_slab_purchase_has_its_credit_held_at_the_correct_slab():
+    bill = truth_to_bill(json.loads(TRUTH[0].read_text()))
+    correct = gst_rates.lookup_slab(bill.lines[0].item_name)
+    bill.lines[0].gst_rate = 18 if correct != 18 else 5
+    held = gst.classify_review(review_item(["rate_mismatch"], "purchase", bill), CLIENT)
+    clean = gst.classify_review(review_item(["total_mismatch"], "purchase", truth_to_bill(json.loads(TRUTH[0].read_text()))), CLIENT)
+    assert held.treatment == "input_on_hold" and held.tax == clean.tax      # amounts use the verified slab
+
+
+def test_a_wrong_slab_sale_counts_in_output_at_the_correct_slab():
+    bill = truth_to_bill(json.loads(TRUTH[0].read_text()))
+    correct = gst_rates.lookup_slab(bill.lines[0].item_name)
+    bill.lines[0].gst_rate = 18 if correct != 18 else 5
+    entry = gst.classify_review(review_item(["rate_mismatch"], "sale", bill), CLIENT)
+    clean = gst.classify_review(review_item(["total_mismatch"], "sale", truth_to_bill(json.loads(TRUTH[0].read_text()))), CLIENT)
+    assert entry.treatment == "output" and entry.tax == clean.tax

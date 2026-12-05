@@ -159,3 +159,27 @@ def test_clients_own_gstin_with_a_dropped_digit_is_snapped():
     other = make_gstin(random.Random(9), "33")
     assert snap_to_client(other, mine) == (other, "")      # a different shop is left alone
     assert edit_distance("kitten", "sitting") == 3
+
+
+
+# ---- right slab for the item (rate table verified against the official chart through Olostep)
+
+def test_a_current_but_wrong_slab_for_a_known_item_is_flagged():
+    bill = clean_bill()
+    line = bill.lines[0]
+    line.gst_rate = 18 if line.gst_rate != 18 else 5          # still a real slab, but the wrong one for this item
+    found = [i for i in validate_bill(bill, CLIENT, MONTH).issues if i.code == "rate_mismatch"]
+    assert found and line.item_name in found[0].message
+
+
+def test_an_unknown_item_is_not_judged():
+    bill = clean_bill()
+    bill.lines[0].item_name, bill.lines[0].gst_rate = "Some Item We Do Not Stock", 18
+    assert "rate_mismatch" not in codes(validate_bill(bill, CLIENT, MONTH))
+
+
+def test_an_abolished_slab_is_reported_once_as_old_rate_not_also_as_a_mismatch():
+    bill = clean_bill()
+    bill.lines[0].gst_rate = 12
+    assert codes(validate_bill(bill, CLIENT, MONTH)) >= {"old_rate"}
+    assert "rate_mismatch" not in codes(validate_bill(bill, CLIENT, MONTH))

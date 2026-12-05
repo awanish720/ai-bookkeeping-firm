@@ -113,7 +113,15 @@ def check_slabs(bill: ExtractedBill) -> list:
     issues, reported = [], set()
     for line in bill.lines:
         rate = line.gst_rate
-        if rate in reported or gst_rates.is_current_slab(rate):
+        if gst_rates.is_current_slab(rate):
+            # A real slab, but is it the right one for this item? The rate table is verified against the
+            # official chart through Olostep (tools/verify_rates.py). Unknown items are not judged.
+            expected = gst_rates.lookup_slab(line.item_name)
+            if expected is not None and expected != rate:
+                issues.append(Issue("rate_mismatch", f"{line.item_name} is {expected}% in the verified rate table, "
+                                                     f"but the bill charges {rate}%."))
+            continue
+        if rate in reported:
             continue
         if gst_rates.is_retired_slab(rate, d):
             code, why = "old_rate", f"{rate}% GST was abolished on 22 Sep 2025 ({line.item_name})."

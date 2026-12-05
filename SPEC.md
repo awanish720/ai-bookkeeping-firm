@@ -23,7 +23,7 @@ ledger -> GST engine -> GSTR-3B-style draft + owner summary -> accountant approv
 | Tool | Job |
 |---|---|
 | `extract_bill` | Gemini vision reads a bill image into structured fields plus a confidence score |
-| Validators | GSTIN checksum, bill total, tax maths (CGST+SGST vs IGST), current slab (0/5/18/40), duplicates |
+| Validators | GSTIN checksum, bill total, tax maths (CGST+SGST vs IGST), current slab (0/5/18/40), right slab for the item (rate table verified via Olostep), duplicates |
 | Ledger | SQLite store for approved bills |
 | GST engine | Plain Python: output tax minus input tax credit, per tax head |
 | Review queue | Holds flagged bills with the reason until a human decides |
@@ -63,6 +63,8 @@ as their own small group in the evals.
 - **Purchase with an invalid GSTIN:** no input tax credit; held for review.
 - **Bill charging an old 12%/28% rate:** no input credit; held for review. A *sale* with an old rate has
   no credit to hold, so it counts in output tax at the correct slab and is flagged.
+- **Wrong slab for the item** (a current slab, but not the one the verified rate table gives that item, e.g. 18% on
+  rice): treated like an old rate. Purchase credit is held; a sale counts at the correct slab; the bill is flagged.
 - **Wrong total:** use the correct line-item amounts and flag the bill.
 - **Image-defect bills:** counted normally (the data on them is correct).
 - The draft also shows **credit on hold**, so the accountant sees what changes if they approve.

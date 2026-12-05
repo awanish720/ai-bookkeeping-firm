@@ -7,9 +7,9 @@ How each bill is treated (the rule in SPEC.md, 'Expected GST payable'):
   posted sale                         -> output tax
   posted purchase                     -> eligible input credit (ITC)
   review: duplicate                   -> excluded (the original counts once)
-  review: purchase, bad GSTIN or old rate -> credit ON HOLD (shown, not netted)
+  review: purchase, bad GSTIN or wrong slab -> credit ON HOLD (shown, not netted)
   review: only the total/arithmetic is wrong -> counted at the recomputed line-item amounts
-  review: sale charging an old rate   -> output tax at the CORRECT slab
+  review: sale charging a wrong slab  -> output tax at the CORRECT slab (old 12%/28%, or wrong for the item)
   review: anything else               -> NOT in the figures; listed as pending a human
 """
 import argparse
@@ -30,7 +30,8 @@ HEADS = ("cgst", "sgst", "igst")
 LABEL = "Draft for accountant approval"
 
 ARITHMETIC_CODES = {"total_mismatch", "taxable_total_mismatch", "tax_mismatch", "line_amount_mismatch"}
-HOLD_CODES = {"gstin_seller_invalid", "gstin_seller_missing", "old_rate", "invalid_slab"}
+HOLD_CODES = {"gstin_seller_invalid", "gstin_seller_missing", "old_rate", "invalid_slab", "rate_mismatch"}
+RATE_CODES = {"old_rate", "rate_mismatch"}     # wrong slab on the bill: amounts use the verified slab
 
 
 @dataclass
@@ -74,7 +75,8 @@ def classify_review(item: dict, client: dict) -> Entry:
         return unresolved("could not tell whether this is a purchase or a sale")
 
     bill = ExtractedBill.model_validate_json(item["payload"])
-    # Old-rate lines get their CORRECT slab from the local rate table.
+    # Lines with a wrong slab (an abolished one, or the wrong current one for the item) get their CORRECT slab
+    # from the rate table, which is verified against the official chart through Olostep.
     lines = []
     for line in bill.lines:
         slab = line.gst_rate
@@ -82,6 +84,8 @@ def classify_review(item: dict, client: dict) -> Entry:
             slab = gst_rates.lookup_slab(line.item_name)
             if slab is None:
                 return unresolved(f"correct rate for '{line.item_name}' is not in the rate table")
+        elif "rate_mismatch" in codes and gst_rates.lookup_slab(line.item_name) is not None:
+            slab = gst_rates.lookup_slab(line.item_name)
         lines.append((D(line.amount), slab))
     interstate = _interstate(bill.seller_gstin, bill.buyer_gstin, client)
     tax = tax_for_lines(lines, interstate)
@@ -89,7 +93,7 @@ def classify_review(item: dict, client: dict) -> Entry:
 
     if kind == "purchase" and codes & HOLD_CODES:
         return Entry(image, kind, "input_on_hold", taxable, tax, "credit held for review: " + ", ".join(sorted(codes)))
-    if codes <= ARITHMETIC_CODES | {"old_rate"}:
+    if codes <= ARITHMETIC_CODES | RATE_CODES:
         treatment = "output" if kind == "sale" else "input"
         return Entry(image, kind, treatment, taxable, tax, "counted at corrected amounts, flagged: " + ", ".join(sorted(codes)))
     return unresolved("needs a human: " + ", ".join(sorted(codes)))
