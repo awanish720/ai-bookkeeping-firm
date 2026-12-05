@@ -1,7 +1,6 @@
 # AI Bookkeeping Firm
 
-<!-- Replace OWNER/REPO with your GitHub path once the repo is pushed, e.g. janedoe/ai-bookkeeping-firm -->
-[![tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/tests.yml)
+[![tests](https://github.com/awanish720/ai-bookkeeping-firm/actions/workflows/tests.yml/badge.svg)](https://github.com/awanish720/ai-bookkeeping-firm/actions/workflows/tests.yml)
 
 ## Problem
 
