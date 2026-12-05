@@ -157,6 +157,7 @@ def compute_draft(ledger: Ledger, month: str, client: dict, include_review: bool
                                      if e.treatment in ("output", "input") and e.note != "posted"],
         "on_hold_bills": [e.image for e in entries if e.treatment == "input_on_hold"],
         "pending_bills": [{"image": e.image, "why": e.note} for e in entries if e.treatment == "unresolved"],
+        "rate_table": gst_rates.verification(),
         "simplifications": ["all purchase credit treated as eligible unless flagged",
                             "credit is set against tax in the legal order (IGST credit first); unused credit is carried forward",
                             "no interest, late fee or reverse charge"],
@@ -189,6 +190,11 @@ def format_draft(d: dict) -> str:
         lines.append(f"  Credit on hold: {', '.join(d['on_hold_bills'])}")
     for p in d["pending_bills"]:
         lines.append(f"  Pending: {p['image']} ({p['why']})")
+    rt = d.get("rate_table") or {}
+    if rt.get("verified"):
+        lines.append(f"  GST slabs: {rt['status']} (verified {rt['verified_on']} via Olostep; {rt['source']}).")
+    if rt.get("warning"):
+        lines.append(f"  WARNING: {rt['warning']}")
     lines += ["", "  Simplified model: " + "; ".join(d["simplifications"]) + ".",
               "  The agent prepares; it never files. An accountant must review and approve."]
     return "\n".join(lines)

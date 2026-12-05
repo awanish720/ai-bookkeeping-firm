@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 COPY agent ./agent
 COPY tools ./tools
 COPY app/__init__.py app/api.py ./app/
-COPY data/__init__.py data/client.json data/gst_rates.json ./data/
+COPY data/__init__.py data/client.json data/gst_rates.json data/rate_sources.json ./data/
 
 ENV LEDGER_DB=/data/ledger.db PYTHONUNBUFFERED=1
 EXPOSE 8000

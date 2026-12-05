@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from agent import llm
+from tools import gst_rates
 from tools.extract import ExtractError, extract_bill_cached
 from tools.ledger import Ledger
 from tools.normalize import normalize_bill
@@ -192,6 +193,10 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
         raise SystemExit(f"No bill images found in {bills_dir}. Run: python data/generate_bills.py")
 
     trace = Trace((trace_dir or ROOT / "traces") / f"{month}.jsonl")
+    rates = gst_rates.verification()
+    trace.log("(all bills)", "rates", "rate table (verified via Olostep)", "data/gst_rates.json",
+              (f"{rates['status']}, verified {rates['verified_on']} against {rates['source']}" if rates["verified"]
+               else rates["status"]) + (f". WARNING: {rates['warning']}" if rates.get("warning") else ""), time.time())
     ledger = Ledger(db_path)
     ledger.reset_month(month)
     print(f"Processing {len(images)} bills for {month} for {client['name']} ({workers} readers in parallel)...")

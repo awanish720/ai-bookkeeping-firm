@@ -140,6 +140,21 @@ with tab_draft:
         st.write("**Flagged but counted at corrected amounts:** " + ", ".join(draft["flagged_bills_in_figures"]))
     for p in draft["pending_bills"]:
         st.write(f"**Pending:** {p['image']} ({p['why']})")
+    rt = draft.get("rate_table") or {}
+    if rt.get("warning"):
+        st.warning(f"GST slabs: {rt['warning']}")
+    if rt.get("verified"):
+        st.caption(f"GST slabs: {rt['status']}, verified on {rt['verified_on']} through Olostep against the "
+                   f"{rt['source']}.")
+        sources_file = ROOT / "data" / "rate_sources.json"
+        with st.expander("Rate sources: every slab checked against the official chart (via Olostep)"):
+            rec = json.loads(sources_file.read_text())
+            st.write(f"Source: [{rec['source_url'].split('/')[-1].replace('%20', ' ')}]({rec['source_url']})  \n"
+                     f"Fetched {rec['fetched_at']} via {rec['fetched_via']}. Rows parsed: {rec['rows_parsed']}.")
+            st.dataframe(pd.DataFrame([{"Item": r["item"], "HSN": r["hsn"], "Our slab %": r["our_slab"],
+                                        "Chart rates % for this HSN": ", ".join(map(str, r["chart_rates_for_heading"])),
+                                        "Result": r["status"]} for r in rec["results"]]), hide_index=True)
+            st.caption(rec["note"])
     with st.expander("Simplifications in this model"):
         st.write("\n".join(f"- {s}" for s in draft["simplifications"]))
 

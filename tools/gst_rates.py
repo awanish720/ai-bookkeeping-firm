@@ -9,6 +9,8 @@ from functools import lru_cache
 from pathlib import Path
 
 RATES_FILE = Path(__file__).resolve().parent.parent / "data" / "gst_rates.json"
+SOURCES_FILE = RATES_FILE.parent / "rate_sources.json"     # written by tools/verify_rates.py (Olostep)
+STALE_DAYS = 30
 
 
 @lru_cache(maxsize=1)
@@ -41,3 +43,26 @@ def lookup_slab(item_name: str):
     """Correct current slab for a known item (matched ignoring case and extra spaces), else None."""
     info = _find_item(item_name)
     return info["slab"] if info else None
+
+
+def verification(sources_file: Path = None, today: date = None) -> dict:
+    """How (and when) the rate table was last checked against the official chart through Olostep.
+    No day-by-day counters, so API responses stay stable; 'stale' flips only after STALE_DAYS."""
+    f = sources_file or SOURCES_FILE
+    if not f.exists():
+        return {"verified": False, "status": "never verified against an official source",
+                "warning": "Run python -m tools.verify_rates before relying on these slabs."}
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    checked_on = date.fromisoformat(rec["fetched_at"][:10])
+    stale = ((today or date.today()) - checked_on).days > STALE_DAYS
+    clean = not rec.get("mismatches") and not rec.get("not_found")
+    out = {"verified": True, "verified_on": checked_on.isoformat(), "via": "Olostep",
+           "source": rec.get("source_description", ""), "source_url": rec.get("source_url", ""),
+           "items_ok": rec.get("items_ok"), "items_checked": rec.get("items_checked"),
+           "all_match": clean, "stale": stale,
+           "status": f"{rec.get('items_ok')}/{rec.get('items_checked')} slabs match the official chart"}
+    if not clean:
+        out["warning"] = "Some slabs did not match the official chart: see data/rate_sources.json."
+    elif stale:
+        out["warning"] = f"Last checked more than {STALE_DAYS} days ago: run python -m tools.verify_rates."
+    return out

@@ -24,7 +24,7 @@ RS=(rsync -a --exclude '__pycache__' --exclude '*.pyc')
 mkdir -p "$OUT/app" "$OUT/data" "$OUT/evals"
 "${RS[@]}" agent tools demo "$OUT/"
 cp app/__init__.py app/demo.py app/streamlit_app.py "$OUT/app/"
-cp data/__init__.py data/client.json data/gst_rates.json "$OUT/data/"
+cp data/__init__.py data/client.json data/gst_rates.json data/rate_sources.json "$OUT/data/"
 "${RS[@]}" data/cache "$OUT/data/"
 "${RS[@]}" evals/results "$OUT/evals/"
 

@@ -37,6 +37,7 @@ jobs:
           test -f build/space/Dockerfile
           test -f build/space/README.md
           test -f build/space/app/streamlit_app.py
+          test -f build/space/data/rate_sources.json
           test "$(ls build/space/demo/bills | wc -l)" -eq 60
           test "$(ls build/space/data/cache/B*.json | wc -l)" -ge 60
           ! find build/space \( -name ".env*" -o -name "*.db" \) | grep -q .
