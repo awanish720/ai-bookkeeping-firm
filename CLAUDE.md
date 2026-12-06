@@ -43,7 +43,7 @@ I'm learning agent engineering through this build, and I must be able to explain
   Never hard-code model names.
 - Pydantic for all structured data; `response_schema` for LLM JSON output
 - SQLite for the ledger, Streamlit for the UI, FastAPI for the API, pytest for tests
-- Faker + Pillow for synthetic bills
+- Pillow for synthetic bills (hand-written name lists, no Faker)
 - Partner tools: Keploy (API record/replay tests), Olostep (fetch public GST rate pages, cached)
 
 ## Repo layout

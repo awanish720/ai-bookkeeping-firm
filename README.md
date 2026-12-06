@@ -281,14 +281,13 @@ text locally with `pypdf`.
 Every open-source library, API, model and AI tool used in this project. Updated whenever a dependency is added.
 
 **AI coding tool**
-- [Claude Code](https://claude.com/claude-code) (Anthropic, model Claude Sonnet 5.5): used as a coding assistant throughout the build. The author reviewed and runs every step.
+- [Claude Code](https://claude.com/claude-code) (Anthropic, Claude Opus 5.5): used as a coding assistant throughout the build. The author reviewed and runs every step.
 
 **AI model and API**
 - Google Gemini via the [`google-genai`](https://pypi.org/project/google-genai/) SDK: vision extraction and plain-language summaries (model names set in `.env`).
 
 **Python libraries** (see `requirements.txt`)
 - [Pillow](https://pypi.org/project/pillow/): draws the synthetic bill images, blur and rotation.
-- [Faker](https://pypi.org/project/Faker/): in `requirements.txt` for synthetic data; not used yet.
 - [Pydantic](https://pypi.org/project/pydantic/): structured data and LLM output schemas.
 - [python-dotenv](https://pypi.org/project/python-dotenv/): loads settings and keys from `.env`.
 - [Streamlit](https://pypi.org/project/streamlit/): the review UI.

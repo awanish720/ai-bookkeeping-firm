@@ -4,7 +4,6 @@ python-dotenv
 # Data models
 pydantic
 # Synthetic bills
-faker
 pillow
 # HTTP and PDF reading (Olostep rate check)
 httpx
