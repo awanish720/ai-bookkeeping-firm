@@ -142,3 +142,19 @@ def test_a_wrong_slab_sale_counts_in_output_at_the_correct_slab():
     entry = gst.classify_review(review_item(["rate_mismatch"], "sale", bill), CLIENT)
     clean = gst.classify_review(review_item(["total_mismatch"], "sale", truth_to_bill(json.loads(TRUTH[0].read_text()))), CLIENT)
     assert entry.treatment == "output" and entry.tax == clean.tax
+
+
+def test_an_item_missing_from_the_rate_table_stays_pending_never_guessed(ledger):
+    """An old 12% rate on an item the table does not know cannot be corrected, so the bill is pending (not in the
+    figures) rather than counted at a guessed slab. Holds however large the table grows."""
+    t = next(json.loads(p.read_text()) for p in TRUTH if (json.loads(p.read_text())["planted_error"] or {}).get("type") == "old_rate"
+             and json.loads(p.read_text())["kind"] == "sale")
+    bill = truth_to_bill(t)
+    bill.lines[t["planted_error"]["line_index"]].item_name = "Mystery Gadget 9000"
+    assert gst_rates.lookup_slab("Mystery Gadget 9000") is None
+    result = validate_bill(bill, CLIENT, MONTH, ledger.is_duplicate)
+    ledger.queue_for_review(bill, result.kind, MONTH, "Z1.png", result.issues)
+    entry = gst.classify_review(ledger.review_items(MONTH)[0], CLIENT)
+    assert entry.treatment == "unresolved" and "Mystery Gadget 9000" in entry.note
+    draft = gst.compute_draft(ledger, MONTH, CLIENT)
+    assert draft["bill_counts"]["pending_not_in_figures"] == 1 and draft["pending_bills"][0]["image"] == "Z1.png"
