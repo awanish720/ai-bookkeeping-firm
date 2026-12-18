@@ -22,7 +22,8 @@ sys.path.insert(0, str(ROOT))
 
 from agent import check, gst, llm, summary   # noqa: E402
 from app import demo                          # noqa: E402
-from tools.extract import ExtractError        # noqa: E402
+from tools import correct                     # noqa: E402
+from tools.extract import ExtractedBill, ExtractError   # noqa: E402
 from tools.ledger import Ledger               # noqa: E402
 
 HEADS = ("cgst", "sgst", "igst")
@@ -163,7 +164,8 @@ with tab_draft:
 with tab_review:
     items = ledger.review_items(month)
     st.write(f"**{len(items)} bills waiting for a human.** *Approve* accepts the bill exactly as printed and posts "
-             f"it; *Reject* keeps it out of the figures. The draft updates straight away.")
+             f"it; *Reject* keeps it out of the figures; *Correct fields before approving* fixes what the agent misread "
+             f"(GST and totals are recalculated, the original reading is kept). The draft updates straight away.")
     for item in items:
         entry = gst.classify_review(item, client)
         bill = json.loads(item["payload"])
@@ -193,6 +195,36 @@ with tab_review:
                 except ValueError as e:
                     st.session_state["flash"] = ("error", str(e))
                 st.rerun()
+            # Edit-then-approve. (Streamlit does not nest expanders, so a checkbox opens the form.)
+            if right.checkbox("Correct fields before approving", key=f"editing_{item['id']}"):
+                with right.form(f"edit_{item['id']}"):
+                    st.caption("Type what the bill really says. Taxable value, CGST/SGST/IGST, round-off and the "
+                               "total are recalculated for you.")
+                    head = {f: st.text_input(f, value=bill[f], key=f"{f}_{item['id']}") for f in correct.HEADER_FIELDS}
+                    lines_df = st.data_editor(pd.DataFrame(bill["lines"])[list(correct.LINE_FIELDS)], hide_index=True,
+                                              key=f"lines_{item['id']}",
+                                              use_container_width=True)
+                    go = st.form_submit_button("Approve with corrections")
+                if go:
+                    fixes = {f: v for f, v in head.items() if v != bill[f]}
+                    line_fixes = []
+                    for i, row in enumerate(lines_df.to_dict("records")):
+                        changed = {k: row[k] for k in correct.LINE_FIELDS if row[k] != bill["lines"][i][k]}
+                        if changed:
+                            line_fixes.append({"index": i, **changed})
+                    if line_fixes:
+                        fixes["lines"] = line_fixes
+                    try:
+                        change = correct.apply_corrections(ExtractedBill.model_validate_json(item["payload"]), fixes,
+                                                           client, month)
+                        ledger.approve_review(item["id"], correction=change)
+                        warn = "; ".join(i.message for i in change["remaining_issues"])
+                        st.session_state["flash"] = ("ok", f"{item['image']} approved with {len(change['changes'])} "
+                                                           f"changes. GST and totals recalculated; the original reading is kept."
+                                                           + (f" Still flagged: {warn}" if warn else ""))
+                    except ValueError as e:
+                        st.session_state["flash"] = ("error", str(e))
+                    st.rerun()
     decided = ledger.decided_reviews(month)
     if decided:
         st.subheader("Decided")

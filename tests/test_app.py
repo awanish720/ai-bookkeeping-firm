@@ -66,3 +66,26 @@ def test_owner_summary_button_shows_the_checked_text(tmp_path, monkeypatch):
     next(b for b in at.button if b.label == "Write the owner summary").click()
     at.run()
     assert not at.exception and any("Nothing filed" in i.value for i in at.info)
+
+
+def test_correct_then_approve_in_the_review_queue(tmp_path, monkeypatch):
+    at, db = open_app(tmp_path, monkeypatch)
+    led = Ledger(db)
+    target = next(i for i in led.review_items(MONTH) if i["image"] == "B003.png")      # seller GSTIN fails the checksum
+    held_before = len([1 for r in led.posted_bills(MONTH)])
+    led.close()
+    next(c for c in at.checkbox if c.key == f"editing_{target['id']}").check()
+    at.run()
+    assert not at.exception
+    next(t for t in at.text_input if t.key == f"seller_gstin_{target['id']}").set_value("33NQZHM8469P9ZC")
+    next(b for b in at.button if b.label == "Approve with corrections").click()
+    at.run()
+    assert not at.exception, at.exception
+    led = Ledger(db)
+    assert len(led.posted_bills(MONTH)) == held_before + 1
+    assert target["id"] not in [i["id"] for i in led.review_items(MONTH)]
+    [edit] = led.edits(MONTH)
+    assert edit["original"]["seller_gstin"] == "33NQZHM8469P9ZT" and edit["corrected"]["seller_gstin"] == "33NQZHM8469P9ZC"
+    assert led.audit_entries(MONTH, "B003.png")[-1]["action"] == "approved_with_edits"
+    led.close()
+    assert any("approved with" in s.value for s in at.success)

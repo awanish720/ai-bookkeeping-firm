@@ -15,12 +15,13 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Path as PathParam, Query, Request
+from fastapi import Body, Depends, FastAPI, Header, HTTPException, Path as PathParam, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from agent import check, gst, llm
-from tools.extract import ExtractError, NotABillError, extract_bill
+from tools import correct
+from tools.extract import ExtractError, ExtractedBill, NotABillError, extract_bill
 from tools.ledger import Ledger
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,6 +44,9 @@ def mask_gstins(value):
     """Mask every GSTIN in a JSON-ready value: any field whose name contains 'gstin' (even a misread one of the
     wrong length), and any GSTIN-shaped token inside a text message."""
     if isinstance(value, dict):
+        if "gstin" in str(value.get("field", "")).lower():            # a change record: {"field": "seller_gstin", "original": ...}
+            return {k: mask_gstin(v) if k in ("original", "corrected") and isinstance(v, str) else mask_gstins(v)
+                    for k, v in value.items()}
         return {k: mask_gstin(v) if "gstin" in str(k).lower() and isinstance(v, str) else mask_gstins(v)
                 for k, v in value.items()}
     if isinstance(value, list):
@@ -109,11 +113,37 @@ class ReviewItem(BaseModel):
     treatment_note: str
 
 
+class LineCorrection(BaseModel):
+    model_config = {"extra": "forbid"}
+    index: int
+    item_name: Optional[str] = None
+    qty: Optional[float] = None
+    unit: Optional[str] = None
+    rate: Optional[float] = None
+    gst_rate: Optional[int] = None
+    amount: Optional[float] = None
+
+
+class Corrections(BaseModel):
+    """What the reviewer READ off the bill. Totals and tax are not here: they are recalculated, and sending
+    them is an error."""
+    model_config = {"extra": "forbid"}
+    invoice_no: Optional[str] = None
+    date: Optional[str] = None
+    seller_name: Optional[str] = None
+    seller_gstin: Optional[str] = None
+    buyer_name: Optional[str] = None
+    buyer_gstin: Optional[str] = None
+    lines: list[LineCorrection] = []
+
+
 class Decision(BaseModel):
     id: int
     status: str
     posted_bill_id: Optional[int] = None
     message: str
+    changes: list[dict] = []              # field-by-field: original, corrected, derived (recalculated)
+    remaining_issues: list[Issue] = []    # checks the corrected bill still fails (shown, not blocking)
 
 
 class PostedBill(BaseModel):
@@ -187,18 +217,49 @@ def review_queue(month: str = Month) -> list:
     return out
 
 
+@app.get("/months/{month}/edits", tags=["review"])
+def edits(month: str = Month) -> list:
+    """Bills approved with corrections: the original and the corrected version, and what changed."""
+    with open_ledger() as ledger:
+        return ledger.edits(month)
+
+
+@app.get("/months/{month}/audit", tags=["review"])
+def audit_log(month: str = Month, image: Optional[str] = None) -> list:
+    """Every change of state for the month, oldest first: posted, queued, approved, rejected, failed, ..."""
+    with open_ledger() as ledger:
+        return ledger.audit_entries(month, image)
+
+
 # ---------------------------------------------------------- decision routes ----
 
 @app.post("/review/{review_id}/approve", response_model=Decision, tags=["review"])
-def approve(review_id: int) -> Decision:
-    """Accept a flagged bill exactly as printed and post it to the ledger."""
+def approve(review_id: int, corrections: Optional[Corrections] = Body(default=None)) -> Decision:
+    """Accept a flagged bill and post it. With no body: exactly as printed. With a JSON body of corrections
+    (header fields and/or per-line fields by index): the reviewer's values are applied, GST and totals are
+    RECALCULATED, the corrected bill is posted, and both the original and the corrected versions are kept
+    (GET /months/{month}/edits) with an entry in the audit log."""
+    fixes = corrections.model_dump(exclude_none=True) if corrections else {}
+    fixes["lines"] = [{k: v for k, v in l.items() if v is not None} for l in fixes.get("lines", [])]
+    if not fixes["lines"]:
+        fixes.pop("lines")
     with open_ledger() as ledger:
+        row = ledger.db.execute("SELECT run_month, payload, status FROM review_queue WHERE id = ?", (review_id,)).fetchone()
+        change = None
         try:
-            bill_id = ledger.approve_review(review_id)
+            if fixes and row and row[2] == "pending":
+                change = correct.apply_corrections(ExtractedBill.model_validate_json(row[1]), fixes, client_profile(), row[0])
+            bill_id = ledger.approve_review(review_id, actor="api", correction=change)
+        except correct.CorrectionError as e:
+            raise HTTPException(status_code=422, detail=str(e))
         except ValueError as e:
             message = str(e)
             code = 404 if "not waiting" in message else 409 if "double count" in message else 422
             raise HTTPException(status_code=code, detail=message)
+    if change:
+        return Decision(id=review_id, status="approved", posted_bill_id=bill_id, changes=change["changes"],
+                        remaining_issues=[Issue(code=i.code, message=i.message) for i in change["remaining_issues"]],
+                        message="Posted with your corrections. GST and totals were recalculated; the original reading is kept.")
     return Decision(id=review_id, status="approved", posted_bill_id=bill_id,
                     message="Posted to the ledger. The draft now includes this bill as printed.")
 
@@ -208,7 +269,7 @@ def reject(review_id: int) -> Decision:
     """Keep a flagged bill out of the figures."""
     with open_ledger() as ledger:
         try:
-            ledger.reject_review(review_id)
+            ledger.reject_review(review_id, actor="api")
         except ValueError as e:
             raise HTTPException(status_code=404, detail=str(e))
     return Decision(id=review_id, status="rejected", message="Rejected. The bill stays out of the figures.")

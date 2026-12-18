@@ -116,12 +116,21 @@ uvicorn app.api:app --port 8000              # the HTTP API; interactive docs at
 exactly as the Space does (ledger rebuilt from the bundled bills and the cache, private copy per browser session).
 
 **The API** (`app/api.py`): `GET /health`, `/months/{month}/summary`, `/months/{month}/draft`,
-`/months/{month}/bills`, `/months/{month}/review`; `POST /review/{id}/approve` and `/reject`; and
+`/months/{month}/bills`, `/months/{month}/review`; `POST /review/{id}/approve` (optionally with a JSON body of corrections, see below) and `/reject`; `GET /months/{month}/edits` and `/months/{month}/audit`; and
 `POST /bills/check?month=YYYY-MM` with raw image bytes, which reads and validates one bill and says what *would*
 happen without posting anything. Empty files and non-images get a 400, non-bills a 422, an AI outage a 503.
 No endpoint files anything. Set `API_KEY` in the environment and **every route, GET included**, then needs the header
 `X-API-Key`; without it the API is open, which is fine on a laptop and not on the internet. GSTINs in responses are
 always masked (first 2 and last 3 characters shown, e.g. `27**********1ZX`); the ledger itself keeps the full value.
+
+**Edit, then approve.** In the UI tick *Correct fields before approving* on a queue item; in the API send a body to
+`POST /review/{id}/approve`, e.g. `{"seller_gstin": "33NQZHM8469P9ZC", "lines": [{"index": 0, "qty": 20}]}`. The reviewer
+corrects only what is *read* off the bill (invoice no, date, names, GSTINs, and per line item, qty, rate, GST %, amount).
+Taxable value, CGST/SGST/IGST (by the corrected GSTINs), round-off and total are **recalculated in Python**, and
+sending them is an error. The direction (purchase or sale) is re-derived, so fixing a misread GSTIN makes an
+"unclear direction" bill approvable. The original reading stays in the review queue, the corrected bill is stored in
+`review_edits` with a field-by-field list of changes (recalculated figures marked as derived), and the audit log gets an
+`approved_with_edits` entry. Problems that remain after the correction are shown as warnings, not blockers.
 
 **Docker** (`Dockerfile`, API dependencies only; secrets are passed at run time, never baked in):
 ```bash

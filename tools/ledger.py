@@ -49,6 +49,15 @@ CREATE TABLE IF NOT EXISTS audit_log (
     actor TEXT NOT NULL,                                 -- agent / reviewer / force-rerun
     detail TEXT                                          -- JSON: reasons, ids, anything useful
 );
+-- A reviewer's correction before approving: the original reading is in review_queue.payload, the corrected bill
+-- (what was posted) is here, with a field-by-field list of changes. Both versions are always kept.
+CREATE TABLE IF NOT EXISTS review_edits (
+    id INTEGER PRIMARY KEY,
+    review_id INTEGER NOT NULL, run_month TEXT NOT NULL, source_image TEXT NOT NULL,
+    posted_bill_id INTEGER, ts TEXT NOT NULL, actor TEXT NOT NULL,
+    original TEXT NOT NULL, corrected TEXT NOT NULL,     -- the bill as JSON, before and after
+    changes TEXT NOT NULL, remaining_issues TEXT NOT NULL  -- JSON lists
+);
 CREATE TABLE IF NOT EXISTS failures (
     id INTEGER PRIMARY KEY,
     run_month TEXT NOT NULL, source_image TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL
@@ -101,7 +110,7 @@ class Ledger:
             self.audit(month, image, "deleted_by_force", f"review:{status}", None, actor)
         for (image,) in self.db.execute("SELECT source_image FROM posted_bills WHERE run_month = ?", (month,)).fetchall():
             self.audit(month, image, "deleted_by_force", "posted", None, actor)
-        for table in ("posted_bills", "review_queue", "failures"):
+        for table in ("posted_bills", "review_queue", "failures", "review_edits"):    # the audit log keeps the edits
             self.db.execute(f"DELETE FROM {table} WHERE run_month = ?", (month,))
         self.db.commit()
 
@@ -204,7 +213,7 @@ class Ledger:
 
     # ---- human decisions on the review queue (used by the UI) ----
 
-    def approve_review(self, review_id: int, actor: str = "reviewer") -> int:
+    def approve_review(self, review_id: int, actor: str = "reviewer", correction: Optional[dict] = None) -> int:
         """The accountant accepts a flagged bill AS PRINTED: it is posted to the ledger and the
         queue entry is marked approved. Raises ValueError (with a message safe to show) if it can't."""
         row = self.db.execute("SELECT run_month, source_image, kind, payload, status FROM review_queue WHERE id = ?",
@@ -212,18 +221,29 @@ class Ledger:
         if row is None or row[4] != "pending":
             raise ValueError("This item is not waiting for review any more.")
         month, image, kind, payload, _ = row
+        bill = ExtractedBill.model_validate_json(payload)
+        if correction:                       # from tools.correct.apply_corrections: the corrected, recalculated bill
+            bill, kind = correction["bill"], correction["kind"]
         if kind not in ("purchase", "sale"):
             raise ValueError("Cannot approve: it is unclear whether this is a purchase or a sale. Reject it, "
                              "or fix the source bill and run the agent again.")
         try:
-            bill_id = self.post_bill(ExtractedBill.model_validate_json(payload), kind, month, image, actor,
-                                     {"review_id": review_id})
+            bill_id = self.post_bill(bill, kind, month, image, actor, {"review_id": review_id})
         except sqlite3.IntegrityError:
             self.db.rollback()
             raise ValueError("This invoice is already in the ledger, so approving would double count it. Reject it.")
         self.db.execute("UPDATE review_queue SET status = 'approved' WHERE id = ?", (review_id,))
-        self.audit(month, image, "approved", "review:pending", "review:approved", actor,
-                   {"review_id": review_id, "posted_bill_id": bill_id})
+        detail = {"review_id": review_id, "posted_bill_id": bill_id}
+        if correction:
+            remaining = [{"code": i.code, "message": i.message} for i in correction["remaining_issues"]]
+            self.db.execute(
+                "INSERT INTO review_edits (review_id, run_month, source_image, posted_bill_id, ts, actor, original, "
+                "corrected, changes, remaining_issues) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (review_id, month, image, bill_id, _now(), actor, payload, bill.model_dump_json(),
+                 json.dumps(correction["changes"]), json.dumps(remaining)))
+            detail.update(changes=correction["changes"], remaining_issues=remaining)
+        self.audit(month, image, "approved_with_edits" if correction else "approved", "review:pending",
+                   "review:approved", actor, detail)
         self.db.commit()
         return bill_id
 
@@ -236,6 +256,14 @@ class Ledger:
         self.db.execute("UPDATE review_queue SET status = 'rejected' WHERE id = ?", (review_id,))
         self.audit(row[0], row[1], "rejected", "review:pending", "review:rejected", actor, {"review_id": review_id})
         self.db.commit()
+
+    def edits(self, month: str) -> list:
+        """Corrections made before approval: original and corrected bill side by side, plus what changed."""
+        rows = self.db.execute("SELECT review_id, source_image, posted_bill_id, ts, actor, original, corrected, changes, "
+                               "remaining_issues FROM review_edits WHERE run_month = ? ORDER BY id", (month,))
+        return [{"review_id": r, "image": img, "posted_bill_id": pb, "ts": ts, "actor": actor,
+                 "original": json.loads(o), "corrected": json.loads(c), "changes": json.loads(ch),
+                 "remaining_issues": json.loads(ri)} for r, img, pb, ts, actor, o, c, ch, ri in rows]
 
     def decided_reviews(self, month: str) -> list:
         rows = self.db.execute("SELECT id, source_image, status, reason_codes FROM review_queue "
