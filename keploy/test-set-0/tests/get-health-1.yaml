@@ -14,24 +14,24 @@ spec:
       Host: localhost:8000
       User-Agent: curl/8.7.1
     body: ""
-    timestamp: 2026-12-05T05:40:16.571355375Z
+    timestamp: 2026-12-18T08:48:49.039804961Z
   resp:
     status_code: 200
     header:
       Content-Length: "107"
       Content-Type: application/json
-      Date: Sat, 05 Dec 2026 05:40:16 GMT
+      Date: Fri, 18 Dec 2026 08:48:48 GMT
       Server: uvicorn
     body: '{"status":"ok","service":"ai-bookkeeping-firm","client":"Sri Anjali Provision Stores","files_nothing":true}'
     status_message: OK
     proto_major: 0
     proto_minor: 0
-    timestamp: 2026-12-05T05:40:16.589895709Z
+    timestamp: 2026-12-18T08:48:49.056253461Z
   objects: []
   assertions:
     noise:
       header.Date: []
-  created: 1796449216
+  created: 1797583729
   app_port: 8000
 curl: |
   curl --request GET \

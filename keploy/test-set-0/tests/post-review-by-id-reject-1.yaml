@@ -14,28 +14,28 @@ spec:
       Host: localhost:8000
       User-Agent: curl/8.7.1
     body: ""
-    timestamp: 2026-12-05T05:40:16.822683292Z
+    timestamp: 2026-12-18T08:48:49.276732211Z
   resp:
     status_code: 404
     header:
       Content-Length: "58"
       Content-Type: application/json
-      Date: Sat, 05 Dec 2026 05:40:16 GMT
+      Date: Fri, 18 Dec 2026 08:48:48 GMT
       Server: uvicorn
     body: '{"detail":"This item is not waiting for review any more."}'
     status_message: Not Found
     proto_major: 0
     proto_minor: 0
-    timestamp: 2026-12-05T05:40:16.825407459Z
+    timestamp: 2026-12-18T08:48:49.279689503Z
   objects: []
   assertions:
     noise:
       header.Date: []
-  created: 1796449216
+  created: 1797583729
   app_port: 8000
 curl: |
   curl --request POST \
     --url http://localhost:8000/review/999999/reject \
+    --header 'User-Agent: curl/8.7.1' \
     --header 'Accept: */*' \
     --header 'Host: localhost:8000' \
-    --header 'User-Agent: curl/8.7.1' \

@@ -14,24 +14,24 @@ spec:
       Host: localhost:8000
       User-Agent: curl/8.7.1
     body: ""
-    timestamp: 2026-12-05T05:40:16.723170417Z
+    timestamp: 2026-12-18T08:48:49.169292503Z
   resp:
     status_code: 422
     header:
       Content-Length: "197"
       Content-Type: application/json
-      Date: Sat, 05 Dec 2026 05:40:16 GMT
+      Date: Fri, 18 Dec 2026 08:48:48 GMT
       Server: uvicorn
     body: '{"detail":[{"type":"string_pattern_mismatch","loc":["path","month"],"msg":"String should match pattern ''^\\d{4}-(0[1-9]|1[0-2])$''","input":"november","ctx":{"pattern":"^\\d{4}-(0[1-9]|1[0-2])$"}}]}'
     status_message: Unprocessable Entity
     proto_major: 0
     proto_minor: 0
-    timestamp: 2026-12-05T05:40:16.724055Z
+    timestamp: 2026-12-18T08:48:49.170491836Z
   objects: []
   assertions:
     noise:
       header.Date: []
-  created: 1796449216
+  created: 1797583729
   app_port: 8000
 curl: |
   curl --request GET \
