@@ -141,13 +141,79 @@ def test_approving_changes_the_draft(client, db):
 
 # -------------------------------------------------------------------- API key ----
 
-def test_posts_need_the_key_when_one_is_set_but_reads_stay_open(client, db, monkeypatch):
+GET_ROUTES = ["/health", f"/months/{MONTH}/summary", f"/months/{MONTH}/draft",
+              f"/months/{MONTH}/bills", f"/months/{MONTH}/review"]
+
+
+@pytest.mark.parametrize("route", GET_ROUTES)
+def test_with_a_key_set_every_get_route_needs_it(client, monkeypatch, route):
+    monkeypatch.setenv("API_KEY", "s3cret")
+    assert client.get(route).status_code == 401
+    assert client.get(route, headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.get(route, headers={"X-API-Key": "s3cret"}).status_code == 200
+
+
+def test_with_a_key_set_posts_need_it_too(client, db, monkeypatch):
     monkeypatch.setenv("API_KEY", "s3cret")
     item = pending(db, "total_mismatch")
-    assert client.get("/health").status_code == 200
     assert client.post(f"/review/{item['id']}/approve").status_code == 401
     assert client.post(f"/review/{item['id']}/approve", headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.post(f"/bills/check?month={MONTH}", content=PNG).status_code == 401
     assert client.post(f"/review/{item['id']}/approve", headers={"X-API-Key": "s3cret"}).status_code == 200
+
+
+def test_without_a_key_set_the_api_stays_open(client):
+    assert all(client.get(r).status_code == 200 for r in GET_ROUTES)
+
+
+# ----------------------------------------------------------------- GSTIN masking ----
+
+import re
+
+FULL_GSTIN = re.compile(r"\b\d{2}[0-9A-Z]{13}\b")
+
+
+def test_mask_gstin_shows_first_two_and_last_three():
+    assert api.mask_gstin("27AABCU9603R1ZX") == "27**********1ZX"
+    assert api.mask_gstin("27AABCU9603R1ZX").__len__() == 15
+    assert api.mask_gstin("") == "" and api.mask_gstin("AB1") == "AB1"      # too short to hide anything
+
+
+def test_no_response_contains_a_full_gstin(client):
+    """Every read route, with real GSTINs in the ledger: none may appear unmasked, even inside messages."""
+    seen_masked = False
+    for route in GET_ROUTES:
+        text = client.get(route).text
+        assert not FULL_GSTIN.search(text), route
+        seen_masked = seen_masked or "**********" in text
+    assert seen_masked, "expected at least one masked GSTIN somewhere"
+    bills = client.get(f"/months/{MONTH}/bills").json()
+    assert all(b["seller_gstin"][:2].isdigit() and "*" in b["seller_gstin"] for b in bills)
+    assert client.get(f"/months/{MONTH}/draft").json()["client_gstin"].count("*") == 10
+
+
+def test_gstins_inside_issue_messages_are_masked_too(client, db):
+    """'Seller GSTIN <value> fails the checksum' is a review reason: the value must be masked."""
+    items = client.get(f"/months/{MONTH}/review").json()
+    bad = next(i for i in items if "gstin_seller_invalid" in i["codes"])
+    assert any("fails the checksum" in r for r in bad["reasons"])
+    assert not FULL_GSTIN.search(" ".join(bad["reasons"]))
+    assert "*" in " ".join(bad["reasons"])
+
+
+def test_masking_does_not_change_what_is_stored(client, db):
+    client.get(f"/months/{MONTH}/bills")
+    led = Ledger(db)
+    try:
+        assert all(len(b["seller_gstin"]) == 15 and "*" not in b["seller_gstin"] for b in led.posted_summary(MONTH))
+    finally:
+        led.close()
+
+
+def test_check_response_masks_gstins(empty_client, monkeypatch):
+    reads_as(monkeypatch, bill=clean_bill())
+    body = empty_client.post(f"/bills/check?month={MONTH}", content=PNG)
+    assert "*" in body.json()["seller_gstin"] and not FULL_GSTIN.search(body.text)
 
 
 # --------------------------------------------------------------- /bills/check ----

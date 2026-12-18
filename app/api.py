@@ -3,16 +3,20 @@
 Read the GST draft and the review queue, approve or reject flagged bills, and check one bill image
 without posting it. The agent prepares; it never files: no endpoint sends anything to a tax portal.
 
-Safety: set API_KEY in the environment and every POST needs the header  X-API-Key: <that value>.
-Without API_KEY the API is open, which is fine on a laptop and NOT fine on the internet."""
+Safety: set API_KEY in the environment and EVERY route (GET and POST) needs the header
+X-API-Key: <that value>. Without API_KEY the API is open, which is fine on a laptop and NOT fine on the
+internet. Whatever the key, GSTINs in responses are masked (first 2 and last 3 characters shown).
+Only the interactive docs pages (/docs, /redoc, /openapi.json) stay open: they hold no data."""
 import json
 import os
+import re
 import secrets
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Path as PathParam, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from agent import check, gst, llm
@@ -23,7 +27,46 @@ ROOT = Path(__file__).resolve().parent.parent
 MONTH_PATTERN = r"^\d{4}-(0[1-9]|1[0-2])$"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
-app = FastAPI(title="AI Bookkeeping Firm API", version="1.0.0",
+
+
+def mask_gstin(g: str) -> str:
+    """'27AABCU9603R1ZX' -> '27**********1ZX': first 2 (the state code) and last 3 characters stay visible."""
+    g = g.strip()
+    return g if len(g) <= 5 else g[:2] + "*" * (len(g) - 5) + g[-3:]
+
+
+# A GSTIN-shaped token inside free text (e.g. "Seller GSTIN 27AAB... fails the checksum").
+GSTIN_IN_TEXT = re.compile(r"(?<![0-9A-Za-z])\d{2}[0-9A-Za-z]{13}(?![0-9A-Za-z])")
+
+
+def mask_gstins(value):
+    """Mask every GSTIN in a JSON-ready value: any field whose name contains 'gstin' (even a misread one of the
+    wrong length), and any GSTIN-shaped token inside a text message."""
+    if isinstance(value, dict):
+        return {k: mask_gstin(v) if "gstin" in str(k).lower() and isinstance(v, str) else mask_gstins(v)
+                for k, v in value.items()}
+    if isinstance(value, list):
+        return [mask_gstins(v) for v in value]
+    if isinstance(value, str):
+        return GSTIN_IN_TEXT.sub(lambda m: mask_gstin(m.group(0)), value)
+    return value
+
+
+class MaskedJSONResponse(JSONResponse):
+    """Every normal response passes through here, so no route can forget to mask."""
+    def render(self, content) -> bytes:
+        return super().render(mask_gstins(content))
+
+
+def require_key(x_api_key: Optional[str] = Header(default=None)) -> None:
+    expected = os.getenv("API_KEY")
+    if expected and not (x_api_key and secrets.compare_digest(x_api_key, expected)):
+        raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header.")
+
+
+# The key guards EVERY route, reads included (the dependency is on the app, so a new route cannot miss it).
+app = FastAPI(title="AI Bookkeeping Firm API", version="1.1.0", default_response_class=MaskedJSONResponse,
+              dependencies=[Depends(require_key)],
               description="Prepares GST drafts from bill images. A human approves; nothing is ever filed.")
 
 Month = PathParam(..., pattern=MONTH_PATTERN, description="YYYY-MM, e.g. 2026-11")
@@ -41,12 +84,6 @@ def open_ledger():
         yield ledger
     finally:
         ledger.close()
-
-
-def require_key(x_api_key: Optional[str] = Header(default=None)) -> None:
-    expected = os.getenv("API_KEY")
-    if expected and not (x_api_key and secrets.compare_digest(x_api_key, expected)):
-        raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header.")
 
 
 # ---------------------------------------------------------------- models ----
@@ -152,7 +189,7 @@ def review_queue(month: str = Month) -> list:
 
 # ---------------------------------------------------------- decision routes ----
 
-@app.post("/review/{review_id}/approve", response_model=Decision, tags=["review"], dependencies=[Depends(require_key)])
+@app.post("/review/{review_id}/approve", response_model=Decision, tags=["review"])
 def approve(review_id: int) -> Decision:
     """Accept a flagged bill exactly as printed and post it to the ledger."""
     with open_ledger() as ledger:
@@ -166,7 +203,7 @@ def approve(review_id: int) -> Decision:
                     message="Posted to the ledger. The draft now includes this bill as printed.")
 
 
-@app.post("/review/{review_id}/reject", response_model=Decision, tags=["review"], dependencies=[Depends(require_key)])
+@app.post("/review/{review_id}/reject", response_model=Decision, tags=["review"])
 def reject(review_id: int) -> Decision:
     """Keep a flagged bill out of the figures."""
     with open_ledger() as ledger:
@@ -179,7 +216,7 @@ def reject(review_id: int) -> Decision:
 
 # ------------------------------------------------------------- check a bill ----
 
-@app.post("/bills/check", response_model=BillCheck, tags=["bills"], dependencies=[Depends(require_key)])
+@app.post("/bills/check", response_model=BillCheck, tags=["bills"])
 async def check_bill(request: Request, month: str = Query(..., pattern=MONTH_PATTERN)) -> BillCheck:
     """Send raw image bytes (Content-Type: image/png or image/jpeg). The bill is read and validated and the
     result is returned; NOTHING is posted. Empty files, non-images and non-bills get a clear 4xx error."""

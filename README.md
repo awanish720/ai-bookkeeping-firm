@@ -68,7 +68,7 @@ accountant approves        (nothing is ever filed)
 | Checks | `tools/validate.py`, `tools/gst_rates.py` | Deterministic validators and the local slab table (`data/gst_rates.json`) |
 | Repairs | `tools/normalize.py` | Safe GSTIN repairs; the client's own GSTIN is matched, suppliers never are |
 | Ledger | `tools/ledger.py` | SQLite: posted bills, review queue, failures; money stored as exact decimal text; a unique index blocks double-posting |
-| API | `app/api.py` | FastAPI: draft, review queue, approve/reject, check one bill without posting; optional `API_KEY` for POST |
+| API | `app/api.py` | FastAPI: draft, review queue, approve/reject, check one bill without posting; optional `API_KEY` guards every route; GSTINs are masked |
 | Rate check | `tools/verify_rates.py` | Verifies the slab table against the official chart through Olostep; `--strict` for the weekly monitor |
 | UI | `app/streamlit_app.py` | Draft, review queue (approve or reject, draft recalculates), live agent trace, owner summary, evals |
 | Synthetic data | `data/generate_bills.py` | Fixed-seed bills as images, ground-truth JSON, planted errors |
@@ -119,8 +119,9 @@ exactly as the Space does (ledger rebuilt from the bundled bills and the cache, 
 `/months/{month}/bills`, `/months/{month}/review`; `POST /review/{id}/approve` and `/reject`; and
 `POST /bills/check?month=YYYY-MM` with raw image bytes, which reads and validates one bill and says what *would*
 happen without posting anything. Empty files and non-images get a 400, non-bills a 422, an AI outage a 503.
-No endpoint files anything. Set `API_KEY` in the environment and every `POST` then needs the header
-`X-API-Key`; without it the API is open, which is fine on a laptop and not on the internet.
+No endpoint files anything. Set `API_KEY` in the environment and **every route, GET included**, then needs the header
+`X-API-Key`; without it the API is open, which is fine on a laptop and not on the internet. GSTINs in responses are
+always masked (first 2 and last 3 characters shown, e.g. `27**********1ZX`); the ledger itself keeps the full value.
 
 **Docker** (`Dockerfile`, API dependencies only; secrets are passed at run time, never baked in):
 ```bash
@@ -343,8 +344,8 @@ Every open-source library, API, model and AI tool used in this project. Updated 
   labelled" (rice, for example, is 0% loose and 5% packaged), so a human still reads the matched rows.
 - **Known blind spot.** An invalid GSTIN is caught by checksum only; a well-formed GSTIN of a business that does not
   exist would pass.
-- **API security.** There are no user accounts. Optional `API_KEY` protects the POST routes (approve, reject,
-  check) with a single shared key; the GET routes are always open. Put it behind real authentication before it
+- **API security.** There are no user accounts. Optional `API_KEY` protects every route (reads and decisions) with a single shared key;
+  only the docs pages stay open. GSTINs are masked in responses. Put it behind real authentication before it
   holds real data.
 - **Rate monitoring watches one URL.** If the state publishes a new compilation at a new address, the monitor will
   not find it by itself; the URL in `tools/verify_rates.py` has to be updated by hand.
