@@ -184,7 +184,7 @@ def process_one(path: Path, outcome, client: dict, month: str, ledger: Ledger, t
 
 def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
         use_second_look: bool = True, use_second_opinion: bool = True, cache_only: bool = False,
-        trace_dir: Path = None) -> dict:
+        trace_dir: Path = None, force: bool = False) -> dict:
     client = json.loads((ROOT / "data" / "client.json").read_text())
     images = sorted(p for p in bills_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
     if limit:
@@ -198,7 +198,24 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
               (f"{rates['status']}, verified {rates['verified_on']} against {rates['source']}" if rates["verified"]
                else rates["status"]) + (f". WARNING: {rates['warning']}" if rates.get("warning") else ""), time.time())
     ledger = Ledger(db_path)
-    ledger.reset_month(month)
+    skipped = []
+    if force:
+        # Explicit opt-in: throw the month away and start again. What is removed is written to the audit log first.
+        ledger.reset_month(month)
+        trace.log("(all bills)", "rerun", "reset_month", "--force", "cleared posted bills, review queue and failures "
+                  "for the month (recorded in the audit log)", time.time())
+    else:
+        # Safe rerun: a bill that is already posted, approved or rejected is final. Skip it, so a human's decision
+        # (or the ledger entry it created) is never overwritten. Pending and failed bills are redone.
+        done = ledger.processed_images(month)
+        skipped = [p for p in images if p.name in done]
+        images = [p for p in images if p.name not in done]
+        ledger.clear_unfinished(month, [p.name for p in images])
+        for p in skipped:
+            trace.log(p.name, "rerun", "skip_processed", "already posted, approved or rejected",
+                      "skipped: not read again, not changed (use --force to redo it)", time.time())
+        if skipped:
+            print(f"Skipping {len(skipped)} bills that are already posted, approved or rejected (use --force to redo them).")
     print(f"Processing {len(images)} bills for {month} for {client['name']} ({workers} readers in parallel)...")
     run_started = time.time()
 
@@ -264,7 +281,7 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
               f"everything read so far is cached. Run the same command later to resume.")
     print("Nothing was filed. Flagged bills wait in the review queue for a human.")
     return {"counts": counts, "reasons": dict(reasons), "results": results, "images": images,
-            "outcomes": outcomes, "not_processed": not_processed,
+            "outcomes": outcomes, "not_processed": not_processed, "skipped": [p.name for p in skipped],
             "second_look": {"tried": tried, "improved": improved},
             "second_opinion": {"tried": op_tried, "kept": op_kept, "main_unavailable": op_unavailable}}
 
@@ -275,13 +292,16 @@ def main() -> None:
     parser.add_argument("--bills-dir", type=Path, default=ROOT / "data" / "bills")
     parser.add_argument("--workers", type=int, default=2, help="bills read in parallel")
     parser.add_argument("--limit", type=int, default=0, help="only the first N bills (for quick tests)")
+    parser.add_argument("--force", action="store_true",
+                        help="redo EVERY bill, discarding posted bills and approve/reject decisions for the month "
+                             "(they are written to the audit log first). Without it, processed bills are skipped.")
     parser.add_argument("--no-second-look", action="store_true", help="skip the sharpened re-read of misread bills")
     parser.add_argument("--no-second-opinion", action="store_true", help="skip the main-model re-read of low-confidence bills")
     args = parser.parse_args()
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month):
         raise SystemExit("--month must look like 2026-11")
     summary = run(args.month, args.bills_dir, args.workers, args.limit,
-                  use_second_look=not args.no_second_look, use_second_opinion=not args.no_second_opinion)
+                  use_second_look=not args.no_second_look, use_second_opinion=not args.no_second_opinion, force=args.force)
     if summary["not_processed"]:
         sys.exit(2)          # partial run: lets scripts tell "stopped early" from "finished"
 

@@ -147,9 +147,12 @@ Notes
 - **The cache and your machine.** A cached reading is reused only if the bill image is byte-identical. The images
   are drawn with the Courier New font that ships with macOS; on another system they can differ slightly, and the
   agent will then read them again through the API.
-- **Re-running a month** clears the review decisions for that month in `ledger.db` (a git-ignored SQLite file;
-  set `LEDGER_DB` to use another path). The evals always use a throwaway ledger.
-- **Switches.** `python -m agent.run` takes `--no-second-look` and `--no-second-opinion`, and `--workers N` to
+- **Re-running a month is safe.** A bill that is already posted, approved or rejected is skipped (not even read
+  again), so a human decision is never overwritten; pending and failed bills are redone. `--force` throws the month
+  away and redoes everything. Every state change (posted, queued, approved, rejected, failed, and anything `--force`
+  deletes) is appended to the `audit_log` table in `ledger.db` (git-ignored; set `LEDGER_DB` to use another path).
+  The evals always use a throwaway ledger.
+- **Switches.** `python -m agent.run` takes `--force`, `--no-second-look` and `--no-second-opinion`, and `--workers N` to
   change how many bills are read in parallel (default 2, which suits a free-tier key).
 
 **Deploying the demo.** The UI runs in demo mode on any host (`DEMO_MODE=1`). Two routes are prepared:

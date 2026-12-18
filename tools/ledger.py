@@ -39,6 +39,16 @@ CREATE TABLE IF NOT EXISTS review_queue (
     status TEXT NOT NULL DEFAULT 'pending',              -- pending / approved / rejected
     created_at TEXT NOT NULL
 );
+-- Append-only: every change of state (posted, queued, approved, rejected, failed, deleted by --force) is a row.
+-- Nothing in the code updates or deletes these rows, and reset_month() leaves them alone.
+CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY,
+    ts TEXT NOT NULL, run_month TEXT NOT NULL, source_image TEXT NOT NULL,
+    action TEXT NOT NULL,                                -- posted / queued / approved / rejected / failed / deleted_by_force
+    from_status TEXT, to_status TEXT,
+    actor TEXT NOT NULL,                                 -- agent / reviewer / force-rerun
+    detail TEXT                                          -- JSON: reasons, ids, anything useful
+);
 CREATE TABLE IF NOT EXISTS failures (
     id INTEGER PRIMARY KEY,
     run_month TEXT NOT NULL, source_image TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL
@@ -64,10 +74,54 @@ class Ledger:
     def close(self) -> None:
         self.db.close()
 
-    def reset_month(self, month: str) -> None:
-        """Re-running a month starts clean, so the run is repeatable."""
+    # ---- audit log ----
+
+    def audit(self, month: str, image: str, action: str, from_status, to_status, actor: str, detail=None) -> None:
+        """Append one row to the audit log. Callers commit together with the change they describe."""
+        self.db.execute(
+            "INSERT INTO audit_log (ts, run_month, source_image, action, from_status, to_status, actor, detail) "
+            "VALUES (?,?,?,?,?,?,?,?)",
+            (_now(), month, image, action, from_status, to_status, actor,
+             json.dumps(detail, default=str) if detail is not None else None))
+
+    def audit_entries(self, month: str, image: Optional[str] = None) -> list:
+        sql, args = "SELECT id, ts, source_image, action, from_status, to_status, actor, detail FROM audit_log " \
+                    "WHERE run_month = ?", [month]
+        if image:
+            sql, args = sql + " AND source_image = ?", args + [image]
+        keys = ("id", "ts", "image", "action", "from_status", "to_status", "actor", "detail")
+        return [dict(zip(keys, r)) | {"detail": json.loads(r[7]) if r[7] else None}
+                for r in self.db.execute(sql + " ORDER BY id", args)]
+
+    def reset_month(self, month: str, actor: str = "force-rerun") -> None:
+        """Start the month from nothing (only `agent.run --force` calls this). Every row it removes is first
+        written to the audit log, so even a forced rerun leaves a record of what was thrown away."""
+        for image, status in self.db.execute(
+                "SELECT source_image, status FROM review_queue WHERE run_month = ?", (month,)).fetchall():
+            self.audit(month, image, "deleted_by_force", f"review:{status}", None, actor)
+        for (image,) in self.db.execute("SELECT source_image FROM posted_bills WHERE run_month = ?", (month,)).fetchall():
+            self.audit(month, image, "deleted_by_force", "posted", None, actor)
         for table in ("posted_bills", "review_queue", "failures"):
             self.db.execute(f"DELETE FROM {table} WHERE run_month = ?", (month,))
+        self.db.commit()
+
+    def processed_images(self, month: str) -> set:
+        """Images that already have a final outcome and must not be redone by a normal rerun: posted to the
+        ledger, or decided (approved / rejected) by a human. Pending and failed bills are NOT in this set."""
+        posted = self.db.execute("SELECT source_image FROM posted_bills WHERE run_month = ?", (month,))
+        decided = self.db.execute("SELECT source_image FROM review_queue WHERE run_month = ? AND status != 'pending'",
+                                  (month,))
+        return {r[0] for r in posted} | {r[0] for r in decided}
+
+    def clear_unfinished(self, month: str, images: list) -> None:
+        """Before re-evaluating these images: drop their still-pending queue entries and old failures (a human
+        has not decided on them, so nothing is overwritten). Recorded in the audit log."""
+        for image in images:
+            cur = self.db.execute("DELETE FROM review_queue WHERE run_month = ? AND source_image = ? AND status = 'pending'",
+                                  (month, image))
+            if cur.rowcount:
+                self.audit(month, image, "requeue_replaced", "review:pending", None, "agent")
+            self.db.execute("DELETE FROM failures WHERE run_month = ? AND source_image = ?", (month, image))
         self.db.commit()
 
     def is_duplicate(self, seller_gstin: str, invoice_no: str) -> bool:
@@ -80,7 +134,8 @@ class Ledger:
             args).fetchone()
         return bool(posted or queued)
 
-    def post_bill(self, bill: ExtractedBill, kind: str, month: str, image: str) -> int:
+    def post_bill(self, bill: ExtractedBill, kind: str, month: str, image: str, actor: str = "agent",
+                  detail: Optional[dict] = None) -> int:
         cur = self.db.execute(
             "INSERT INTO posted_bills (run_month, source_image, kind, invoice_no, bill_date, seller_name, "
             "seller_gstin, buyer_name, buyer_gstin, taxable, cgst, sgst, igst, round_off, total, confidence, created_at) "
@@ -93,6 +148,8 @@ class Ledger:
         self.db.executemany(
             "INSERT INTO posted_lines VALUES (?,?,?,?,?,?)",
             [(bill_id, l.item_name, str(l.qty), _money(l.rate), l.gst_rate, _money(l.amount)) for l in bill.lines])
+        self.audit(month, image, "posted", None, "posted", actor,
+                   {"posted_bill_id": bill_id, "kind": kind, "invoice_no": bill.invoice_no.strip(), **(detail or {})})
         self.db.commit()
         return bill_id
 
@@ -104,12 +161,15 @@ class Ledger:
             (month, image, kind, bill.seller_gstin.strip().upper(), bill.invoice_no.strip(),
              json.dumps([i.code for i in issues]), json.dumps([i.message for i in issues]),
              bill.confidence, bill.model_dump_json(), _now()))
+        self.audit(month, image, "queued", None, "review:pending", "agent",
+                   {"review_id": cur.lastrowid, "codes": [i.code for i in issues]})
         self.db.commit()
         return cur.lastrowid
 
     def record_failure(self, month: str, image: str, reason: str) -> None:
         self.db.execute("INSERT INTO failures (run_month, source_image, reason, created_at) VALUES (?,?,?,?)",
                         (month, image, reason, _now()))
+        self.audit(month, image, "failed", None, "failed", "agent", {"reason": reason})
         self.db.commit()
 
     def counts(self, month: str) -> dict:
@@ -144,7 +204,7 @@ class Ledger:
 
     # ---- human decisions on the review queue (used by the UI) ----
 
-    def approve_review(self, review_id: int) -> int:
+    def approve_review(self, review_id: int, actor: str = "reviewer") -> int:
         """The accountant accepts a flagged bill AS PRINTED: it is posted to the ledger and the
         queue entry is marked approved. Raises ValueError (with a message safe to show) if it can't."""
         row = self.db.execute("SELECT run_month, source_image, kind, payload, status FROM review_queue WHERE id = ?",
@@ -156,20 +216,26 @@ class Ledger:
             raise ValueError("Cannot approve: it is unclear whether this is a purchase or a sale. Reject it, "
                              "or fix the source bill and run the agent again.")
         try:
-            bill_id = self.post_bill(ExtractedBill.model_validate_json(payload), kind, month, image)
+            bill_id = self.post_bill(ExtractedBill.model_validate_json(payload), kind, month, image, actor,
+                                     {"review_id": review_id})
         except sqlite3.IntegrityError:
+            self.db.rollback()
             raise ValueError("This invoice is already in the ledger, so approving would double count it. Reject it.")
         self.db.execute("UPDATE review_queue SET status = 'approved' WHERE id = ?", (review_id,))
+        self.audit(month, image, "approved", "review:pending", "review:approved", actor,
+                   {"review_id": review_id, "posted_bill_id": bill_id})
         self.db.commit()
         return bill_id
 
-    def reject_review(self, review_id: int) -> None:
+    def reject_review(self, review_id: int, actor: str = "reviewer") -> None:
         """The accountant rejects a flagged bill: it never enters the figures."""
-        cur = self.db.execute("UPDATE review_queue SET status = 'rejected' WHERE id = ? AND status = 'pending'",
-                              (review_id,))
-        self.db.commit()
-        if cur.rowcount == 0:
+        row = self.db.execute("SELECT run_month, source_image FROM review_queue WHERE id = ? AND status = 'pending'",
+                              (review_id,)).fetchone()
+        if row is None:
             raise ValueError("This item is not waiting for review any more.")
+        self.db.execute("UPDATE review_queue SET status = 'rejected' WHERE id = ?", (review_id,))
+        self.audit(row[0], row[1], "rejected", "review:pending", "review:rejected", actor, {"review_id": review_id})
+        self.db.commit()
 
     def decided_reviews(self, month: str) -> list:
         rows = self.db.execute("SELECT id, source_image, status, reason_codes FROM review_queue "
