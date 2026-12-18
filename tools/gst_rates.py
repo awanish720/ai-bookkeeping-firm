@@ -61,8 +61,14 @@ def verification(sources_file: Path = None, today: date = None) -> dict:
            "items_ok": rec.get("items_ok"), "items_checked": rec.get("items_checked"),
            "all_match": clean, "stale": stale,
            "status": f"{rec.get('items_ok')}/{rec.get('items_checked')} slabs match the official chart"}
+    unchecked = len(load_rates().get("items", {})) - (rec.get("items_checked") or 0)
+    if unchecked > 0:
+        out["items_not_yet_checked_via_olostep"] = unchecked
     if not clean:
         out["warning"] = "Some slabs did not match the official chart: see data/rate_sources.json."
     elif stale:
         out["warning"] = f"Last checked more than {STALE_DAYS} days ago: run python -m tools.verify_rates."
+    elif unchecked > 0:
+        out["warning"] = (f"{unchecked} items in the table were added after the last Olostep check (they were checked "
+                          f"against the same chart read directly): run python -m tools.verify_rates.")
     return out

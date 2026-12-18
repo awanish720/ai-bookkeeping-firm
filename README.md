@@ -385,7 +385,17 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 - **Simplified GST model.** All purchases are treated as eligible for credit unless flagged; no reverse charge,
   interest, late fee, blocked credit or place-of-supply rules beyond comparing state codes; tax is rounded per line.
   Credit is set against tax in the legal order (IGST credit first), with no other cross-head rules.
-- **Rate table.** Slabs for our 28 catalogue items are checked against an official state tax department
+- **Rate table: 150 items, two levels of checking.** The table has the 28 catalogue items plus 122 common shop items
+  (groceries, personal care, stationery, hardware, a few medical and electrical goods) added with
+  `python -m tools.add_rate_items`. Each added item is kept only if a row of the official chart under its HSN heading
+  carries its slab and names the item (the row is stored as `basis`); conditional rates are handled by naming the item
+  for the condition ("Basmati Rice 5kg" is pre-packaged). All 150 match the chart when it is read directly, but the
+  Olostep fetch timed out on every attempt on 18 Dec 2026, so only the original 28 have the Olostep-recorded check
+  (`data/rate_sources.json`); the draft says so ("122 items added after the last Olostep check") until
+  `python -m tools.verify_rates` succeeds again. The PDF read directly has the same SHA-256 as the copy Olostep
+  fetched on 5 Dec. Items not in the table are never guessed: the validator does not judge them, and a bill whose
+  old rate cannot be corrected stays pending.
+- **Rate table (original 28).** Slabs for our 28 catalogue items are checked against an official state tax department
   compilation of GST rates (West Bengal), which is "for reference only". The live Olostep re-check on 5 Dec 2026 found
   all 28 slabs among the chart's rates for their HSN headings; it cannot read conditions such as "pre-packaged and
   labelled" (rice, for example, is 0% loose and 5% packaged), so a human still reads the matched rows.

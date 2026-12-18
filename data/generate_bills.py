@@ -621,7 +621,12 @@ def write_rate_table() -> None:
                   "9/2025-Central Tax (Rate)). Local copy: no live fetch (Olostep skipped for time).",
         "items": {i.name: {"slab": i.slab, "hsn": ITEM_HSN[i.name]} for i in CATALOGUE},
     }
-    (Path(__file__).parent / "gst_rates.json").write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
+    # Keep the extra items added by tools/add_rate_items.py: regenerating the bills must not shrink the table.
+    path = Path(__file__).parent / "gst_rates.json"
+    if path.exists():
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        table["items"].update({k: v for k, v in previous.get("items", {}).items() if k not in table["items"]})
+    path.write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
 
 
 def write_dataset(bills: list) -> None:
