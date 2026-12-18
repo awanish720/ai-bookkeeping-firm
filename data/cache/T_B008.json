@@ -1,0 +1,59 @@
+{
+  "image": "T_B008.png",
+  "image_sha256": "f4c968076d850f0d350b9b0a3cc58d0c2f3cdc71883c4a83482fe7b6fcb5cdb7",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 3.59,
+  "extracted_at": "2026-12-18T10:24:21",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0219",
+    "date": "2026-11-05",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Dishwash Liquid 500ml",
+        "qty": 39.0,
+        "unit": "bottle",
+        "rate": 118.99,
+        "gst_rate": 18,
+        "amount": 4640.61
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 47.0,
+        "unit": "bottle",
+        "rate": 33.65,
+        "gst_rate": 40,
+        "amount": 1581.55
+      },
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 16.0,
+        "unit": "bottle",
+        "rate": 125.22,
+        "gst_rate": 5,
+        "amount": 2003.52
+      },
+      {
+        "item_name": "Cream Biscuits 100g",
+        "qty": 47.0,
+        "unit": "pack",
+        "rate": 9.95,
+        "gst_rate": 5,
+        "amount": 467.65
+      }
+    ],
+    "taxable_total": 8693.33,
+    "cgst_total": 795.74,
+    "sgst_total": 795.74,
+    "igst_total": 0.0,
+    "round_off": 0.19,
+    "total": 10285.0,
+    "confidence": 0.98,
+    "unclear_fields": []
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "image": "T_B043.png",
+  "image_sha256": "8bf307399e83d46634c2ab665dca2237323d6d72d0f0d9bca3288cf3aa8498d6",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 4.25,
+  "extracted_at": "2026-12-18T10:25:21",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "ABD/0734",
+    "date": "2026-11-17",
+    "seller_name": "Annam Biscuits Distributors",
+    "seller_gstin": "33AWLF06169R8ZX",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Cola Soft Drink 750ml",
+        "qty": 22.0,
+        "unit": "bottle",
+        "rate": 38.15,
+        "gst_rate": 40,
+        "amount": 839.3
+      },
+      {
+        "item_name": "Chocolate Bar 40g",
+        "qty": 14.0,
+        "unit": "pack",
+        "rate": 33.35,
+        "gst_rate": 5,
+        "amount": 466.9
+      },
+      {
+        "item_name": "Orange Aerated Drink 600ml",
+        "qty": 9.0,
+        "unit": "bottle",
+        "rate": 33.68,
+        "gst_rate": 40,
+        "amount": 303.12
+      },
+      {
+        "item_name": "Glucose Biscuits 150g",
+        "qty": 12.0,
+        "unit": "pack",
+        "rate": 8.59,
+        "gst_rate": 5,
+        "amount": 103.08
+      }
+    ],
+    "taxable_total": 1712.4,
+    "cgst_total": 242.73,
+    "sgst_total": 242.73,
+    "igst_total": 0.0,
+    "round_off": 0.14,
+    "total": 2198.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

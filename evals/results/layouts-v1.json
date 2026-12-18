@@ -1,0 +1,741 @@
+{
+  "version": "layouts-v1",
+  "month": "2026-11",
+  "bills_per_layout": 20,
+  "bill_ids": [
+    "B001",
+    "B003",
+    "B008",
+    "B011",
+    "B012",
+    "B014",
+    "B016",
+    "B019",
+    "B026",
+    "B028",
+    "B030",
+    "B032",
+    "B033",
+    "B034",
+    "B037",
+    "B039",
+    "B043",
+    "B047",
+    "B053",
+    "B059"
+  ],
+  "prompt_version": "6bcafc242046",
+  "layouts": [
+    {
+      "layout": "receipt",
+      "bills": 20,
+      "metrics": {
+        "fields_raw_pct": 99.7,
+        "fields_final_pct": 100.0,
+        "bills_fully_correct": "20/20",
+        "data_errors_caught": "11/11",
+        "right_reason": "11/11",
+        "false_flags": "0/9",
+        "review_rate_pct": 55.0,
+        "silent_misreads_posted": 0,
+        "failed": 0,
+        "avg_read_s": 6.31
+      },
+      "second_look": {
+        "tried": 3,
+        "improved": 0
+      },
+      "second_opinion": {
+        "tried": 7,
+        "kept": 0,
+        "main_unavailable": 2
+      },
+      "models": {
+        "gemini-3.5-flash-lite": 20
+      },
+      "silent_misreads": [],
+      "false_flag_detail": [],
+      "per_bill": [
+        {
+          "bill_id": "B001",
+          "image": "B001.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 8.39
+        },
+        {
+          "bill_id": "B003",
+          "image": "B003.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 3.6
+        },
+        {
+          "bill_id": "B008",
+          "image": "B008.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.12
+        },
+        {
+          "bill_id": "B011",
+          "image": "B011.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 3.84
+        },
+        {
+          "bill_id": "B012",
+          "image": "B012.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 10.72
+        },
+        {
+          "bill_id": "B014",
+          "image": "B014.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 3.32
+        },
+        {
+          "bill_id": "B016",
+          "image": "B016.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 5.1
+        },
+        {
+          "bill_id": "B019",
+          "image": "B019.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 7.28
+        },
+        {
+          "bill_id": "B026",
+          "image": "B026.png",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 2.42
+        },
+        {
+          "bill_id": "B028",
+          "image": "B028.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 18.65
+        },
+        {
+          "bill_id": "B030",
+          "image": "B030.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 2.28
+        },
+        {
+          "bill_id": "B032",
+          "image": "B032.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 8.91
+        },
+        {
+          "bill_id": "B033",
+          "image": "B033.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.44
+        },
+        {
+          "bill_id": "B034",
+          "image": "B034.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 6.45
+        },
+        {
+          "bill_id": "B037",
+          "image": "B037.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 6.8
+        },
+        {
+          "bill_id": "B039",
+          "image": "B039.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.79
+        },
+        {
+          "bill_id": "B043",
+          "image": "B043.png",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 10.34
+        },
+        {
+          "bill_id": "B047",
+          "image": "B047.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.73
+        },
+        {
+          "bill_id": "B053",
+          "image": "B053.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 6.23
+        },
+        {
+          "bill_id": "B059",
+          "image": "B059.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 11.82
+        }
+      ]
+    },
+    {
+      "layout": "thermal",
+      "bills": 20,
+      "metrics": {
+        "fields_raw_pct": 99.5,
+        "fields_final_pct": 99.8,
+        "bills_fully_correct": "19/20",
+        "data_errors_caught": "11/11",
+        "right_reason": "11/11",
+        "false_flags": "0/9",
+        "review_rate_pct": 55.0,
+        "silent_misreads_posted": 1,
+        "failed": 0,
+        "avg_read_s": 5.78
+      },
+      "second_look": {
+        "tried": 3,
+        "improved": 0
+      },
+      "second_opinion": {
+        "tried": 0,
+        "kept": 0,
+        "main_unavailable": 9
+      },
+      "models": {
+        "gemini-3.5-flash-lite": 20
+      },
+      "silent_misreads": [
+        {
+          "bill": "B019",
+          "wrong": [
+            "invoice_no"
+          ]
+        }
+      ],
+      "false_flag_detail": [],
+      "per_bill": [
+        {
+          "bill_id": "B001",
+          "image": "T_B001.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 6.889098167419434
+        },
+        {
+          "bill_id": "B003",
+          "image": "T_B003.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 4.8757102489471436
+        },
+        {
+          "bill_id": "B008",
+          "image": "T_B008.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.58955979347229
+        },
+        {
+          "bill_id": "B011",
+          "image": "T_B011.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 6.169506788253784
+        },
+        {
+          "bill_id": "B012",
+          "image": "T_B012.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 4.024359941482544
+        },
+        {
+          "bill_id": "B014",
+          "image": "T_B014.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 4.508164167404175
+        },
+        {
+          "bill_id": "B016",
+          "image": "T_B016.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 15.195827960968018
+        },
+        {
+          "bill_id": "B019",
+          "image": "T_B019.png",
+          "planted": null,
+          "fields_wrong": [
+            "invoice_no"
+          ],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 6.45586895942688
+        },
+        {
+          "bill_id": "B026",
+          "image": "T_B026.png",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 6.930925130844116
+        },
+        {
+          "bill_id": "B028",
+          "image": "T_B028.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 6.350793123245239
+        },
+        {
+          "bill_id": "B030",
+          "image": "T_B030.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 3.968229055404663
+        },
+        {
+          "bill_id": "B032",
+          "image": "T_B032.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 4.256605386734009
+        },
+        {
+          "bill_id": "B033",
+          "image": "T_B033.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.2097887992858887
+        },
+        {
+          "bill_id": "B034",
+          "image": "T_B034.png",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 3.60988712310791
+        },
+        {
+          "bill_id": "B037",
+          "image": "T_B037.png",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 12.62733006477356
+        },
+        {
+          "bill_id": "B039",
+          "image": "T_B039.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 7.357540845870972
+        },
+        {
+          "bill_id": "B043",
+          "image": "T_B043.png",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 4.245966196060181
+        },
+        {
+          "bill_id": "B047",
+          "image": "T_B047.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.710383892059326
+        },
+        {
+          "bill_id": "B053",
+          "image": "T_B053.png",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.571869134902954
+        },
+        {
+          "bill_id": "B059",
+          "image": "T_B059.png",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 4.021669864654541
+        }
+      ]
+    },
+    {
+      "layout": "a4",
+      "bills": 20,
+      "metrics": {
+        "fields_raw_pct": 100.0,
+        "fields_final_pct": 100.0,
+        "bills_fully_correct": "20/20",
+        "data_errors_caught": "11/11",
+        "right_reason": "11/11",
+        "false_flags": "0/9",
+        "review_rate_pct": 55.0,
+        "silent_misreads_posted": 0,
+        "failed": 0,
+        "avg_read_s": 4.04
+      },
+      "second_look": {
+        "tried": 3,
+        "improved": 0
+      },
+      "second_opinion": {
+        "tried": 0,
+        "kept": 0,
+        "main_unavailable": 9
+      },
+      "models": {
+        "gemini-3.5-flash-lite": 20
+      },
+      "silent_misreads": [],
+      "false_flag_detail": [],
+      "per_bill": [
+        {
+          "bill_id": "B001",
+          "image": "A_B001.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.0458152294158936
+        },
+        {
+          "bill_id": "B003",
+          "image": "A_B003.jpg",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 11.466390132904053
+        },
+        {
+          "bill_id": "B008",
+          "image": "A_B008.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.5249381065368652
+        },
+        {
+          "bill_id": "B011",
+          "image": "A_B011.jpg",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 2.906318187713623
+        },
+        {
+          "bill_id": "B012",
+          "image": "A_B012.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.879318952560425
+        },
+        {
+          "bill_id": "B014",
+          "image": "A_B014.jpg",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 3.6424479484558105
+        },
+        {
+          "bill_id": "B016",
+          "image": "A_B016.jpg",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 3.481473922729492
+        },
+        {
+          "bill_id": "B019",
+          "image": "A_B019.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.558187961578369
+        },
+        {
+          "bill_id": "B026",
+          "image": "A_B026.jpg",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 3.5802249908447266
+        },
+        {
+          "bill_id": "B028",
+          "image": "A_B028.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.819118022918701
+        },
+        {
+          "bill_id": "B030",
+          "image": "A_B030.jpg",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 2.864161968231201
+        },
+        {
+          "bill_id": "B032",
+          "image": "A_B032.jpg",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 4.242799997329712
+        },
+        {
+          "bill_id": "B033",
+          "image": "A_B033.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.7655670642852783
+        },
+        {
+          "bill_id": "B034",
+          "image": "A_B034.jpg",
+          "planted": "invalid_gstin",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "gstin_seller_invalid"
+          ],
+          "duration_s": 3.68572998046875
+        },
+        {
+          "bill_id": "B037",
+          "image": "A_B037.jpg",
+          "planted": "wrong_total",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "total_mismatch"
+          ],
+          "duration_s": 11.110151290893555
+        },
+        {
+          "bill_id": "B039",
+          "image": "A_B039.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 2.333585262298584
+        },
+        {
+          "bill_id": "B043",
+          "image": "A_B043.jpg",
+          "planted": "duplicate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "duplicate"
+          ],
+          "duration_s": 2.222247838973999
+        },
+        {
+          "bill_id": "B047",
+          "image": "A_B047.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 3.0163159370422363
+        },
+        {
+          "bill_id": "B053",
+          "image": "A_B053.jpg",
+          "planted": null,
+          "fields_wrong": [],
+          "status": "posted",
+          "codes": [],
+          "duration_s": 4.820187091827393
+        },
+        {
+          "bill_id": "B059",
+          "image": "A_B059.jpg",
+          "planted": "old_rate",
+          "fields_wrong": [],
+          "status": "flagged",
+          "codes": [
+            "old_rate"
+          ],
+          "duration_s": 2.7885820865631104
+        }
+      ]
+    }
+  ]
+}

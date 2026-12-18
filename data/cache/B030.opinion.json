@@ -1,0 +1,43 @@
+{
+  "image": "B030.png",
+  "image_sha256": "3799c4389ecf1a78b95f17b8a7c3ae879bc572b5d4d83f6adeea037c481a6e07",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.8-flash",
+  "duration_s": 307.01,
+  "extracted_at": "2026-12-18T10:20:44",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "TSH/0171",
+    "date": "2026-11-16",
+    "seller_name": "Thendral Soaps & Home Care",
+    "seller_gstin": "33NQZHM8469P9ZG",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Detergent Powder 1kg",
+        "qty": 6.0,
+        "unit": "pack",
+        "rate": 95.28,
+        "gst_rate": 18,
+        "amount": 571.68
+      },
+      {
+        "item_name": "Toothpaste 150g",
+        "qty": 22.0,
+        "unit": "pack",
+        "rate": 78.95,
+        "gst_rate": 5,
+        "amount": 1736.9
+      }
+    ],
+    "taxable_total": 2308.58,
+    "cgst_total": 94.87,
+    "sgst_total": 94.87,
+    "igst_total": 0.0,
+    "round_off": -0.32,
+    "total": 2498.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

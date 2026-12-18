@@ -1,0 +1,59 @@
+{
+  "image": "T_B019.png",
+  "image_sha256": "0e781a246f6059fc7ab0fcb557e2caf5f9e943311a2bad97373b744943c49d3f",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 6.46,
+  "extracted_at": "2026-12-18T10:24:36",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "GC0/0252",
+    "date": "2026-11-10",
+    "seller_name": "Godavari Cooking Oils",
+    "seller_gstin": "37RZUHZ6634I1Z9",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Red Chilli Powder 100g",
+        "qty": 17.0,
+        "unit": "pack",
+        "rate": 41.19,
+        "gst_rate": 5,
+        "amount": 700.23
+      },
+      {
+        "item_name": "Sunflower Oil 1L",
+        "qty": 14.0,
+        "unit": "pouch",
+        "rate": 125.65,
+        "gst_rate": 5,
+        "amount": 1759.1
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 9.0,
+        "unit": "pack",
+        "rate": 34.25,
+        "gst_rate": 5,
+        "amount": 308.25
+      },
+      {
+        "item_name": "Groundnut Oil 1L",
+        "qty": 6.0,
+        "unit": "pouch",
+        "rate": 191.84,
+        "gst_rate": 5,
+        "amount": 1151.04
+      }
+    ],
+    "taxable_total": 3918.62,
+    "cgst_total": 0.0,
+    "sgst_total": 0.0,
+    "igst_total": 195.93,
+    "round_off": 0.45,
+    "total": 4115.0,
+    "confidence": 0.99,
+    "unclear_fields": []
+  }
+}

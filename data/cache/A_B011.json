@@ -1,0 +1,43 @@
+{
+  "image": "A_B011.jpg",
+  "image_sha256": "b1f90060ebac02ff92f9c559032f89ca9b2bf333a6e06b18b714ecd9896ad4b8",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 2.91,
+  "extracted_at": "2026-12-18T10:26:18",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "PRP/0232",
+    "date": "2026-11-06",
+    "seller_name": "Poonga Rice & Pulses",
+    "seller_gstin": "33AVPFG6455Z7ZR",
+    "buyer_name": "Sri Anjali Provision Stores",
+    "buyer_gstin": "33KQQPH9986Z9ZK",
+    "lines": [
+      {
+        "item_name": "Moong Dal",
+        "qty": 13.0,
+        "unit": "kg",
+        "rate": 105.24,
+        "gst_rate": 12,
+        "amount": 1368.12
+      },
+      {
+        "item_name": "Iodised Salt 1kg",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 18.14,
+        "gst_rate": 0,
+        "amount": 145.12
+      }
+    ],
+    "taxable_total": 1513.24,
+    "cgst_total": 82.09,
+    "sgst_total": 82.09,
+    "igst_total": 0.0,
+    "round_off": -0.42,
+    "total": 1677.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

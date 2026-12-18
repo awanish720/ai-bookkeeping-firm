@@ -1,0 +1,51 @@
+{
+  "image": "T_B032.png",
+  "image_sha256": "7321c24fe5b48a97bba093004f2b6e93458fb149bbd7581ed28e69988ed4b6a8",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 4.26,
+  "extracted_at": "2026-12-18T10:25:46",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0228",
+    "date": "2026-11-16",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Hotel Mullai Residency",
+    "buyer_gstin": "33QYPHR0457Z2Z5",
+    "lines": [
+      {
+        "item_name": "Shampoo 180ml",
+        "qty": 8.0,
+        "unit": "bottle",
+        "rate": 98.73,
+        "gst_rate": 5,
+        "amount": 789.84
+      },
+      {
+        "item_name": "Mixture Namkeen 200g",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 61.36,
+        "gst_rate": 5,
+        "amount": 1472.64
+      },
+      {
+        "item_name": "Toor Dal",
+        "qty": 23.5,
+        "unit": "kg",
+        "rate": 149.03,
+        "gst_rate": 5,
+        "amount": 3502.21
+      }
+    ],
+    "taxable_total": 5764.69,
+    "cgst_total": 144.13,
+    "sgst_total": 144.13,
+    "igst_total": 0.0,
+    "round_off": 0.05,
+    "total": 6003.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

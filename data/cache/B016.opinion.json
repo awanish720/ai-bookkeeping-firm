@@ -1,0 +1,51 @@
+{
+  "image": "B016.png",
+  "image_sha256": "08301c83d15f40f31f541a8b95516781cd68172be5d844da0eaae3ec2ed3e343",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.8-flash",
+  "duration_s": 55.8,
+  "extracted_at": "2026-12-18T10:15:37",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0224",
+    "date": "2026-11-07",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Amudham Tiffin Centre",
+    "buyer_gstin": "33EUTHZ8753I8ZQ",
+    "lines": [
+      {
+        "item_name": "Toilet Soap 100g",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 34.33,
+        "gst_rate": 5,
+        "amount": 274.64
+      },
+      {
+        "item_name": "Moong Dal",
+        "qty": 31.5,
+        "unit": "kg",
+        "rate": 140.33,
+        "gst_rate": 12,
+        "amount": 4420.4
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 8.0,
+        "unit": "pack",
+        "rate": 39.16,
+        "gst_rate": 5,
+        "amount": 313.28
+      }
+    ],
+    "taxable_total": 5008.32,
+    "cgst_total": 279.92,
+    "sgst_total": 279.92,
+    "igst_total": 0.0,
+    "round_off": -0.16,
+    "total": 5568.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}

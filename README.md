@@ -224,26 +224,33 @@ Measured, not claimed. `python evals/run_evals.py --version vN` runs the whole p
 below can be reproduced without calling the API. All 60 reads came from `gemini-3.5-flash-lite`, the fallback
 model: the main model was failing when these runs were made.
 
-| | v1 baseline | v2 + second look | v3 + second opinion |
-|---|---|---|---|
-| Fields correct, raw model reading | 99.3% | 99.3% | 99.3% |
-| Fields correct, after GSTIN repairs | 99.7% | 99.8% | 99.8% |
-| Planted data errors caught, right reason | 11/11 | 11/11 | 11/11 |
-| Blurry / rotated bills pass (correct or flagged) | 4/4 | 4/4 | 4/4 |
-| False flags on clean bills | 1/45 | 0/45 | 0/45 |
-| Human-review rate | 23.3% | 21.7% | 21.7% |
-| GST payable exact, all bills | no | no | no |
-| GST payable exact, auto-processed bills only | yes | yes | yes |
-| Pending bills (not in the figures) | 2 | 2 | 2 |
-| Average read time per bill | 6.05 s | 5.92 s | 5.92 s |
+| | v1 baseline | v2 + second look | v3 + second opinion | v5 + trigger on failed checks |
+|---|---|---|---|---|
+| Fields correct, raw model reading | 99.3% | 99.3% | 99.3% | 99.3% |
+| Fields correct, after GSTIN repairs | 99.7% | 99.8% | 99.8% | 99.8% |
+| Planted data errors caught, right reason | 11/11 | 11/11 | 11/11 | 11/11 |
+| Blurry / rotated bills pass (correct or flagged) | 4/4 | 4/4 | 4/4 | 4/4 |
+| False flags on clean bills | 1/45 | 0/45 | 0/45 | 0/45 |
+| Human-review rate | 23.3% | 21.7% | 21.7% | 21.7% |
+| GST payable exact, all bills | no | no | no | no |
+| GST payable exact, auto-processed bills only | yes | yes | yes | yes |
+| Pending bills (not in the figures) | 2 | 2 | 2 | 2 |
+| Average read time per bill | 6.05 s | 5.92 s | 5.92 s | 5.92 s |
 
 What each version added: **v2** re-reads a bill from a sharpened, enlarged copy when validation finds a
 reading-type problem (GSTIN checksum, unknown direction, unreadable date), and keeps the new reading only if it has
-fewer such problems; it removed the one false flag. **v3** asks the main model for a second opinion on
-low-confidence bills when that model is healthy, keeping the higher-confidence reading. It changed nothing here:
-the reader reported at least 95% confidence on every bill, including the two blurry ones it misread, so no bill
-fell under the 80% threshold. The feature is tested with fakes but has not yet been seen to help on real data.
-Self-reported confidence did not predict misreads; the deterministic validators did the catching.
+fewer such problems; it removed the one false flag. **v3** asked the main model for a second opinion on low-confidence bills when that model is healthy. In the first
+version it **never fired**: the reader reported at least 95% confidence on every bill, including the two blurry ones it
+misread (B009 was read as year 2024 with a wrong GSTIN), so no bill fell under the 80% threshold and the trigger
+(confidence only) was blind. **v5 (after the judges' feedback)** fixes the trigger: the second opinion also fires when
+the plain-Python checks fail, and the reading with fewer failed checks is kept (confidence only breaks a tie). It now
+fires on 11 of the 60 bills, and the trace says why for each. **Result: no change in any number above.** In the final
+run the main model (`gemini-3.8-flash`) re-read 7 of the 11 and kept its answer for none: it confirmed the first reading
+on the bills that are genuinely wrong (bad checksum, wrong total, old rate), and on blurry B009 it misread the GSTIN
+differently (3 failed checks against 2), so the first reading stood. For the other 4 the main model was unavailable
+(it answered in 39 to 307 seconds, and a timeout puts it in a 60-second cool-down), so they got no opinion. The
+feature is now shown to fire and to be harmless; it has not been shown to help. Self-reported confidence did not predict
+misreads; the deterministic validators did the catching.
 
 **GST payable, two ways.** Measured on all bills the draft is not an exact match (CGST and SGST output tax are
 Rs. 509.30 short in total). Measured on the 47 bills the agent handled without a human, it is exact. The gap is
@@ -263,6 +270,31 @@ rather than counted.
 compared as text); it was fixed, tested, and v1 was re-scored from the same cached reads. The GSTIN repair step
 (fixing a letter read as a digit, accepted only if the checksum then passes) changed 8 of 60 bills in the last run,
 which is why raw and repaired accuracy are reported separately.
+
+### Other bill layouts
+
+After the judges asked about layouts other than our one receipt, `python data/generate_layouts.py` renders 20 of the
+same bills (all 11 planted data errors, the originals the duplicates copy, and clean bills) as a **thermal till
+receipt** (narrow, Monaco font, faded, streaky, speckled, slightly skewed) and as an **A4 tax invoice** (Arial, boxed
+header and ruled table, scanner noise, shadow, skew; saved as a JPEG scan). The images are committed in
+`data/layouts/` with their cached readings, so `python evals/run_layout_evals.py --version layouts-v1` reproduces the
+table without an API key. Same 20 bills, so the same ground truth:
+
+| 20 bills per layout | original receipt | thermal receipt | A4 tax invoice |
+|---|---|---|---|
+| Fields correct, final | 100.0% | 99.8% | 100.0% |
+| Fields correct, raw model reading | 99.7% | 99.5% | 100.0% |
+| Bills with every field right | 20/20 | 19/20 | 20/20 |
+| Planted data errors caught, right reason | 11/11 | 11/11 | 11/11 |
+| False flags on clean bills | 0/9 | 0/9 | 0/9 |
+| Bills posted with a wrong field and no flag | 0 | 1 | 0 |
+| Average read time per bill | 6.31 s | 5.78 s | 4.04 s |
+
+The one miss is real and instructive: on the thermal receipt the invoice number `GCO/0252` (letter O) was read as
+`GC0/0252` (zero) and posted without a flag, because no validator can know an invoice number is wrong. The reader read
+all three layouts well; with 20 bills and these gentle synthetic distortions this is a smoke test of layout
+robustness, not proof, and real photographs will be harder. The second opinion was mostly unavailable during these
+runs (the main model was slow and in cool-down), and it kept nothing where it did run.
 
 ## How we use Olostep
 
@@ -343,8 +375,8 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 
 ## Limitations
 
-- **Synthetic data only.** 60 generated bills with one layout and a clean font. Real photos have shadows, skew,
-  creases and many layouts; expect lower accuracy. All shops, GSTINs and numbers are fictional.
+- **Synthetic data only.** 60 generated bills in one receipt layout, plus 20 of them re-drawn as a thermal receipt and
+  an A4 invoice (see Other bill layouts). Real photos have shadows, skew, creases and many layouts; expect lower accuracy. All shops, GSTINs and numbers are fictional.
 - **Small test set.** 60 bills and 15 planted errors say little about rare failures. Percentages move by several
   points when one bill changes.
 - **The truth is our own.** The planted errors and the expected GST payable follow rules we wrote in `SPEC.md`.

@@ -1,0 +1,75 @@
+{
+  "image": "B014.png",
+  "image_sha256": "dfd45ffff2f0653437606278c20c624765f6b5701007ced4194f23c69c76fa67",
+  "prompt_version": "6bcafc242046",
+  "model": "gemini-3.8-flash",
+  "duration_s": 50.88,
+  "extracted_at": "2026-12-18T10:14:41",
+  "bill": {
+    "is_bill": true,
+    "invoice_no": "SAP/0222",
+    "date": "2026-11-06",
+    "seller_name": "Sri Anjali Provision Stores",
+    "seller_gstin": "33KQQPH9986Z9ZK",
+    "buyer_name": "Walk-in Customer",
+    "buyer_gstin": "",
+    "lines": [
+      {
+        "item_name": "Dishwash Liquid 500ml",
+        "qty": 31.0,
+        "unit": "bottle",
+        "rate": 97.65,
+        "gst_rate": 18,
+        "amount": 3027.15
+      },
+      {
+        "item_name": "UHT Milk 1L",
+        "qty": 24.0,
+        "unit": "pack",
+        "rate": 71.54,
+        "gst_rate": 0,
+        "amount": 1716.96
+      },
+      {
+        "item_name": "Ghee 500ml",
+        "qty": 39.0,
+        "unit": "jar",
+        "rate": 377.12,
+        "gst_rate": 5,
+        "amount": 14707.68
+      },
+      {
+        "item_name": "Turmeric Powder 100g",
+        "qty": 31.0,
+        "unit": "pack",
+        "rate": 38.65,
+        "gst_rate": 5,
+        "amount": 1198.15
+      },
+      {
+        "item_name": "Toilet Soap 100g",
+        "qty": 47.0,
+        "unit": "pack",
+        "rate": 43.41,
+        "gst_rate": 5,
+        "amount": 2040.27
+      },
+      {
+        "item_name": "Detergent Powder 1kg",
+        "qty": 16.0,
+        "unit": "pack",
+        "rate": 124.6,
+        "gst_rate": 18,
+        "amount": 1993.6
+      }
+    ],
+    "taxable_total": 24683.81,
+    "cgst_total": 900.51,
+    "sgst_total": 900.51,
+    "igst_total": 0.0,
+    "round_off": 0.17,
+    "total": 25985.0,
+    "confidence": 1.0,
+    "unclear_fields": []
+  }
+}
