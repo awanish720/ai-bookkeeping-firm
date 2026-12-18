@@ -140,10 +140,14 @@ def second_opinion(path: Path, outcome, trace: Trace, stop: threading.Event, cli
     except llm.QuotaExhausted:
         stop.set()
         return outcome, True, False, False
-    except (ExtractError, llm.LLMError) as e:
+    except ExtractError as e:
         trace.log(path.name, "second_opinion", "extract_bill(main model)", why,
                   f"second opinion failed ({e}); keeping the first reading", started)
         return outcome, True, False, False
+    except llm.LLMError as e:                  # no key, no internet, busy service: it could not be asked at all
+        trace.log(path.name, "second_opinion", "extract_bill(main model)", why,
+                  f"no second opinion ({e}); keeping the first reading", started)
+        return outcome, False, False, True
     if client is not None and month is not None:
         n_old, n_new = len(failed_checks(outcome.bill, client, month)), len(failed_checks(opinion.bill, client, month))
     else:

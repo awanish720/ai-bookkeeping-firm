@@ -105,7 +105,7 @@ python data/generate_bills.py                # 60 synthetic bills (PNG) + ground
 python -m agent.run --month 2026-11          # read, validate, post or send to review; prints posted / flagged / failed
 python -m agent.gst --month 2026-11          # print the GSTR-3B-style draft (also saved to drafts/)
 streamlit run app/streamlit_app.py           # the review UI
-python evals/run_evals.py --version v4       # score the agent against the ground truth
+python evals/run_evals.py --version my-run   # score the agent against the ground truth (use a new name; it saves evals/results/<name>.json)
 pytest -q                                    # unit tests (no network, no API key needed)
 python -m tools.verify_rates                 # re-check the slab table against the official chart via Olostep
 python -m tools.verify_rates --strict        # same, but fail if a slab stops matching or the chart changed
@@ -146,7 +146,10 @@ Notes
   and a later run resumes from the cache.
 - **The cache and your machine.** A cached reading is reused only if the bill image is byte-identical. The images
   are drawn with the Courier New font that ships with macOS; on another system they can differ slightly, and the
-  agent will then read them again through the API.
+  agent will then read them again through the API (which needs a key). To use the committed readings anywhere, point
+  the agent at the bundled copies of the exact images: `python -m agent.run --month 2026-11 --bills-dir demo/bills`.
+- **No key?** Without `GEMINI_API_KEY` the cached bills still run; the second opinion, which needs the main model,
+  is reported as "unavailable" and the first reading stands.
 - **Re-running a month is safe.** A bill that is already posted, approved or rejected is skipped (not even read
   again), so a human decision is never overwritten; pending and failed bills are redone. `--force` throws the month
   away and redoes everything. Every state change (posted, queued, approved, rejected, failed, and anything `--force`

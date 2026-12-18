@@ -59,7 +59,7 @@ def fetch_page(url: str, api_key: Optional[str] = None, client: Optional[httpx.C
     text locally with pypdf."""
     check_official(url)
     api_key = api_key or os.getenv("OLOSTEP_API_KEY")
-    if not api_key:
+    if not api_key or api_key.startswith("paste-your"):          # empty, or still the .env.example placeholder
         raise OlostepError("OLOSTEP_API_KEY is missing. Add it to .env (see .env.example).")
     is_pdf = urlparse(url).path.lower().endswith(".pdf")
     body = {"url_to_scrape": url, "formats": ["raw_pdf"] if is_pdf else ["markdown"], "country": COUNTRY}
