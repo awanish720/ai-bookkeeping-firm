@@ -88,31 +88,70 @@ def is_low_confidence(bill) -> bool:
     return bill.confidence < MIN_CONFIDENCE or bool(bill.unclear_fields)
 
 
-def second_opinion(path: Path, outcome, trace: Trace, stop: threading.Event):
-    """For a low-confidence bill, ask the MAIN model once (only if it is healthy) and keep the
-    reading with the higher confidence; a tie keeps the original. Returns (outcome, tried, kept_new,
-    unavailable). If the main model is unhealthy nothing is faked: the original stands and the
-    bill goes to review as before."""
-    if isinstance(outcome, Exception) or stop.is_set() or not is_low_confidence(outcome.bill):
+def failed_checks(bill, client: dict, month: str) -> set:
+    """Codes of the validator checks this reading fails, judged on a repaired copy (no ledger, so a duplicate
+    can't show up here: a duplicate is about the ledger, not about how well the picture was read)."""
+    copy = bill.model_copy(deep=True)
+    normalize_bill(copy, client["gstin"])
+    return {i.code for i in validate_bill(copy, client, month).issues}
+
+
+def opinion_reasons(bill, client: dict = None, month: str = None) -> list:
+    """Why this reading deserves a second opinion from the main model (empty list = it does not).
+
+    Two kinds of trigger. (1) The reader says it is unsure: confidence under MIN_CONFIDENCE, or unclear fields.
+    (2) The plain-Python checks fail. Version 1 used only (1), and it NEVER fired: the reader reported 95%+
+    confidence on every bill, including the two blurry ones it misread (B009 read as year 2024 with a wrong
+    GSTIN; B046). Self-reported confidence does not predict misreads; failed checks do. A check can fail because
+    the bill itself is wrong, not because it was misread, and the main model will then read the same thing
+    again: that costs one extra read and changes nothing."""
+    reasons = []
+    if bill.confidence < MIN_CONFIDENCE:
+        reasons.append(f"confidence {bill.confidence:.2f} is below {MIN_CONFIDENCE}")
+    if bill.unclear_fields:
+        reasons.append("reader could not read: " + ", ".join(bill.unclear_fields))
+    if client is not None and month is not None:
+        failed = failed_checks(bill, client, month)
+        if failed:
+            reasons.append("checks failed: " + ", ".join(sorted(failed)))
+    return reasons
+
+
+def second_opinion(path: Path, outcome, trace: Trace, stop: threading.Event, client: dict = None, month: str = None,
+                   cache_only: bool = False):
+    """For a doubtful bill (see opinion_reasons), ask the MAIN model once (only if it is healthy) and keep the
+    better reading: fewer failed checks wins; if equal, the higher confidence wins; a tie keeps the original.
+    Returns (outcome, tried, kept_new, unavailable). If the main model is unhealthy nothing is faked: the original
+    stands and the bill goes to review as before. Every decision is written to the trace, with the reason."""
+    if isinstance(outcome, Exception) or stop.is_set():
         return outcome, False, False, False
+    reasons = opinion_reasons(outcome.bill, client, month)
+    if not reasons:
+        return outcome, False, False, False
+    why = "; ".join(reasons)
     before = outcome.bill.confidence
     started = time.time()
     try:
-        opinion = extract_bill_cached(path, main_only=True)
+        opinion = extract_bill_cached(path, main_only=True, cache_only=cache_only)
     except llm.MainModelUnavailable:
-        trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
+        trace.log(path.name, "second_opinion", "extract_bill(main model)", why,
                   "main model not healthy right now: no second opinion, keeping the first reading", started)
         return outcome, False, False, True
     except llm.QuotaExhausted:
         stop.set()
         return outcome, True, False, False
     except (ExtractError, llm.LLMError) as e:
-        trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
+        trace.log(path.name, "second_opinion", "extract_bill(main model)", why,
                   f"second opinion failed ({e}); keeping the first reading", started)
         return outcome, True, False, False
-    kept_new = opinion.bill.confidence > before
-    trace.log(path.name, "second_opinion", "extract_bill(main model)", f"confidence {before:.2f} is low",
-              f"main model confidence {opinion.bill.confidence:.2f} -> " + ("kept the new reading" if kept_new else "kept the first reading"),
+    if client is not None and month is not None:
+        n_old, n_new = len(failed_checks(outcome.bill, client, month)), len(failed_checks(opinion.bill, client, month))
+    else:
+        n_old = n_new = 0
+    kept_new = n_new < n_old or (n_new == n_old and opinion.bill.confidence > before)
+    trace.log(path.name, "second_opinion", "extract_bill(main model)", why,
+              f"main model: {n_new} failed check(s) vs {n_old}, confidence {opinion.bill.confidence:.2f} vs {before:.2f} -> "
+              + ("kept the new reading" if kept_new else "kept the first reading"),
               started, opinion.model + (" (cache)" if opinion.from_cache else ""))
     return (opinion if kept_new else outcome), True, kept_new, False
 
@@ -241,11 +280,11 @@ def run(month: str, bills_dir: Path, workers: int, limit: int = 0, db_path=None,
         outcomes = [o for o, _, _ in looked]
         tried, improved = sum(t for _, t, _ in looked), sum(i for _, _, i in looked)
 
-    # A second opinion from the main model, for bills the reader itself is unsure about.
+    # A second opinion from the main model, for bills the reader is unsure about OR that fail the plain-Python checks.
     op_tried = op_kept = op_unavailable = 0
     if use_second_opinion:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            opinions = list(pool.map(lambda a: second_opinion(a[0], a[1], trace, stop), zip(images, outcomes)))
+            opinions = list(pool.map(lambda a: second_opinion(a[0], a[1], trace, stop, client, month, cache_only), zip(images, outcomes)))
         outcomes = [o for o, _, _, _ in opinions]
         op_tried, op_kept = sum(t for _, t, _, _ in opinions), sum(k for _, _, k, _ in opinions)
         op_unavailable = sum(u for _, _, _, u in opinions)

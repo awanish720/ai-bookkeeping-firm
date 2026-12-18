@@ -43,7 +43,7 @@ repair          fix a letter read as a digit in a GSTIN, only if the checksum th
    |
    v
 second look     reading-type problems: re-read from a sharpened 2x copy, keep it only if better
-second opinion  low confidence: re-read once with the main model when it is healthy
+second opinion  low confidence OR any failed check: re-read once with the main model when it is healthy
    |
    v
 validate        plain Python: GSTIN checksum, totals and tax maths, current slabs, date, duplicates
@@ -367,8 +367,6 @@ Every open-source library, API, model and AI tool used in this project. Updated 
 ## Future work
 
 - Read the CBIC rate pages directly: the rate checker currently parses the state compilation's layout only.
-- A stronger trigger for the second opinion: also use the main model on bills that still have reading problems
-  after the sharpened re-read, since confidence alone did not predict misreads.
 - Real bill photos, more layouts, and a larger labelled test set.
 - Deploy the HTTP API, with real authentication in front of it.
 - Workflow automation with [n8n](https://n8n.io): watch a folder or an email inbox for new bill photos, send each to
